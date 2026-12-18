@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Ledger — Quarter 6 Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-cream': '#FAF7F2',
+        'card-white': '#FFFFFF',
+        'ink-border': '#E5DFD3',
+        'slate-ink': '#1C242B',
+        'racing-green': '#1B6B4E',
+        'terracotta-red': '#C04438',
+        'brass-gold': '#B8862B',
+        'primary': '#1B6B4E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EE',
+        'on-primary-container': '#003826',
+        'secondary': '#7F5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'error': '#C04438',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#680103',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3EFE6',
+        'on-surface': '#1C242B',
+        'on-surface-muted': '#575F67',
+        'outline': '#E5DFD3',
+        'outline-strong': '#CFC7B8',
+        'scrim': '#1C242B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">newspaper</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Quarter 6 Results</h1>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Q6 / 16</span>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-xl pb-gutter-xl">
+      <!-- Newspaper-style Event Card -->
+      <section aria-label="Quarter Market Dispatch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Market Gazette · Quarter 6</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Macro Event</span>
+          </header>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">CENTRAL BANK HOLDS RATES STEADY</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Markets breathe a sigh of relief as borrowing costs remain unchanged for the quarter.</p>
+        </article>
+      </section>
+
+      <!-- Performance Comparison Card -->
+      <section aria-labelledby="performance-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="performance-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Performance Comparison</h2>
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Your Portfolio</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+4.1%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">this quarter</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Passive Market Index</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">+2.3%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">benchmark</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-sm">
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Dividends Collected: <strong class="font-mono tabular-nums">+£195</strong></span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Expandable "Why did that move?" Lesson Cards -->
+      <section aria-labelledby="lessons-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="lessons-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Why did that move?</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tap a card to inspect</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Expanded Card: Apex Micro Systems (-8.2%) -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden">
+            <button type="button" aria-expanded="true" aria-controls="lesson-apex" class="lesson-toggle w-full min-h-11 p-gutter-lg flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Apex Micro Systems</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-error tabular-nums">-8.2%</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-muted chevron-icon" aria-hidden="true">expand_less</span>
+            </button>
+            <div id="lesson-apex" class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline bg-surface-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Even though sales grew, the share price was already priced for perfection. When growth was merely &#39;good&#39;, investors took profits.
+              </p>
+            </div>
+          </article>
+
+          <!-- Collapsed Card: Albion Rail Co. (+6.2%) -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden">
+            <button type="button" aria-expanded="false" aria-controls="lesson-albion" class="lesson-toggle w-full min-h-11 p-gutter-lg flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Albion Rail Co.</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+6.2%</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-muted chevron-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="lesson-albion" hidden class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline bg-surface-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Steady passenger growth and stable interest rates lowered financing costs for new routes, lifting both earnings and investor confidence.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Primary Button -->
+    <footer class="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+      <div class="max-w-2xl mx-auto px-page-margin py-gutter-md">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Start Quarter 7 →</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.lesson-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(targetId);
+          var chevron = btn.querySelector('.chevron-icon');
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) panel.hidden = expanded;
+          if (chevron) chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

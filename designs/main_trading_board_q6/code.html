@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Ledger — Main Trading Board (Q6)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-cream': '#FAF7F2',
+        'card-white': '#FFFFFF',
+        'ink-border': '#E5DFD3',
+        'slate-ink': '#1C242B',
+        'racing-green': '#1B6B4E',
+        'terracotta-red': '#C04438',
+        'brass-gold': '#B8862B',
+        'primary': '#1B6B4E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EE',
+        'on-primary-container': '#003826',
+        'secondary': '#7F5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'error': '#C04438',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#680103',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3EFE6',
+        'on-surface': '#1C242B',
+        'on-surface-muted': '#575F67',
+        'outline': '#E5DFD3',
+        'outline-strong': '#CFC7B8',
+        'scrim': '#1C242B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="max-w-2xl mx-auto px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Chapter Hub" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">Q6 / 16</span>
+        </div>
+
+        <!-- COMPONENT: badge-success -->
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">BULL MARKET</span>
+        </span>
+      </div>
+
+      <!-- Collapsible 1-line Last Quarter Recap Strip -->
+      <div class="bg-surface-subtle border-t border-outline">
+        <div class="max-w-2xl mx-auto px-page-margin">
+          <button id="recap-toggle" type="button" aria-expanded="true" aria-controls="recap-text" class="w-full min-h-11 py-gutter-xs flex items-center justify-between gap-gutter-sm text-left">
+            <span id="recap-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+              <strong class="font-label text-on-surface-muted uppercase">Last Quarter Recap:</strong> Oil prices dipped; Utilities paid £140 dividends
+            </span>
+            <span id="recap-chevron" class="material-symbols-outlined text-on-surface-muted shrink-0" aria-hidden="true">expand_less</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-gutter-xl">
+      <!-- Compact Portfolio Summary Bar -->
+      <section aria-label="Portfolio Summary">
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-md grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Cash Available</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">£2,150</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Holdings</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">£10,330</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Total</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">£12,480</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scrollable Stack of Company Cards -->
+      <section aria-labelledby="market-board-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h1 id="market-board-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Market Board</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3 companies</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Company Card 1: Albion Rail Co. -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Albion Rail Co.</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Transport</span>
+                  </span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">£1.20/qtr</span>
+                  </span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">+10 shares queued</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">£42.50</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+6.2%</span>
+              </div>
+            </header>
+
+            <div class="bg-surface-subtle border border-outline rounded p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Passenger numbers hit a 5-year high; new routes opening next quarter.</p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">You own: <strong class="font-mono text-on-surface tabular-nums">80 shares</strong></span>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-subtle">
+                  <span data-design-text-token="label-md">Sell</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-md">Buy</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Company Card 2: Thames Valley Foods -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Thames Valley Foods</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Consumer</span>
+                  </span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">£0.65/qtr</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">£18.00</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error tabular-nums">-1.5%</span>
+              </div>
+            </header>
+
+            <div class="bg-surface-subtle border border-outline rounded p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Steady sales, though grain costs crept up slightly.</p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">You own: <strong class="font-mono text-on-surface tabular-nums">120 shares</strong></span>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-subtle">
+                  <span data-design-text-token="label-md">Sell</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-md">Buy</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Company Card 3: Apex Micro Systems -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Apex Micro Systems</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tech</span>
+                  </span>
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-muted border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No dividend</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">£74.00</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+14.0%</span>
+              </div>
+            </header>
+
+            <div class="bg-surface-subtle border border-outline rounded p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Headline hype around new chip, though profits remain thin.</p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">You own: <strong class="font-mono text-on-surface tabular-nums">64 shares</strong></span>
+              <div class="flex items-center gap-gutter-sm">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-subtle">
+                  <span data-design-text-token="label-md">Sell</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="trade-btn inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-md">Buy</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+      <div class="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Quarter Actions</span>
+          <span id="queued-count" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">2 trades queued</span>
+        </div>
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">End Quarter 6 →</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('recap-toggle');
+      var text = document.getElementById('recap-text');
+      var chevron = document.getElementById('recap-chevron');
+      if (toggle && text && chevron) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          text.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      var count = 2;
+      var countEl = document.getElementById('queued-count');
+      var buttons = document.querySelectorAll('.trade-btn');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          if (countEl) {
+            countEl.textContent = count + ' trades queued';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,347 @@
+import { useState } from 'react';
+import {
+  Award,
+  ChevronDown,
+  ChevronUp,
+  Newspaper,
+  Wallet,
+} from 'lucide-react';
+import {
+  getPortfolioSummary,
+  type QuarterRecap,
+} from '../domain/engine';
+import {
+  formatMoney,
+  formatSignedMoney,
+  formatSignedPct,
+  formatWholeMoney,
+} from '../domain/format';
+import type { ActiveRunRecord } from '../storage/db';
+
+interface QuarterRecapScreenProps {
+  run: ActiveRunRecord;
+  recap: QuarterRecap;
+  onProceed: () => Promise<void>;
+}
+
+export function QuarterRecapScreen({
+  run,
+  recap,
+  onProceed,
+}: QuarterRecapScreenProps) {
+  const firstMoverId = recap.companyMovers[0]?.companyId ?? null;
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>(() =>
+    firstMoverId ? { [firstMoverId]: true } : {},
+  );
+  const [isProceeding, setIsProceeding] = useState(false);
+
+  const isCompleted = run.state.status === 'completed';
+  const summary = getPortfolioSummary(run.state);
+  const currency = run.state.currencySymbol;
+
+  const toggleLesson = (companyId: string) => {
+    setExpandedIds((prev) => ({
+      ...prev,
+      [companyId]: !prev[companyId],
+    }));
+  };
+
+  const handleProceed = async () => {
+    if (isProceeding) return;
+    setIsProceeding(true);
+    await onProceed();
+    setIsProceeding(false);
+  };
+
+  const dividendDecimals =
+    Math.abs(recap.dividendsCollected % 1) < 0.005 ? 0 : 2;
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Top Header */}
+      <header className="sticky top-0 z-20 bg-surface border-b border-outline">
+        <div className="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm">
+            <Newspaper className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+            <h1 className="font-headline text-headline-lg text-on-surface">
+              {isCompleted
+                ? `Quarter ${recap.quarter} Final Results`
+                : `Quarter ${recap.quarter} Results`}
+            </h1>
+          </div>
+          <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+            Q{recap.quarter} / {run.state.totalQuarters}
+          </span>
+        </div>
+      </header>
+
+      <main className="flex-1 w-full max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-xl pb-gutter-xl">
+        {/* Newspaper-style Event Card */}
+        <section aria-label="Quarter Market Dispatch">
+          <article className="bg-surface-card border border-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <header className="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+                Market Gazette · Quarter {recap.quarter}
+              </span>
+              <span className="font-label text-label-sm uppercase text-primary">
+                {recap.eventCard.category}
+              </span>
+            </header>
+            <h2 className="font-headline text-headline-md text-on-surface text-balance">
+              {recap.eventCard.headline}
+            </h2>
+            <p className="font-body text-body-md text-on-surface-muted text-pretty">
+              {recap.eventCard.summary}
+            </p>
+            <div className="mt-gutter-xs pt-gutter-sm border-t border-outline">
+              <p className="font-body text-body-sm text-on-surface text-pretty">
+                <strong className="font-label text-secondary">Takeaway:</strong>{' '}
+                {recap.eventCard.whyItMoved}
+              </p>
+            </div>
+          </article>
+        </section>
+
+        {/* Performance Comparison Card */}
+        <section
+          aria-labelledby="performance-heading"
+          className="flex flex-col gap-gutter-sm"
+        >
+          <h2
+            id="performance-heading"
+            className="font-headline text-headline-sm text-on-surface"
+          >
+            Performance Comparison
+          </h2>
+          <article className="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div className="grid grid-cols-2 gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Your Portfolio
+                </span>
+                <span
+                  className={`font-mono text-mono-lg tabular-nums ${
+                    recap.portfolioReturnPct >= 0
+                      ? 'text-primary'
+                      : 'text-error'
+                  }`}
+                >
+                  {formatSignedPct(recap.portfolioReturnPct)}
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  {formatWholeMoney(recap.portfolioValueAfter, currency)} total
+                </span>
+              </div>
+              <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Passive Market Index
+                </span>
+                <span className="font-mono text-mono-lg text-on-surface tabular-nums">
+                  {formatSignedPct(recap.indexReturnPct)}
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  {formatWholeMoney(recap.indexValueAfter, currency)} benchmark
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span
+                role="status"
+                className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline font-label text-label-md"
+              >
+                <Wallet className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  Dividends Collected:{' '}
+                  <strong className="font-mono tabular-nums">
+                    {formatSignedMoney(
+                      recap.dividendsCollected,
+                      currency,
+                      dividendDecimals,
+                    )}
+                  </strong>
+                </span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        {/* Chapter Completed Banner (Final Quarter Only) */}
+        {isCompleted && (
+          <section aria-labelledby="chapter-complete-heading">
+            <article className="bg-primary-container border border-primary/40 rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header className="flex items-center gap-gutter-sm">
+                <Award
+                  className="w-5 h-5 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <h2
+                  id="chapter-complete-heading"
+                  className="font-headline text-headline-sm text-on-primary-container"
+                >
+                  Chapter Complete — {run.frozenPackSnapshot.title}
+                </h2>
+              </header>
+
+              <div className="grid grid-cols-3 gap-gutter-sm bg-surface-card border border-outline rounded-[8px] p-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-body text-body-sm text-on-surface-muted">
+                    Final Net Worth
+                  </span>
+                  <span className="font-mono text-mono-md text-on-surface tabular-nums">
+                    {formatWholeMoney(summary.totalValue, currency)}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+                  <span className="font-body text-body-sm text-on-surface-muted">
+                    vs Index
+                  </span>
+                  <span
+                    className={`font-mono text-mono-md tabular-nums ${
+                      summary.beatIndexPct >= 0 ? 'text-primary' : 'text-error'
+                    }`}
+                  >
+                    {formatSignedPct(summary.beatIndexPct)}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+                  <span className="font-body text-body-sm text-on-surface-muted">
+                    Total Dividends
+                  </span>
+                  <span className="font-mono text-mono-md text-secondary tabular-nums">
+                    {formatWholeMoney(
+                      run.state.totalDividendsCollected,
+                      currency,
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              {run.frozenPackSnapshot.conceptsUnlocked.length > 0 && (
+                <div className="flex flex-wrap items-center gap-gutter-xs">
+                  <span className="font-label text-label-sm uppercase text-on-primary-container mr-1">
+                    Unlocked:
+                  </span>
+                  {run.frozenPackSnapshot.conceptsUnlocked.map((concept) => (
+                    <span
+                      key={concept}
+                      className="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline font-label text-label-sm text-on-surface"
+                    >
+                      {concept}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </article>
+          </section>
+        )}
+
+        {/* Expandable "Why did that move?" Lesson Cards */}
+        <section
+          aria-labelledby="lessons-heading"
+          className="flex flex-col gap-gutter-md"
+        >
+          <div className="flex items-baseline justify-between gap-gutter-sm">
+            <h2
+              id="lessons-heading"
+              className="font-headline text-headline-sm text-on-surface"
+            >
+              Why did that move?
+            </h2>
+            <span className="font-body text-body-sm text-on-surface-muted">
+              Tap a card to inspect
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-gutter-md">
+            {recap.companyMovers.map((mover) => {
+              const isExpanded = Boolean(expandedIds[mover.companyId]);
+              const isGain = mover.priceChangePct >= 0;
+              const panelId = `lesson-${mover.companyId}`;
+
+              return (
+                <article
+                  key={mover.companyId}
+                  className="bg-surface-card border border-outline rounded-md overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => toggleLesson(mover.companyId)}
+                    className="w-full min-h-11 p-gutter-lg flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle transition-colors duration-120 ease-state-change"
+                  >
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 className="font-headline text-headline-sm text-on-surface">
+                        {mover.companyName}
+                      </h3>
+                      <span
+                        className={`font-mono text-mono-md tabular-nums ${
+                          isGain ? 'text-primary' : 'text-error'
+                        }`}
+                      >
+                        {formatSignedPct(mover.priceChangePct)}
+                      </span>
+                    </div>
+                    {isExpanded ? (
+                      <ChevronUp
+                        className="w-5 h-5 text-on-surface-muted shrink-0"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <ChevronDown
+                        className="w-5 h-5 text-on-surface-muted shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+
+                  {isExpanded && (
+                    <div
+                      id={panelId}
+                      className="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline bg-surface-subtle flex flex-col gap-gutter-sm"
+                    >
+                      <p className="font-body text-body-md text-on-surface text-pretty">
+                        {mover.whyItMoved}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                        <span>
+                          {formatMoney(mover.previousPrice, currency)} →{' '}
+                          {formatMoney(mover.newPrice, currency)}
+                        </span>
+                        {mover.dividendPaid > 0 && (
+                          <span className="text-secondary">
+                            Dividend: +
+                            {formatMoney(mover.dividendPaid, currency)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      {/* Bottom Primary Button */}
+      <footer className="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+        <div className="max-w-2xl mx-auto px-page-margin py-gutter-md">
+          <button
+            type="button"
+            disabled={isProceeding}
+            onClick={() => void handleProceed()}
+            className="w-full inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-xl py-gutter-sm rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+          >
+            <span>
+              {isCompleted
+                ? 'Finish Chapter & View Dossier →'
+                : `Start Quarter ${recap.quarter + 1} →`}
+            </span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  );
+}

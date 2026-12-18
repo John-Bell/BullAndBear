@@ -1,0 +1,1013 @@
+import { describe, expect, it } from 'vitest';
+import ch01Basics from '../packs/ch01-basics.json';
+import { ChapterPackSchema, type ChapterPack } from './schema';
+import {
+  computeIndexValue,
+  createInitialRunState,
+  getAvailableCash,
+  getMaxBuyQuantity,
+  getPortfolioSummary,
+  removeQueuedOrder,
+  resolveQuarter,
+  roundMoney,
+  setQueuedOrder,
+  type GameRunState,
+} from './engine';
+
+const ch01Pack: ChapterPack = ChapterPackSchema.parse(ch01Basics);
+
+function makeMiniPack(): ChapterPack {
+  return ChapterPackSchema.parse({
+    schemaVersion: 1,
+    packId: 'mini-test',
+    packVersion: '1.0.0',
+    title: 'Mini Engine Test',
+    description: 'Four quarter deterministic pack for math checks.',
+    conceptsUnlocked: ['Dividends'],
+    uiUnlocks: {
+      showMarketMood: true,
+      showPE: true,
+      showMacroDials: true,
+    },
+    rules: {
+      totalQuarters: 4,
+      startingCash: 1000,
+      currencySymbol: '£',
+    },
+    companies: [
+      {
+        id: 'alpha-co',
+        name: 'Alpha Co.',
+        sector: 'Utilities',
+        initialPrice: 100,
+        quarterlyDividend: 5,
+        initialPE: 12,
+        summary: 'Steady dividend utility.',
+      },
+      {
+        id: 'beta-co',
+        name: 'Beta Co.',
+        sector: 'Tech',
+        initialPrice: 50,
+        quarterlyDividend: 0,
+        initialPE: 30,
+        summary: 'Zero-dividend growth company.',
+      },
+    ],
+    deck: [1, 2, 3, 4].map((q) => ({
+      quarter: q,
+      marketMood: q % 2 === 1 ? 'bull' : 'bear',
+      macro: { inflationPct: 2.5, inflationTrend: 'flat', interestRatePct: 4 },
+      eventCard: {
+        id: `ev-${q}`,
+        category: 'Market Gazette',
+        headline: `Quarter ${q} Event`,
+        summary: `Summary for quarter ${q}.`,
+        whyItMoved: `Explanation for quarter ${q}.`,
+      },
+      companyReports: [
+        {
+          companyId: 'alpha-co',
+          previewReport: `Alpha preview Q${q}.`,
+          priceChangePct: 10,
+          whyItMoved: `Alpha rose 10 percent in Q${q}.`,
+        },
+        {
+          companyId: 'beta-co',
+          previewReport: `Beta preview Q${q}.`,
+          priceChangePct: -20,
+          whyItMoved: `Beta fell 20 percent in Q${q}.`,
+        },
+      ],
+    })),
+  });
+}
+
+function makeRotationPack(): ChapterPack {
+  return ChapterPackSchema.parse({
+    schemaVersion: 1,
+    packId: 'rotation-test',
+    packVersion: '1.0.0',
+    title: 'Rotation Test Pack',
+    description: 'Two equal-priced companies for sell-then-buy rotation tests.',
+    conceptsUnlocked: ['Risk & Spread'],
+    uiUnlocks: {
+      showMarketMood: false,
+      showPE: false,
+      showMacroDials: false,
+    },
+    rules: {
+      totalQuarters: 4,
+      startingCash: 600,
+      currencySymbol: '£',
+    },
+    companies: [
+      {
+        id: 'company-a',
+        name: 'Company A',
+        sector: 'Transport',
+        initialPrice: 50,
+        quarterlyDividend: 1,
+        summary: 'First company at £50 per share.',
+      },
+      {
+        id: 'company-b',
+        name: 'Company B',
+        sector: 'Consumer',
+        initialPrice: 50,
+        quarterlyDividend: 2,
+        summary: 'Second company at £50 per share.',
+      },
+    ],
+    deck: [1, 2, 3, 4].map((q) => ({
+      quarter: q,
+      marketMood: 'neutral',
+      eventCard: {
+        id: `rot-ev-${q}`,
+        category: 'Market Gazette',
+        headline: `Rotation Quarter ${q}`,
+        summary: `Quarter ${q} trading session.`,
+        whyItMoved: `Routine trading in Q${q}.`,
+      },
+      companyReports: [
+        {
+          companyId: 'company-a',
+          previewReport: `Company A report Q${q}.`,
+          priceChangePct: 4,
+          whyItMoved: `Company A rose 4 percent in Q${q}.`,
+        },
+        {
+          companyId: 'company-b',
+          previewReport: `Company B report Q${q}.`,
+          priceChangePct: 6,
+          whyItMoved: `Company B rose 6 percent in Q${q}.`,
+        },
+      ],
+    })),
+  });
+}
+
+function createRotationStartState(pack: ChapterPack): GameRunState {
+  const base = createInitialRunState(pack, 'run-rotation', '2026-01-01T00:00:00Z');
+  return {
+    ...base,
+    cash: 100,
+    holdings: {
+      'company-a': 10,
+      'company-b': 0,
+    },
+    prices: {
+      'company-a': 50,
+      'company-b': 50,
+    },
+  };
+}
+
+describe('Pure deterministic market engine', () => {
+  it('initializes run state and equal-weight passive index benchmark accurately', () => {
+    const pack = makeMiniPack();
+    const state = createInitialRunState(pack, 'run-1', '2026-01-01T00:00:00Z');
+
+    expect(state.cash).toBe(1000);
+    expect(state.holdings).toEqual({ 'alpha-co': 0, 'beta-co': 0 });
+    expect(state.currentQuarter).toBe(1);
+    expect(state.status).toBe('in_progress');
+    expect(computeIndexValue(state)).toBe(1000);
+
+    // £500 in Alpha (£100) = 5 units; £500 in Beta (£50) = 10 units
+    expect(state.indexBenchmark.holdings['alpha-co']).toBe(5);
+    expect(state.indexBenchmark.holdings['beta-co']).toBe(10);
+  });
+
+  it('guards against insufficient cash (including reserved cash from other buys)', () => {
+    const pack = makeMiniPack();
+    const initial = createInitialRunState(pack, 'run-cash');
+
+    // Queue buy of 8 shares of Alpha (£800) -> succeeds, £200 left
+    const step1 = setQueuedOrder(initial, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 8,
+    });
+    expect(step1.ok).toBe(true);
+    if (!step1.ok) return;
+    expect(getAvailableCash(step1.value)).toBe(200);
+
+    // Try to buy 5 shares of Beta (£250 > £200 available) -> rejected
+    const tooExpensive = setQueuedOrder(step1.value, {
+      companyId: 'beta-co',
+      side: 'buy',
+      quantity: 5,
+    });
+    expect(tooExpensive.ok).toBe(false);
+
+    // Buying 4 shares of Beta (£200) -> succeeds, £0 available
+    const exactFit = setQueuedOrder(step1.value, {
+      companyId: 'beta-co',
+      side: 'buy',
+      quantity: 4,
+    });
+    expect(exactFit.ok).toBe(true);
+    if (!exactFit.ok) return;
+    expect(getAvailableCash(exactFit.value)).toBe(0);
+
+    // Updating Alpha order via setQueuedOrder replaces existing reservation
+    const adjusted = setQueuedOrder(exactFit.value, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 5,
+    });
+    expect(adjusted.ok).toBe(true);
+    if (!adjusted.ok) return;
+    expect(getAvailableCash(adjusted.value)).toBe(300);
+
+    // Removing Beta order frees another £200
+    const removed = removeQueuedOrder(adjusted.value, 'beta-co');
+    expect(removed.ok).toBe(true);
+    if (!removed.ok) return;
+    expect(getAvailableCash(removed.value)).toBe(500);
+  });
+
+  it('guards against insufficient shares on sell orders', () => {
+    const pack = makeMiniPack();
+    const initial = createInitialRunState(pack, 'run-sell');
+
+    // Selling when owning 0 shares fails
+    const noShares = setQueuedOrder(initial, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 1,
+    });
+    expect(noShares.ok).toBe(false);
+
+    // Buy 4 shares of Alpha and resolve Q1 so player owns 4 shares
+    const queued = setQueuedOrder(initial, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 4,
+    });
+    expect(queued.ok).toBe(true);
+    if (!queued.ok) return;
+
+    const q1 = resolveQuarter(queued.value, pack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    expect(q1.value.state.holdings['alpha-co']).toBe(4);
+
+    // Trying to sell 5 shares fails
+    const overSell = setQueuedOrder(q1.value.state, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 5,
+    });
+    expect(overSell.ok).toBe(false);
+
+    // Selling 3 shares succeeds, then trying to replace with 5 fails
+    const partial = setQueuedOrder(q1.value.state, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 3,
+    });
+    expect(partial.ok).toBe(true);
+    if (!partial.ok) return;
+
+    const secondOverSell = setQueuedOrder(partial.value, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 5,
+    });
+    expect(secondOverSell.ok).toBe(false);
+  });
+
+  it('calculates trade execution, dividend payouts, price updates, and index benchmark accurately', () => {
+    const pack = makeMiniPack();
+    const initial = createInitialRunState(pack, 'run-math');
+
+    // Buy 10 shares of Alpha at £100 (£1000 total, £0 cash left)
+    const queued = setQueuedOrder(initial, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 10,
+    });
+    expect(queued.ok).toBe(true);
+    if (!queued.ok) return;
+
+    const resolved = resolveQuarter(queued.value, pack);
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+
+    const { state, recap } = resolved.value;
+
+    // Dividends: 10 shares * £5 = £50 cash
+    expect(recap.dividendsCollected).toBe(50);
+    expect(state.cash).toBe(50);
+
+    // Price updates: Alpha £100 * 1.10 = £110; Beta £50 * 0.80 = £40
+    expect(state.prices['alpha-co']).toBe(110);
+    expect(state.prices['beta-co']).toBe(40);
+
+    // Portfolio after Q1: £50 cash + (10 * £110) = £1,150 (+15.0%)
+    expect(recap.portfolioValueAfter).toBe(1150);
+    expect(recap.portfolioReturnPct).toBe(15);
+
+    // Index benchmark after Q1:
+    // 5 units Alpha * £110 = £550
+    // 10 units Beta * £40 = £400
+    // Index dividends: 5 * £5 + 10 * £0 = £25
+    // Total index = £975 (-2.5%)
+    expect(recap.indexValueAfter).toBe(975);
+    expect(recap.indexReturnPct).toBe(-2.5);
+
+    const summary = getPortfolioSummary(state);
+    expect(summary.totalValue).toBe(1150);
+    expect(summary.indexBenchmarkValue).toBe(975);
+    expect(summary.beatIndexPct).toBe(17.5);
+    expect(state.currentQuarter).toBe(2);
+    expect(state.queuedOrders).toEqual([]);
+  });
+
+  it('plays through all 12 quarters of Chapter 1 deterministically', () => {
+    let state = createInitialRunState(ch01Pack, 'run-ch01');
+
+    // Diversify in Q1 across 4 companies
+    const initialBuys = [
+      { companyId: 'albion-rail', quantity: 60 },
+      { companyId: 'thames-foods', quantity: 100 },
+      { companyId: 'severn-utilities', quantity: 100 },
+      { companyId: 'apex-micro', quantity: 40 },
+    ];
+    for (const buy of initialBuys) {
+      const res = setQueuedOrder(state, { ...buy, side: 'buy' });
+      expect(res.ok).toBe(true);
+      if (res.ok) state = res.value;
+    }
+
+    for (let q = 1; q <= 12; q += 1) {
+      expect(state.currentQuarter).toBe(q);
+      const outcome = resolveQuarter(state, ch01Pack);
+      expect(outcome.ok).toBe(true);
+      if (!outcome.ok) return;
+      state = outcome.value.state;
+    }
+
+    expect(state.status).toBe('completed');
+    expect(state.recapHistory).toHaveLength(12);
+    expect(state.totalDividendsCollected).toBeGreaterThan(0);
+
+    // Chapter 1 Q8 raised Albion Rail dividend to £1.25 and Severn Utilities to £1.05
+    expect(state.dividends['albion-rail']).toBe(1.25);
+    expect(state.dividends['severn-utilities']).toBe(1.05);
+
+    // Cannot resolve once completed
+    const afterDone = resolveQuarter(state, ch01Pack);
+    expect(afterDone.ok).toBe(false);
+
+    // Sanity check net worth & index rounding
+    const summary = getPortfolioSummary(state);
+    expect(summary.totalValue).toBe(
+      roundMoney(state.cash + summary.holdingsValue),
+    );
+    expect(summary.indexBenchmarkValue).toBeGreaterThan(10000);
+  });
+});
+
+describe('same-quarter sell-then-buy behaviour', () => {
+  it('sell-then-buy succeeds: queued sell proceeds increase available cash and allow buying another stock', () => {
+    const pack = makeRotationPack();
+    const start = createRotationStartState(pack);
+
+    expect(getAvailableCash(start)).toBe(100);
+    expect(getMaxBuyQuantity(start, 'company-b', true)).toBe(2);
+
+    // Queue sell of 10 shares of Company A (£500 proceeds) -> £600 available
+    const afterSell = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 10,
+    });
+    expect(afterSell.ok).toBe(true);
+    if (!afterSell.ok) return;
+
+    expect(getAvailableCash(afterSell.value)).toBe(600);
+    expect(getPortfolioSummary(afterSell.value).availableCash).toBe(600);
+    // TradeSheet Max buy calculation for Company B uses getMaxBuyQuantity -> 12 shares (£600 / £50)
+    expect(getMaxBuyQuantity(afterSell.value, 'company-b', true)).toBe(12);
+
+    // Queue buy of 10 shares of Company B (£500 cost) -> £100 remaining available
+    const afterBuy = setQueuedOrder(afterSell.value, {
+      companyId: 'company-b',
+      side: 'buy',
+      quantity: 10,
+    });
+    expect(afterBuy.ok).toBe(true);
+    if (!afterBuy.ok) return;
+
+    expect(getAvailableCash(afterBuy.value)).toBe(100);
+    expect(getPortfolioSummary(afterBuy.value).availableCash).toBe(100);
+    // Re-opening Buy on Company B (replacing B's existing buy) still sees £600 available / max 12 shares
+    expect(getAvailableCash(afterBuy.value, 'company-b')).toBe(600);
+    expect(getMaxBuyQuantity(afterBuy.value, 'company-b', true)).toBe(12);
+  });
+
+  it('over-spending proceeds rejected: buying beyond £600 fails with an insufficient-cash error', () => {
+    const pack = makeRotationPack();
+    const start = createRotationStartState(pack);
+
+    const afterSell = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 10,
+    });
+    expect(afterSell.ok).toBe(true);
+    if (!afterSell.ok) return;
+    expect(getAvailableCash(afterSell.value)).toBe(600);
+
+    // 13 shares of Company B costs £650 > £600 available
+    const viaSet = setQueuedOrder(afterSell.value, {
+      companyId: 'company-b',
+      side: 'buy',
+      quantity: 13,
+    });
+    expect(viaSet.ok).toBe(false);
+    if (!viaSet.ok) {
+      expect(viaSet.error).toMatch(/insufficient cash/i);
+    }
+  });
+
+  it('cancel/reduce guard: removing or reducing a queued sell is rejected if queued buys depend on its proceeds', () => {
+    const pack = makeRotationPack();
+    const start = createRotationStartState(pack);
+
+    const afterSell = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 10,
+    });
+    expect(afterSell.ok).toBe(true);
+    if (!afterSell.ok) return;
+
+    const afterBuy = setQueuedOrder(afterSell.value, {
+      companyId: 'company-b',
+      side: 'buy',
+      quantity: 10,
+    });
+    expect(afterBuy.ok).toBe(true);
+    if (!afterBuy.ok) return;
+
+    // Attempting to remove the sell order would leave £100 - £500 = -£400 -> rejected
+    const cancelAttempt = removeQueuedOrder(afterBuy.value, 'company-a');
+    expect(cancelAttempt.ok).toBe(false);
+    if (!cancelAttempt.ok) {
+      expect(cancelAttempt.error).toMatch(/depend on its proceeds/i);
+    }
+
+    // Attempting to set sell quantity to 0 also fails with the same guard
+    const zeroAttempt = setQueuedOrder(afterBuy.value, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 0,
+    });
+    expect(zeroAttempt.ok).toBe(false);
+
+    // Attempting to reduce the sell from 10 to 2 shares (£100 + £100 - £500 = -£300) -> rejected
+    const reduceAttempt = setQueuedOrder(afterBuy.value, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 2,
+    });
+    expect(reduceAttempt.ok).toBe(false);
+    if (!reduceAttempt.ok) {
+      expect(reduceAttempt.error).toMatch(/depend on its proceeds/i);
+    }
+
+    // Reducing the sell to 8 shares (£100 + £400 - £500 = £0) IS allowed
+    const validReduce = setQueuedOrder(afterBuy.value, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 8,
+    });
+    expect(validReduce.ok).toBe(true);
+    if (validReduce.ok) {
+      expect(getAvailableCash(validReduce.value)).toBe(0);
+    }
+  });
+
+  it('resolution order: resolveQuarter executes sells before buys, settles holdings, clears queue, and keeps cash >= £100 plus dividends', () => {
+    const pack = makeRotationPack();
+    const start = createRotationStartState(pack);
+
+    const afterSell = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 10,
+    });
+    expect(afterSell.ok).toBe(true);
+    if (!afterSell.ok) return;
+
+    const afterBuy = setQueuedOrder(afterSell.value, {
+      companyId: 'company-b',
+      side: 'buy',
+      quantity: 10,
+    });
+    expect(afterBuy.ok).toBe(true);
+    if (!afterBuy.ok) return;
+
+    const resolved = resolveQuarter(afterBuy.value, pack);
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+
+    const { state, recap } = resolved.value;
+
+    // Sell executed before buy in executedOrders
+    expect(recap.executedOrders).toHaveLength(2);
+    expect(recap.executedOrders[0]!.side).toBe('sell');
+    expect(recap.executedOrders[0]!.companyId).toBe('company-a');
+    expect(recap.executedOrders[1]!.side).toBe('buy');
+    expect(recap.executedOrders[1]!.companyId).toBe('company-b');
+
+    // Holdings settled cleanly & queue cleared
+    expect(state.holdings['company-a']).toBe(0);
+    expect(state.holdings['company-b']).toBe(10);
+    expect(state.queuedOrders).toEqual([]);
+
+    // Post-trade cash = £100 + £500 (sell A) - £500 (buy B) = £100
+    // Post-trade dividends on 10 shares of Company B (£2/sh) = £20
+    expect(recap.dividendsCollected).toBe(20);
+    expect(state.cash).toBe(120);
+    expect(state.cash).toBeGreaterThanOrEqual(100);
+  });
+});
+
+describe('engine edge cases & invariants', () => {
+  it('enforces the share price floor under stacked severe drops and guards divide-by-zero in getMaxBuyQuantity', () => {
+    const crashPack = ChapterPackSchema.parse({
+      schemaVersion: 1,
+      packId: 'crash-floor-test',
+      packVersion: '1.0.0',
+      title: 'Severe Crash Pack',
+      description: 'Stacked -60 percent drops to test minimum price floor.',
+      conceptsUnlocked: ['Risk & Spread'],
+      uiUnlocks: {
+        showMarketMood: true,
+        showPE: false,
+        showMacroDials: false,
+      },
+      rules: {
+        totalQuarters: 8,
+        startingCash: 1000,
+        currencySymbol: '£',
+      },
+      companies: [
+        {
+          id: 'penny-co',
+          name: 'Penny Co.',
+          sector: 'Tech',
+          initialPrice: 1,
+          quarterlyDividend: 0,
+          summary: 'Low-priced volatile company.',
+        },
+        {
+          id: 'steady-co',
+          name: 'Steady Co.',
+          sector: 'Utilities',
+          initialPrice: 20,
+          quarterlyDividend: 0.5,
+          summary: 'Steady comparison company.',
+        },
+      ],
+      deck: [1, 2, 3, 4, 5, 6, 7, 8].map((q) => ({
+        quarter: q,
+        marketMood: 'bear',
+        eventCard: {
+          id: `crash-${q}`,
+          category: 'Crash',
+          headline: `Severe Selloff Q${q}`,
+          summary: `Heavy market drop in quarter ${q}.`,
+          whyItMoved: `Loss of confidence in quarter ${q}.`,
+        },
+        companyReports: [
+          {
+            companyId: 'penny-co',
+            previewReport: `Troubled quarter ${q}.`,
+            priceChangePct: -60,
+            whyItMoved: `Sharp selloff in Q${q}.`,
+          },
+          {
+            companyId: 'steady-co',
+            previewReport: `Calm quarter ${q}.`,
+            priceChangePct: 0,
+            whyItMoved: `Unchanged in Q${q}.`,
+          },
+        ],
+      })),
+    });
+
+    let state = createInitialRunState(crashPack, 'run-floor', '2026-01-01T00:00:00Z');
+    for (let q = 1; q <= 8; q += 1) {
+      const resolved = resolveQuarter(state, crashPack, '2026-01-01T00:00:00Z');
+      expect(resolved.ok).toBe(true);
+      if (!resolved.ok) return;
+      state = resolved.value.state;
+      expect(state.prices['penny-co']).toBeGreaterThanOrEqual(0.5);
+    }
+    expect(state.prices['penny-co']).toBe(0.5);
+
+    // Synthetic £0.00 / negative / NaN share prices must never yield Infinity or NaN
+    const zeroPriceState: GameRunState = {
+      ...state,
+      status: 'in_progress',
+      prices: { ...state.prices, 'penny-co': 0 },
+    };
+    const maxAtZero = getMaxBuyQuantity(zeroPriceState, 'penny-co', true);
+    expect(maxAtZero).toBe(0);
+    expect(Number.isFinite(maxAtZero)).toBe(true);
+
+    const negPriceState: GameRunState = {
+      ...zeroPriceState,
+      prices: { ...state.prices, 'penny-co': -10 },
+    };
+    expect(getMaxBuyQuantity(negPriceState, 'penny-co', true)).toBe(0);
+
+    const nanPriceState: GameRunState = {
+      ...zeroPriceState,
+      prices: { ...state.prices, 'penny-co': Number.NaN },
+    };
+    expect(getMaxBuyQuantity(nanPriceState, 'penny-co', true)).toBe(0);
+  });
+
+  it('maintains floating-point pence precision across fractional prices, dividends, and Max buys', () => {
+    const pencePack = ChapterPackSchema.parse({
+      schemaVersion: 1,
+      packId: 'pence-precision-test',
+      packVersion: '1.0.0',
+      title: 'Pence Precision Pack',
+      description: 'Fractional pence prices and dividends.',
+      conceptsUnlocked: ['Dividends'],
+      uiUnlocks: {
+        showMarketMood: false,
+        showPE: false,
+        showMacroDials: false,
+      },
+      rules: {
+        totalQuarters: 4,
+        startingCash: 543,
+        currencySymbol: '£',
+      },
+      companies: [
+        {
+          id: 'thames-co',
+          name: 'Thames Foods',
+          sector: 'Consumer',
+          initialPrice: 18.1,
+          quarterlyDividend: 0.65,
+          summary: 'Consumer stock priced at £18.10 with £0.65 dividend.',
+        },
+        {
+          id: 'penny-util',
+          name: 'Pennine Grid',
+          sector: 'Utilities',
+          initialPrice: 1.3,
+          quarterlyDividend: 0.15,
+          summary: 'Utility stock priced at £1.30.',
+        },
+      ],
+      deck: [1, 2, 3, 4].map((q) => ({
+        quarter: q,
+        marketMood: 'neutral',
+        eventCard: {
+          id: `pence-ev-${q}`,
+          category: 'Market Gazette',
+          headline: `Quiet Session Q${q}`,
+          summary: `Steady quarter ${q}.`,
+          whyItMoved: `Routine trading in Q${q}.`,
+        },
+        companyReports: [
+          {
+            companyId: 'thames-co',
+            previewReport: `Steady grocery sales Q${q}.`,
+            priceChangePct: 0,
+            whyItMoved: `Flat in Q${q}.`,
+          },
+          {
+            companyId: 'penny-util',
+            previewReport: `Steady grid output Q${q}.`,
+            priceChangePct: 0,
+            whyItMoved: `Flat in Q${q}.`,
+          },
+        ],
+      })),
+    });
+
+    // £543.00 / £18.10 === 30 shares exactly (classic IEEE-754 edge case: 18.1 * 3 = 54.300000000000004)
+    let state = createInitialRunState(pencePack, 'run-pence', '2026-01-01T00:00:00Z');
+    const maxThames = getMaxBuyQuantity(state, 'thames-co', true);
+    expect(maxThames).toBe(30);
+
+    const maxBuy = setQueuedOrder(state, {
+      companyId: 'thames-co',
+      side: 'buy',
+      quantity: maxThames,
+    });
+    expect(maxBuy.ok).toBe(true);
+    if (!maxBuy.ok) return;
+    expect(getAvailableCash(maxBuy.value)).toBe(0);
+
+    // Resolve Q1: buys 30 shares -> cash £0 -> receives 30 * £0.65 = £19.50 dividend
+    const q1 = resolveQuarter(maxBuy.value, pencePack, '2026-01-01T00:00:00Z');
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    state = q1.value.state;
+    expect(q1.value.recap.dividendsCollected).toBe(19.5);
+    expect(state.cash).toBe(19.5);
+
+    // £19.50 / £1.30 === 15 shares exactly
+    const maxUtil = getMaxBuyQuantity(state, 'penny-util', true);
+    expect(maxUtil).toBe(15);
+
+    const buyUtilMax = setQueuedOrder(state, {
+      companyId: 'penny-util',
+      side: 'buy',
+      quantity: maxUtil,
+    });
+    expect(buyUtilMax.ok).toBe(true);
+    if (!buyUtilMax.ok) return;
+    expect(getAvailableCash(buyUtilMax.value)).toBe(0);
+
+    // Sell 3 shares of Thames (£54.30) and check exact penny rounding
+    const sellThames = setQueuedOrder(buyUtilMax.value, {
+      companyId: 'thames-co',
+      side: 'sell',
+      quantity: 3,
+    });
+    expect(sellThames.ok).toBe(true);
+    if (!sellThames.ok) return;
+    expect(getAvailableCash(sellThames.value)).toBe(54.3);
+
+    const q2 = resolveQuarter(sellThames.value, pencePack, '2026-01-01T00:00:00Z');
+    expect(q2.ok).toBe(true);
+    if (!q2.ok) return;
+    // Cash: £19.50 + £54.30 (sell 3 Thames) - £19.50 (buy 15 Pennine) + (27 * £0.65 + 15 * £0.15)
+    // Dividends = £17.55 + £2.25 = £19.80; Cash = £54.30 + £19.80 = £74.10
+    expect(q2.value.recap.dividendsCollected).toBe(19.8);
+    expect(q2.value.state.cash).toBe(74.1);
+  });
+
+  it('rejects invalid order inputs (negative, non-integer, NaN, Infinity, unknown or prototype companyId)', () => {
+    const pack = makeRotationPack();
+    const state = createRotationStartState(pack);
+
+    expect(
+      setQueuedOrder(state, { companyId: 'company-a', side: 'buy', quantity: -1 }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, { companyId: 'company-a', side: 'buy', quantity: 1.5 }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, { companyId: 'company-a', side: 'buy', quantity: Number.NaN }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, {
+        companyId: 'company-a',
+        side: 'buy',
+        quantity: Number.POSITIVE_INFINITY,
+      }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, {
+        companyId: 'company-a',
+        side: 'sell',
+        quantity: Number.NEGATIVE_INFINITY,
+      }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, { companyId: 'does-not-exist', side: 'buy', quantity: 1 }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, { companyId: 'toString', side: 'buy', quantity: 1 }).ok,
+    ).toBe(false);
+    expect(
+      setQueuedOrder(state, { companyId: 'constructor', side: 'sell', quantity: 1 }).ok,
+    ).toBe(false);
+  });
+
+  it('flipping order side on the same company replaces the existing order cleanly', () => {
+    const pack = makeRotationPack();
+    const start: GameRunState = {
+      ...createRotationStartState(pack),
+      cash: 500,
+    };
+
+    // Queue Buy 4 shares of Company A (£200 cost) -> £300 available
+    const afterBuy = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'buy',
+      quantity: 4,
+    });
+    expect(afterBuy.ok).toBe(true);
+    if (!afterBuy.ok) return;
+    expect(afterBuy.value.queuedOrders).toHaveLength(1);
+    expect(getAvailableCash(afterBuy.value)).toBe(300);
+
+    // Flip to Sell 4 shares of Company A (£200 proceeds) -> replaces Buy cleanly, £700 available
+    const afterFlip = setQueuedOrder(afterBuy.value, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 4,
+    });
+    expect(afterFlip.ok).toBe(true);
+    if (!afterFlip.ok) return;
+    expect(afterFlip.value.queuedOrders).toEqual([
+      { companyId: 'company-a', side: 'sell', quantity: 4 },
+    ]);
+    expect(getAvailableCash(afterFlip.value)).toBe(700);
+  });
+
+  it('locks dividend timing rule: post-trade holdings earn current-quarter dividends (buys earn, sells do not)', () => {
+    const pack = makeRotationPack();
+    // Start with £100 cash, 10 shares of A (£1/qtr dividend), 0 shares of B (£2/qtr dividend)
+    const start = createRotationStartState(pack);
+
+    // Sell 6 shares of A (leaving 4 shares -> £4 dividend) and buy 5 shares of B (holding 5 -> £10 dividend)
+    const s1 = setQueuedOrder(start, {
+      companyId: 'company-a',
+      side: 'sell',
+      quantity: 6,
+    });
+    expect(s1.ok).toBe(true);
+    if (!s1.ok) return;
+
+    const s2 = setQueuedOrder(s1.value, {
+      companyId: 'company-b',
+      side: 'buy',
+      quantity: 5,
+    });
+    expect(s2.ok).toBe(true);
+    if (!s2.ok) return;
+
+    const resolved = resolveQuarter(s2.value, pack, '2026-01-01T00:00:00Z');
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+
+    const moverA = resolved.value.recap.companyMovers.find(
+      (m) => m.companyId === 'company-a',
+    );
+    const moverB = resolved.value.recap.companyMovers.find(
+      (m) => m.companyId === 'company-b',
+    );
+
+    // Company A sold 6 -> 4 shares held post-trade -> 4 * £1 = £4
+    expect(moverA?.sharesHeld).toBe(4);
+    expect(moverA?.dividendPaid).toBe(4);
+
+    // Company B bought 5 -> 5 shares held post-trade -> 5 * £2 = £10
+    expect(moverB?.sharesHeld).toBe(5);
+    expect(moverB?.dividendPaid).toBe(10);
+
+    expect(resolved.value.recap.dividendsCollected).toBe(14);
+  });
+
+  it('enforces final-quarter boundary: rejects setQueuedOrder, removeQueuedOrder, and resolveQuarter after completion', () => {
+    let state = createInitialRunState(ch01Pack, 'run-boundary', '2026-01-01T00:00:00Z');
+    for (let q = 1; q <= ch01Pack.rules.totalQuarters; q += 1) {
+      const res = resolveQuarter(state, ch01Pack, '2026-01-01T00:00:00Z');
+      expect(res.ok).toBe(true);
+      if (!res.ok) return;
+      state = res.value.state;
+    }
+
+    expect(state.status).toBe('completed');
+    expect(state.currentQuarter).toBe(12);
+
+    expect(
+      setQueuedOrder(state, { companyId: 'albion-rail', side: 'buy', quantity: 1 }).ok,
+    ).toBe(false);
+    expect(removeQueuedOrder(state, 'albion-rail').ok).toBe(false);
+    expect(resolveQuarter(state, ch01Pack).ok).toBe(false);
+  });
+
+  it('is strictly deterministic: identical order sequences yield identical final state, prices, net worth, and index benchmark', () => {
+    const runScenario = () => {
+      let state = createInitialRunState(ch01Pack, 'run-det', '2026-01-01T00:00:00Z');
+      const actionsByQuarter: Record<
+        number,
+        Array<{ companyId: string; side: 'buy' | 'sell'; quantity: number }>
+      > = {
+        1: [
+          { companyId: 'albion-rail', side: 'buy', quantity: 50 },
+          { companyId: 'severn-utilities', side: 'buy', quantity: 80 },
+          { companyId: 'apex-micro', side: 'buy', quantity: 30 },
+        ],
+        4: [
+          { companyId: 'apex-micro', side: 'sell', quantity: 15 },
+          { companyId: 'thames-foods', side: 'buy', quantity: 60 },
+        ],
+        8: [
+          { companyId: 'caledonia-energy', side: 'buy', quantity: 25 },
+        ],
+      };
+
+      for (let q = 1; q <= ch01Pack.rules.totalQuarters; q += 1) {
+        const orders = actionsByQuarter[q] ?? [];
+        for (const order of orders) {
+          const res = setQueuedOrder(state, order, '2026-01-01T00:00:00Z');
+          expect(res.ok).toBe(true);
+          if (res.ok) state = res.value;
+        }
+        const resolved = resolveQuarter(state, ch01Pack, '2026-01-01T00:00:00Z');
+        expect(resolved.ok).toBe(true);
+        if (resolved.ok) state = resolved.value.state;
+      }
+
+      return {
+        state,
+        summary: getPortfolioSummary(state),
+      };
+    };
+
+    const runA = runScenario();
+    const runB = runScenario();
+
+    expect(runA.summary).toEqual(runB.summary);
+    expect(runA.state.prices).toEqual(runB.state.prices);
+    expect(runA.state.holdings).toEqual(runB.state.holdings);
+    expect(runA.state.cash).toBe(runB.state.cash);
+    expect(runA.state.indexBenchmark).toEqual(runB.state.indexBenchmark);
+  });
+
+  it('records actual clamped percentage change when share price hits MIN_SHARE_PRICE', () => {
+    const pack = makeMiniPack();
+    const clampedPack: ChapterPack = {
+      ...pack,
+      deck: pack.deck.map((card, idx) =>
+        idx === 0
+          ? {
+              ...card,
+              companyReports: [
+                {
+                  companyId: 'alpha-co',
+                  previewReport: 'Severe shock.',
+                  priceChangePct: -50,
+                  whyItMoved: 'Clamped at floor.',
+                },
+                {
+                  companyId: 'beta-co',
+                  previewReport: 'Steady.',
+                  priceChangePct: 0,
+                  whyItMoved: 'Unchanged.',
+                },
+              ],
+            }
+          : card,
+      ),
+    };
+
+    const start: GameRunState = {
+      ...createInitialRunState(clampedPack, 'run-clamp', '2026-01-01T00:00:00Z'),
+      prices: { 'alpha-co': 0.6, 'beta-co': 50 },
+    };
+
+    // £0.60 with -50% would be £0.30, clamped to £0.50 -> actual change = -16.7%
+    const q1 = resolveQuarter(start, clampedPack, '2026-01-01T00:00:00Z');
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+
+    expect(q1.value.state.prices['alpha-co']).toBe(0.5);
+    expect(q1.value.state.lastChangePct['alpha-co']).toBe(-16.7);
+    const alphaMover = q1.value.recap.companyMovers.find(
+      (m) => m.companyId === 'alpha-co',
+    );
+    expect(alphaMover?.priceChangePct).toBe(-16.7);
+  });
+
+  it('resets lastChangePct to 0 for any company omitted from quarterCard.companyReports', () => {
+    const pack = makeMiniPack();
+    // Simulate a quarter card where beta-co is absent from companyReports
+    const partialPack: ChapterPack = {
+      ...pack,
+      deck: pack.deck.map((card, idx) =>
+        idx === 1
+          ? {
+              ...card,
+              companyReports: card.companyReports.filter(
+                (r) => r.companyId === 'alpha-co',
+              ),
+            }
+          : card,
+      ),
+    };
+
+    const start = createInitialRunState(partialPack, 'run-missing-report');
+    const q1 = resolveQuarter(start, partialPack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    // After Q1, beta-co had -20%
+    expect(q1.value.state.lastChangePct['beta-co']).toBe(-20);
+
+    // After Q2 (where beta-co had no report), lastChangePct resets to 0 instead of staying -20
+    const q2 = resolveQuarter(q1.value.state, partialPack);
+    expect(q2.ok).toBe(true);
+    if (!q2.ok) return;
+    expect(q2.value.state.lastChangePct['beta-co']).toBe(0);
+    expect(q2.value.state.prices['beta-co']).toBe(q1.value.state.prices['beta-co']);
+  });
+});
