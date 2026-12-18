@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch01-basics",
+  "packVersion": "1.0.0",
+  "chapterNumber": 1,
+  "title": "The Basics — Dividends & Risk",
+  "subtitle": "Steady income vs. bumpy rides",
+  "description": "Learn how regular dividend payouts cushion market dips, why spreading your money across different industries lowers risk, and why calm decisions beat chasing hype.",
+  "conceptsUnlocked": ["Dividends", "Risk & Spread"],
+  "uiUnlocks": {
+    "showMarketMood": false,
+    "showPE": false,
+    "showMacroDials": false
+  },
+  "rules": {
+    "totalQuarters": 12,
+    "startingCash": 10000,
+    "currencySymbol": "£"
+  },
+  "companies": [
+    {
+      "id": "albion-rail",
+      "name": "Albion Rail Co.",
+      "sector": "Transport",
+      "initialPrice": 40.0,
+      "quarterlyDividend": 1.1,
+      "initialPE": 14,
+      "summary": "Regional commuter rail network with steady ticket revenue and reliable quarterly dividends."
+    },
+    {
+      "id": "thames-foods",
+      "name": "Thames Valley Foods",
+      "sector": "Consumer",
+      "initialPrice": 18.0,
+      "quarterlyDividend": 0.55,
+      "initialPE": 16,
+      "summary": "Everyday British pantry staples sold in supermarkets regardless of the wider economy."
+    },
+    {
+      "id": "severn-utilities",
+      "name": "Severn Grid Utilities",
+      "sector": "Utilities",
+      "initialPrice": 25.0,
+      "quarterlyDividend": 0.95,
+      "initialPE": 13,
+      "summary": "Regional power and water provider prized for dependable cash flow and generous payouts."
+    },
+    {
+      "id": "apex-micro",
+      "name": "Apex Micro Systems",
+      "sector": "Tech",
+      "initialPrice": 52.0,
+      "quarterlyDividend": 0,
+      "initialPE": 36,
+      "summary": "Fast-growing British chip designer reinvesting every penny into research instead of paying dividends."
+    },
+    {
+      "id": "caledonia-energy",
+      "name": "Caledonia Energy Plc",
+      "sector": "Energy",
+      "initialPrice": 32.0,
+      "quarterlyDividend": 0.85,
+      "initialPE": 11,
+      "summary": "North Sea oil and offshore wind producer whose profits swing with global fuel prices."
+    },
+    {
+      "id": "mayfair-retail",
+      "name": "Mayfair Retail Group",
+      "sector": "Retail",
+      "initialPrice": 22.0,
+      "quarterlyDividend": 0.4,
+      "initialPE": 18,
+      "summary": "High-street fashion and homeware chain closely tied to shopper confidence."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.4, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q1-spring-opening",
+        "category": "Market Dispatch",
+        "headline": "SPRING TRADING OPENS ON CALM FOOTING",
+        "summary": "Steady employment and upbeat business surveys lift shares across London, led by technology orders.",
+        "whyItMoved": "Calm economic conditions reward patient investors, while growth companies often jump first when optimism rises.",
+        "recapLine": "Calm spring opening lifted tech and transport shares"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Spring commuter bookings are up slightly; management confirms the quarterly dividend is well covered.",
+          "priceChangePct": 3.5,
+          "whyItMoved": "Steady ticket revenue and a dependable dividend attracted cautious buyers seeking income plus modest growth."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket shelf space remains rock-solid with predictable demand for bakery and cereal lines.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "People buy everyday groceries in almost any climate, so consumer staples tend to move slowly and steadily."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Grid upgrades stay on budget; the board reiterates its £0.95 per share quarterly payout.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Utility shares rarely surge overnight, because most of their return arrives as cash dividends each quarter."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "New data-centre chip prototypes draw glowing press, though production volumes are still small.",
+          "priceChangePct": 9.0,
+          "whyItMoved": "Excitement about future sales pushed the share price up quickly, even though Apex pays no dividend today."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Global crude oil prices ticked slightly higher over winter, keeping drilling margins comfortable.",
+          "priceChangePct": 2.5,
+          "whyItMoved": "Firm energy prices supported profits and made Caledonia's dividend look easy to sustain."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Early spring clothing collections saw brisk footfall on Saturday high streets.",
+          "priceChangePct": 4.2,
+          "whyItMoved": "Confident shoppers spent more on non-essential clothing, lifting retail earnings expectations."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "neutral",
+      "macro": { "inflationPct": 3.1, "inflationTrend": "up", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q2-oil-squeeze",
+        "category": "Sector Dispatch",
+        "headline": "SHIPPING DELAYS PUSH GLOBAL FUEL COSTS HIGHER",
+        "summary": "Tighter energy supplies lift oil producers while squeezing transport and retail delivery budgets.",
+        "whyItMoved": "One economic shock rarely hurts everyone equally—what raises costs for one sector can boost profits for another.",
+        "recapLine": "Higher fuel costs boosted Energy while pinching Transport and Retail"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Diesel and electricity bills crept higher this month, trimming profit margins on rural lines.",
+          "priceChangePct": -3.2,
+          "whyItMoved": "Higher fuel costs ate into rail margins, showing how transport companies feel energy spikes quickly."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Delivery costs rose slightly, though loyal shoppers accepted small shelf-price adjustments.",
+          "priceChangePct": 0.5,
+          "whyItMoved": "Strong household brands can gently pass small cost increases along, keeping share prices relatively calm."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Long-term power contracts shielded Severn from spot energy swings; payout stays unchanged.",
+          "priceChangePct": 1.6,
+          "whyItMoved": "Regulated contracts protected cash flow, so investors used utilities as a steady shelter during the bump."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Software partners signed two multi-year test agreements, keeping optimism alive.",
+          "priceChangePct": 4.8,
+          "whyItMoved": "Chip design relies little on fuel costs, so Apex kept climbing while industrial costs rose elsewhere."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "North Sea crude output is running smoothly just as global benchmark oil prices climb.",
+          "priceChangePct": 11.5,
+          "whyItMoved": "Higher fuel prices flowed almost straight to Caledonia's bottom line, offsetting dips in fuel-using sectors."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher delivery charges and pricier petrol left weekend shoppers a touch more selective.",
+          "priceChangePct": -4.0,
+          "whyItMoved": "When households pay more for fuel and bills, discretionary high-street shops often feel the pinch first."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "neutral",
+      "macro": { "inflationPct": 3.0, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q3-wet-summer",
+        "category": "Consumer Watch",
+        "headline": "UNSEASONABLY WET SUMMER DAMPENS HIGH-STREET SALES",
+        "summary": "Rainy weekends keep shoppers indoors, hurting seasonal retail while household essentials hold firm.",
+        "whyItMoved": "Defensive companies selling everyday essentials often keep paying steady dividends when discretionary spending slows.",
+        "recapLine": "Rainy summer slowed Retail while Utilities and Foods stayed steady"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Weekday commuter numbers held firm, balancing quieter leisure trips to coastal towns.",
+          "priceChangePct": 1.0,
+          "whyItMoved": "Routine work travel kept Albion's cash register ticking over despite weaker weekend holiday bookings."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Families cooked at home more often, lifting steady sales of tinned goods and breakfast cereals.",
+          "priceChangePct": 3.4,
+          "whyItMoved": "Steady grocery demand plus another reliable dividend showed why consumer staples steady a portfolio."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Reservoirs are full and network reliability reached a three-year high.",
+          "priceChangePct": 2.4,
+          "whyItMoved": "Calm operations and generous quarterly dividends kept buyers interested while flashier sectors wobbled."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Analysts debate whether new chip orders will ramp up this autumn or slip into next year.",
+          "priceChangePct": -2.5,
+          "whyItMoved": "High-growth shares can dip simply on uncertainty, because investors expect rapid progress every single quarter."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Oil prices cooled modestly from spring highs after overseas producers increased output.",
+          "priceChangePct": -2.8,
+          "whyItMoved": "Commodity stocks tend to give back part of a rally once tight supplies begin to ease."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Summer wardrobes required early discounts to clear unsold stock before autumn.",
+          "priceChangePct": -6.5,
+          "whyItMoved": "Heavy discounting protects store traffic but cuts deeply into profit margins, pulling the share price lower."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.8, "inflationTrend": "down", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q4-tech-fever",
+        "category": "Market Gazette",
+        "headline": "TECH HYPE SURGES INTO YEAR-END FINALE",
+        "summary": "Enthusiasm for artificial intelligence hardware drives a sharp rally in chipmakers across the market.",
+        "whyItMoved": "Headlines can push popular shares far ahead of actual profits—exciting on the way up, but fragile if anything disappoints.",
+        "recapLine": "Chip hype lifted Apex sharply; steady firms paid Year 1 dividends"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Festive travel bookings are ahead of last year; engineers finished track maintenance early.",
+          "priceChangePct": 3.8,
+          "whyItMoved": "Busy seasonal trains and smooth operations lifted confidence in Albion's earnings and dividend."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Holiday baking supplies sold well, keeping annual revenue comfortably on target.",
+          "priceChangePct": 2.1,
+          "whyItMoved": "Predictable festive grocery demand delivered another quiet, reliable gain."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Winter power demand remained steady; management hinted at reviewing the dividend next year.",
+          "priceChangePct": 1.5,
+          "whyItMoved": "A solid year of four uninterrupted dividend cheques reinforced Severn's reputation for reliability."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Headline hype surrounds Apex's next-generation chip, though actual profits remain quite thin.",
+          "priceChangePct": 14.0,
+          "whyItMoved": "Investors rushed in on big headlines, lifting the price sharply—making expectations very high for next quarter."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Cold European weather boosted winter heating demand for North Sea gas.",
+          "priceChangePct": 4.2,
+          "whyItMoved": "Stronger winter gas sales improved cash flow and comfortably funded Caledonia's quarterly payout."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Giftware sales improved in December, helping clear autumn inventory without steep markdowns.",
+          "priceChangePct": 5.5,
+          "whyItMoved": "A healthier festive season reassured investors after a tough summer on the high street."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "bear",
+      "macro": { "inflationPct": 2.9, "inflationTrend": "flat", "interestRatePct": 3.75 },
+      "eventCard": {
+        "id": "q5-chip-delay",
+        "category": "Risk Lesson",
+        "headline": "FACTORY BOTTLENECK RATTLES HIGH-FLYING TECH",
+        "summary": "A six-month production delay at a key supplier wipes out recent hype in speculative chip shares.",
+        "whyItMoved": "When a share is priced for perfection and pays no dividend, even temporary bad news can trigger a sharp fall. Spreading holdings across sectors softens the blow.",
+        "recapLine": "Chip factory delay hit Tech hard; dividend payers cushioned portfolios"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Winter timetables ran smoothly with steady season-ticket renewals from commuters.",
+          "priceChangePct": 1.5,
+          "whyItMoved": "While tech headlines dominated the news, commuters still bought train tickets—proving the value of unrelated sectors."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Grain costs eased slightly, nudging bakery profit margins gently upward.",
+          "priceChangePct": 2.2,
+          "whyItMoved": "Steady food profits and regular cash dividends gave diversified investors welcome stability during a tech sell-off."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Quiet quarter on the grid; dividend paid on schedule like clockwork.",
+          "priceChangePct": 2.0,
+          "whyItMoved": "Boring can be wonderful in a bumpy quarter—cash dividends keep arriving even when flashy stocks stumble."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Rumours circulate that overseas silicon packaging factories are struggling to meet Apex's delivery timetable.",
+          "priceChangePct": -13.5,
+          "whyItMoved": "Because last quarter's rally priced in flawless execution, a six-month delay caused impatient investors to sell all at once."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Energy markets traded sideways as winter ended with normal fuel inventories.",
+          "priceChangePct": -0.8,
+          "whyItMoved": "With oil and gas prices largely unchanged, Caledonia drifted quietly while paying its quarterly dividend."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Post-holiday January trading was subdued, though online orders grew steadily.",
+          "priceChangePct": -1.5,
+          "whyItMoved": "Quiet winter shopping led to a minor pullback, far milder than the swing in high-growth tech."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.6, "inflationTrend": "down", "interestRatePct": 3.75 },
+      "eventCard": {
+        "id": "q6-rates-steady",
+        "category": "Macro Event",
+        "headline": "CENTRAL BANK HOLDS RATES STEADY",
+        "summary": "Markets breathe a sigh of relief as borrowing costs remain unchanged for the quarter.",
+        "whyItMoved": "Stable interest rates make it easier for businesses to plan investments and keep dividend yields looking attractive.",
+        "recapLine": "Central Bank held rates steady; Albion Rail opened new routes"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Passenger numbers hit a 5-year high; new regional routes are opening next quarter.",
+          "priceChangePct": 6.2,
+          "whyItMoved": "Rising passenger volumes plus stable borrowing costs for new carriages lifted both earnings and confidence."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket sales, though packaging costs ticked up slightly.",
+          "priceChangePct": -1.5,
+          "whyItMoved": "Slightly higher packaging bills caused a mild dip, though the quarterly dividend remained untouched."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Stable interest rates keep Severn's borrowing costs predictable for water pipe renewals.",
+          "priceChangePct": 2.8,
+          "whyItMoved": "Utilities borrow heavily to maintain infrastructure, so steady interest rates are welcome news for shareholders."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Engineers are qualifying a backup supplier, though deliveries remain a quarter away.",
+          "priceChangePct": 3.5,
+          "whyItMoved": "Reassurance about a backup factory helped calm nerves and sparked a modest recovery."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Offshore wind turbines hit peak output, adding cleaner cash flow alongside oil fields.",
+          "priceChangePct": 3.0,
+          "whyItMoved": "Diversifying its own energy mix made Caledonia's revenue a little steadier than pure oil drillers."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Spring homeware launches drew healthy store visits as household budgets stabilised.",
+          "priceChangePct": 4.0,
+          "whyItMoved": "Steady interest rates eased mortgage worries, encouraging families to spend on home updates."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "bear",
+      "macro": { "inflationPct": 3.2, "inflationTrend": "up", "interestRatePct": 4.0 },
+      "eventCard": {
+        "id": "q7-consumer-chill",
+        "category": "Economic Brief",
+        "headline": "HOUSEHOLDS TIGHTEN BELTS AMID STICKY BILLS",
+        "summary": "Slower wage growth makes families cautious on big purchases, favouring essential goods and steady payers.",
+        "whyItMoved": "During mild slowdowns, cyclical sectors like retail and energy often dip while essentials and utilities hold their ground.",
+        "recapLine": "Cautious household spending weighed on Retail and Energy"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Leisure rail passes softened slightly, though weekday business routes remained busy.",
+          "priceChangePct": -1.2,
+          "whyItMoved": "Fewer leisure trips trimmed growth slightly, but steady commuter fares cushioned the dip."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Shoppers traded restaurant meals for supermarket groceries, lifting pantry volumes.",
+          "priceChangePct": 4.1,
+          "whyItMoved": "When families eat out less, everyday food makers often see stronger sales—an ideal defensive balance."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Essential water and power bills remained steady; cash reserves sit comfortably above plan.",
+          "priceChangePct": 1.9,
+          "whyItMoved": "Essential services stay in demand through every part of the economic cycle."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Corporate tech clients delayed minor hardware upgrades while reviewing annual budgets.",
+          "priceChangePct": -5.4,
+          "whyItMoved": "Without a dividend cushion, slower order momentum caused investors to mark the share price down."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Slower factory activity across Europe trimmed short-term demand for industrial fuel.",
+          "priceChangePct": -4.6,
+          "whyItMoved": "Energy demand moves closely with industrial activity, making it more cyclical than utilities or groceries."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Shoppers focused on value basics rather than higher-margin seasonal clothing.",
+          "priceChangePct": -5.8,
+          "whyItMoved": "High-street retailers feel tight household budgets immediately as shoppers postpone non-essential buys."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.7, "inflationTrend": "down", "interestRatePct": 4.0 },
+      "eventCard": {
+        "id": "q8-dividend-lift",
+        "category": "Dividend Watch",
+        "headline": "CASH-RICH FIRMS RAISE QUARTERLY DIVIDENDS",
+        "summary": "Strong cash generation prompts Albion Rail and Severn Grid to lift their shareholder payouts for Year 3.",
+        "whyItMoved": "Growing dividends reward patient owners twice: more cash in your account each quarter, and often a higher share price too.",
+        "recapLine": "Albion Rail and Severn Grid raised their quarterly dividends"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "New routes are already profitable; the board plans to raise the quarterly dividend from £1.10 to £1.25.",
+          "priceChangePct": 5.5,
+          "nextDividend": 1.25,
+          "whyItMoved": "A higher dividend signals management's confidence in durable profits and directly boosts shareholder income."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Efficient distribution centres lifted margins; quarterly dividend nudges up from £0.55 to £0.60.",
+          "priceChangePct": 3.0,
+          "nextDividend": 0.6,
+          "whyItMoved": "Even modest dividend increases add up meaningfully when reinvested across multiple quarters."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower maintenance costs allow Severn to raise its quarterly payout from £0.95 to £1.05.",
+          "priceChangePct": 4.4,
+          "nextDividend": 1.05,
+          "whyItMoved": "Income-focused investors gladly paid a little more for a dependable share delivering an even bigger payout."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Backup chip factory passed final quality checks; full shipments begin next quarter.",
+          "priceChangePct": 6.8,
+          "whyItMoved": "Solving the supply bottleneck restored confidence that delayed revenue will soon arrive."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Cash flow remains healthy; board maintains the £0.85 quarterly payout.",
+          "priceChangePct": 2.2,
+          "whyItMoved": "Confirming the dividend reassured income investors that energy cash flows remained well covered."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Tighter stock control prevented clearance sales, helping profit margins stabilise.",
+          "priceChangePct": 2.8,
+          "whyItMoved": "Disciplined inventory management showed Mayfair could stay profitable even in cautious shopping weather."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "neutral",
+      "macro": { "inflationPct": 2.2, "inflationTrend": "down", "interestRatePct": 3.75 },
+      "eventCard": {
+        "id": "q9-fuel-drop",
+        "category": "Sector Dispatch",
+        "headline": "GLOBAL OIL PRICES SLIDE ON FRESH SUPPLY",
+        "summary": "Cheaper fuel lowers operating bills for transport and retail while pressuring energy producers.",
+        "whyItMoved": "Holding sectors that react differently to the same event keeps your whole portfolio balanced when prices swing.",
+        "recapLine": "Oil prices dipped, lifting Transport and Retail while weighing on Energy"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Falling diesel prices cut quarterly fuel expenses just as passenger counts hit fresh highs.",
+          "priceChangePct": 5.4,
+          "whyItMoved": "Cheaper fuel widened rail profit margins—the mirror image of Quarter 2's energy spike."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Lower lorry haulage bills modestly improved supermarket delivery economics.",
+          "priceChangePct": 2.0,
+          "whyItMoved": "Lower transport costs gave a quiet tailwind to steady grocery earnings."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Operations remain calm and predictable; higher £1.05 dividend takes effect this quarter.",
+          "priceChangePct": 1.4,
+          "whyItMoved": "Severn continued delivering dependable cash payouts with very little share price drama."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "First large batches of new chips shipped to European cloud customers on schedule.",
+          "priceChangePct": 5.2,
+          "whyItMoved": "Delivering real hardware rather than promises rebuilt trust among cautious investors."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Abundant global oil supply pulled crude prices down sharply from last year's levels.",
+          "priceChangePct": -8.5,
+          "whyItMoved": "When oil prices drop, energy producers earn less per barrel—illustrating why putting everything in one sector is risky."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Cheaper petrol left families with extra spending money for spring high-street trips.",
+          "priceChangePct": 4.8,
+          "whyItMoved": "Lower household fuel bills acted like a mini pay rise for shoppers, boosting retail sales."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.1, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q10-tech-breakthrough",
+        "category": "Growth Report",
+        "headline": "BRITISH CHIPMAKER SIGNS LANDMARK TELECOMS DEAL",
+        "summary": "Apex Micro lands a three-year supply contract, turning early research spending into real revenue.",
+        "whyItMoved": "Higher-risk growth companies can deliver strong rewards once real contracts replace hype—especially when balanced by steady dividend payers.",
+        "recapLine": "Apex landed a major contract; broad market advanced calmly"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Steady summer bookings keep revenue on track, though new carriage deliveries add minor upfront costs.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Solid operational progress and a stronger dividend kept Albion moving smoothly forward."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "New healthy oat-bar line won nationwide supermarket placement.",
+          "priceChangePct": 2.6,
+          "whyItMoved": "Steady product launches help mature consumer businesses grow gently without taking big gambles."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Regulator approved a fair five-year pricing plan covering grid investments.",
+          "priceChangePct": 1.6,
+          "whyItMoved": "Regulatory clarity removed uncertainty around Severn's long-term dividend reliability."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Telecoms operators tested Apex's low-power chip with standout battery savings; contract talks near completion.",
+          "priceChangePct": 12.5,
+          "whyItMoved": "Turning promising prototypes into a multi-year paying contract validated years of reinvested profits."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Oil prices found a floor while offshore wind output stayed strong.",
+          "priceChangePct": 3.4,
+          "whyItMoved": "Once fuel prices stopped falling, value-minded buyers returned for Caledonia's steady dividend yield."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Sunny weekends and tidy stores supported healthy full-price summer sales.",
+          "priceChangePct": 3.6,
+          "whyItMoved": "Selling goods at full price rather than discount rates gave Mayfair's margins a welcome lift."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.2, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q11-autumn-infrastructure",
+        "category": "Policy Brief",
+        "headline": "AUTUMN BUDGET BACKS REGIONAL RAIL & CLEAN GRID",
+        "summary": "Public co-funding for regional transport and modern power lines boosts UK infrastructure businesses.",
+        "whyItMoved": "Long-term investment announcements lift firms with durable physical networks and predictable contracts.",
+        "recapLine": "Infrastructure funding lifted Albion Rail and Severn Grid"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Regional councils shortlisted Albion for two newly funded commuter corridors.",
+          "priceChangePct": 5.8,
+          "whyItMoved": "Public co-investment lowers Albion's expansion cost and extends its long-term revenue runway."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Harvest grain prices remained favourable, keeping grocery margins comfortable.",
+          "priceChangePct": 1.9,
+          "whyItMoved": "Consistent margins and another dividend cheque reinforced Thames Valley's quiet compounding."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Clean-grid grants help finance transformer upgrades without squeezing shareholder payouts.",
+          "priceChangePct": 4.2,
+          "whyItMoved": "Shared infrastructure funding strengthened Severn's balance sheet and made future dividends even safer."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Rapid revenue growth continues, though some investors pause to lock in recent gains.",
+          "priceChangePct": -2.2,
+          "whyItMoved": "After a big surge, normal profit-taking often causes brief pullbacks even when the business is doing well."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "New offshore wind lease approved alongside steady North Sea production.",
+          "priceChangePct": 2.8,
+          "whyItMoved": "Steady energy prices and long-term wind contracts brought calmer trading to Caledonia."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Autumn knitwear launched smoothly ahead of the festive shopping quarter.",
+          "priceChangePct": 2.1,
+          "whyItMoved": "Steady footfall and disciplined costs delivered a tidy, low-drama gain."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "bull",
+      "macro": { "inflationPct": 2.0, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "eventCard": {
+        "id": "q12-three-year-close",
+        "category": "Final Ledger",
+        "headline": "THREE-YEAR LEDGER CLOSES ON BALANCED GROWTH",
+        "summary": "Across twelve quarters of rallies, delays, and sector shifts, steady dividends and diversification proved their worth.",
+        "whyItMoved": "Investing is rarely about guessing one lucky winner—combining dependable dividend income with a spread of sectors lets time do the heavy lifting.",
+        "recapLine": "Final quarter closed Year 3 on calm, balanced gains"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Year-end passenger totals set a record; final £1.25 quarterly dividend confirmed.",
+          "priceChangePct": 3.2,
+          "whyItMoved": "Growing dividends plus steady commuter demand made Albion a cornerstone holding over three years."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Festive pantry sales closed another remarkably steady year.",
+          "priceChangePct": 2.4,
+          "whyItMoved": "Thames Valley never made dramatic headlines, yet quiet gains and twelve dividends compounded reliably."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Twelfth straight quarterly payout arrives on time as winter grid operations stay rock-solid.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Dependable cash payouts every quarter steadily built wealth regardless of short-term market mood."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Strong final-quarter chip deliveries cap an eventful three-year journey from hype to real profits.",
+          "priceChangePct": 6.4,
+          "whyItMoved": "Apex delivered big highs and sharp drops—showing why sizing risk carefully matters."
+        },
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Balanced oil and wind earnings close the year with another dependable dividend.",
+          "priceChangePct": 3.1,
+          "whyItMoved": "Energy swung up and down with fuel markets, hedging fuel costs elsewhere in a diversified portfolio."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Busy festive high streets round off a solid recovery from earlier retail dips.",
+          "priceChangePct": 3.5,
+          "whyItMoved": "Patience through rainy quarters paid off as consumer confidence and margins returned."
+        }
+      ]
+    }
+  ]
+}

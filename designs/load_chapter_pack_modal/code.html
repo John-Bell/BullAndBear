@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bull &amp; Bear — Add Chapter Pack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-cream': '#FAF7F2',
+        'card-white': '#FFFFFF',
+        'ink-border': '#E5DFD3',
+        'slate-ink': '#1C242B',
+        'racing-green': '#1B6B4E',
+        'terracotta-red': '#C04438',
+        'brass-gold': '#B8862B',
+        'primary': '#1B6B4E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EE',
+        'on-primary-container': '#003826',
+        'secondary': '#7F5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'error': '#C04438',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#680103',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3EFE6',
+        'on-surface': '#1C242B',
+        'on-surface-muted': '#575F67',
+        'outline': '#E5DFD3',
+        'outline-strong': '#CFC7B8',
+        'scrim': '#1C242B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Dimmed Background Home Screen Context -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+      <header class="bg-surface border-b border-outline">
+        <div class="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-headline text-headline-lg text-on-surface">Bull &amp; Bear</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center min-h-11 px-gutter-md rounded bg-surface-card border border-outline font-label text-label-md">Import Pack</span>
+            <span class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline">
+              <span class="material-symbols-outlined">settings</span>
+            </span>
+          </div>
+        </div>
+      </header>
+      <main class="max-w-2xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-headline text-headline-md text-on-surface">Chapter 2: Market Moods — Quarter 6 of 16</span>
+          <div class="bg-surface-subtle border border-outline rounded p-gutter-md h-16"></div>
+          <div class="min-h-11 rounded bg-primary"></div>
+        </div>
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-lg h-28"></div>
+      </main>
+    </div>
+
+    <!-- Scrim + Centered/Bottom-Sheet Modal Overlay -->
+    <div class="fixed inset-0 z-30 bg-scrim/55 flex items-end md:items-center justify-center p-0 md:p-gutter-lg">
+      <!-- COMPONENT: modal-standard -->
+      <section role="dialog" aria-modal="true" aria-labelledby="modal-pack-title" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-md bg-surface-card border border-outline rounded-t-lg md:rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Modal Header -->
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="modal-pack-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add Chapter Pack</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Import a custom market scenario to play alongside your chapters.</p>
+          </div>
+          <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Segmented Toggle: From URL | Upload JSON -->
+        <div role="tablist" aria-label="Import source" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs bg-surface-subtle border border-outline rounded">
+          <button id="tab-url" type="button" role="tab" aria-selected="true" aria-controls="panel-url" class="min-h-11 px-gutter-md rounded bg-surface-card border border-outline text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">From URL</span>
+          </button>
+          <button id="tab-json" type="button" role="tab" aria-selected="false" aria-controls="panel-json" class="min-h-11 px-gutter-md rounded text-on-surface-muted font-label text-label-md hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Upload JSON</span>
+          </button>
+        </div>
+
+        <!-- From URL Panel -->
+        <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="url" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pack URL</span>
+            <input type="url" value="https://example.com/packs/1970s-inflation.json" placeholder="https://example.com/packs/1970s-inflation.json" class="w-full min-h-11 px-gutter-md rounded bg-surface-card border border-outline-strong font-mono text-mono-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-md">Fetch &amp; Validate</span>
+          </button>
+        </div>
+
+        <!-- Upload JSON Panel (Hidden by default) -->
+        <div id="panel-json" role="tabpanel" aria-labelledby="tab-json" hidden class="flex flex-col gap-gutter-md">
+          <div class="border border-dashed border-outline-strong rounded-md p-gutter-lg bg-surface-subtle flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-muted" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Choose a .json chapter pack</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Files stay local on your device</span>
+          </div>
+        </div>
+
+        <!-- Validation Preview Box (Success State) -->
+        <div role="status" class="bg-primary-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">1970s Stagflation Pack (v1.0) — 16 Quarters, 6 Companies, Validated</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Your existing saves and progress will not be affected.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Install Pack</span>
+          </button>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabUrl = document.getElementById('tab-url');
+      var tabJson = document.getElementById('tab-json');
+      var panelUrl = document.getElementById('panel-url');
+      var panelJson = document.getElementById('panel-json');
+
+      function selectTab(activeTab, inactiveTab, showPanel, hidePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.classList.add('bg-surface-card', 'border', 'border-outline', 'text-on-surface');
+        activeTab.classList.remove('text-on-surface-muted');
+
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.classList.remove('bg-surface-card', 'border', 'border-outline', 'text-on-surface');
+        inactiveTab.classList.add('text-on-surface-muted');
+
+        showPanel.hidden = false;
+        hidePanel.hidden = true;
+      }
+
+      if (tabUrl && tabJson && panelUrl && panelJson) {
+        tabUrl.addEventListener('click', function () {
+          selectTab(tabUrl, tabJson, panelUrl, panelJson);
+        });
+        tabJson.addEventListener('click', function () {
+          selectTab(tabJson, tabUrl, panelJson, panelUrl);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bull &amp; Bear — Buy/Sell Trade Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-cream': '#FAF7F2',
+        'card-white': '#FFFFFF',
+        'ink-border': '#E5DFD3',
+        'slate-ink': '#1C242B',
+        'racing-green': '#1B6B4E',
+        'terracotta-red': '#C04438',
+        'brass-gold': '#B8862B',
+        'primary': '#1B6B4E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EE',
+        'on-primary-container': '#003826',
+        'secondary': '#7F5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'error': '#C04438',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#680103',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3EFE6',
+        'on-surface': '#1C242B',
+        'on-surface-muted': '#575F67',
+        'outline': '#E5DFD3',
+        'outline-strong': '#CFC7B8',
+        'scrim': '#1C242B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Dimmed Main Trading Board Context -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+      <header class="bg-surface border-b border-outline">
+        <div class="max-w-2xl mx-auto px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </span>
+            <span class="font-mono text-mono-lg text-on-surface tabular-nums">Q6 / 16</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">BULL MARKET</span>
+        </div>
+      </header>
+      <main class="max-w-2xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-md grid grid-cols-3 gap-gutter-sm h-16"></div>
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md h-44"></div>
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md h-44"></div>
+      </main>
+    </div>
+
+    <!-- Scrim + Bottom-Sheet Trade Modal -->
+    <div class="fixed inset-0 z-30 bg-scrim/55 flex items-end md:items-center justify-center p-0 md:p-gutter-lg">
+      <!-- COMPONENT: modal-standard -->
+      <section role="dialog" aria-modal="true" aria-labelledby="trade-sheet-title" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-md bg-surface-card border border-outline rounded-t-lg md:rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Header: Buy Albion Rail Co. + £42.50 + Close (X) -->
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="trade-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Buy Albion Rail Co.</h1>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Current share price</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">£42.50</span>
+            </div>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close trade sheet" class="shrink-0 inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Current Position Strip -->
+        <div class="bg-surface-subtle border border-outline rounded-md p-gutter-md grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">You own</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">80 shares</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Cash available</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">£2,150.00</span>
+          </div>
+        </div>
+
+        <!-- Quantity Selector Stepper + Quick-Tap Preset Pills -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quantity</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="qty-minus" type="button" aria-label="Decrease share quantity" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums min-w-28 text-center">10 shares</span>
+              <button id="qty-plus" type="button" aria-label="Increase share quantity" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" data-preset="1" class="preset-btn min-h-11 px-gutter-sm rounded-full bg-surface-subtle border border-outline text-on-surface font-mono text-mono-sm hover:border-outline-strong transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">+1</span>
+            </button>
+            <button type="button" data-preset="5" class="preset-btn min-h-11 px-gutter-sm rounded-full bg-surface-subtle border border-outline text-on-surface font-mono text-mono-sm hover:border-outline-strong transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">+5</span>
+            </button>
+            <button type="button" data-preset="10" class="preset-btn min-h-11 px-gutter-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">+10</span>
+            </button>
+            <button type="button" data-preset="max" class="preset-btn min-h-11 px-gutter-sm rounded-full bg-surface-subtle border border-outline text-on-surface font-label text-label-md hover:border-outline-strong transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Max</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Calculation Summary Box -->
+        <div class="bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Order Total</span>
+            <span id="order-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">£425.00</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Cash After Trade</span>
+            <span id="cash-after" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">£1,725.00</span>
+          </div>
+        </div>
+
+        <!-- Primary Racing-Green CTA -->
+        <footer>
+          <!-- COMPONENT: button-primary -->
+          <button id="cta-queue" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="cta-label" data-design-text-token="label-lg">Queue Buy Order (10 shares)</span>
+          </button>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var price = 42.5;
+      var cash = 2150.0;
+      var maxShares = Math.floor(cash / price);
+      var qty = 10;
+
+      var qtyDisplay = document.getElementById('qty-display');
+      var orderTotal = document.getElementById('order-total');
+      var cashAfter = document.getElementById('cash-after');
+      var ctaLabel = document.getElementById('cta-label');
+      var minusBtn = document.getElementById('qty-minus');
+      var plusBtn = document.getElementById('qty-plus');
+      var presetBtns = document.querySelectorAll('.preset-btn');
+
+      function formatGBP(n) {
+        return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function render() {
+        var total = qty * price;
+        var remaining = cash - total;
+        if (qtyDisplay) qtyDisplay.textContent = qty + (qty === 1 ? ' share' : ' shares');
+        if (orderTotal) orderTotal.textContent = formatGBP(total);
+        if (cashAfter) cashAfter.textContent = formatGBP(remaining);
+        if (ctaLabel) ctaLabel.textContent = 'Queue Buy Order (' + qty + (qty === 1 ? ' share)' : ' shares)');
+      }
+
+      if (minusBtn) {
+        minusBtn.addEventListener('click', function () {
+          if (qty > 1) {
+            qty -= 1;
+            render();
+          }
+        });
+      }
+
+      if (plusBtn) {
+        plusBtn.addEventListener('click', function () {
+          if (qty < maxShares) {
+            qty += 1;
+            render();
+          }
+        });
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-preset');
+          if (val === 'max') {
+            qty = maxShares;
+          } else {
+            var add = parseInt(val, 10) || 0;
+            qty = Math.min(maxShares, qty + add);
+          }
+          render();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

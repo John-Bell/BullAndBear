@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bull &amp; Bear — Chapter Hub &amp; Investor Dossier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-cream': '#FAF7F2',
+        'card-white': '#FFFFFF',
+        'ink-border': '#E5DFD3',
+        'slate-ink': '#1C242B',
+        'racing-green': '#1B6B4E',
+        'terracotta-red': '#C04438',
+        'brass-gold': '#B8862B',
+        'primary': '#1B6B4E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EE',
+        'on-primary-container': '#003826',
+        'secondary': '#7F5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'error': '#C04438',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#680103',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3EFE6',
+        'on-surface': '#1C242B',
+        'on-surface-muted': '#575F67',
+        'outline': '#E5DFD3',
+        'outline-strong': '#CFC7B8',
+        'scrim': '#1C242B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md md:text-headline-lg text-on-surface tracking-tight">Bull &amp; Bear</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded bg-surface-card border border-outline text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Import Pack</span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded bg-surface-card border border-outline text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Prominent Resume Active Run Card -->
+      <section aria-labelledby="active-run-heading">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active run" class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Active Run</span>
+              </div>
+              <h2 id="active-run-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Chapter 2: Market Moods — Quarter 6 of 16</h2>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md bg-surface-subtle border border-outline rounded p-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Net Worth</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">£12,480</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Index Benchmark</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface-muted tabular-nums">£11,920</span>
+            </div>
+          </div>
+
+          <footer>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-80">
+              <span data-design-text-token="label-lg">Continue Quarter 6</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Compact Investor Dossier Summary Strip -->
+      <section aria-labelledby="dossier-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="dossier-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Investor Dossier</h2>
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Chapters Completed</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1 / 5</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Best Beat vs Index</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+8.4%</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Unlocked Concepts</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Dividends</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">balance</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Risk &amp; Spread</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-outline">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Bull &amp; Bear Cycles</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Vertical List of Chapter Cards -->
+      <section aria-labelledby="chapters-heading" class="flex flex-col gap-gutter-md pb-gutter-xl">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="chapters-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Chapters</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">4 available</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Chapter 1: Completed -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Chapter 1</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface text-balance">The Basics — Dividends &amp; Risk</h3>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+              </span>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Beat index by <strong class="font-mono text-primary tabular-nums">+8.4%</strong></span>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-subtle">
+                <span data-design-text-token="label-md">Replay</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Chapter 2: In Progress -->
+          <a href="#chapter-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Chapter 2</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface text-balance">Market Moods — Bull &amp; Bear</h3>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">In Progress</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Quarter 6 of 16 · Tap to resume</p>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <!-- Chapter 3: Locked / Next Up -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-disabled="true" class="bg-surface-subtle border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm opacity-90">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Chapter 3</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Price vs. Value</h3>
+              </div>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-card text-on-surface-muted border border-outline">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Next Up</span>
+              </span>
+            </header>
+            <div class="pt-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">+ Unlocks Price-to-Profit</span>
+            </div>
+          </article>
+
+          <!-- Custom Pack Card -->
+          <a href="#custom-pack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Community Scenario</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">1970s Stagflation</h3>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">link</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Loaded from URL</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">16 Quarters · 6 Companies · Ready to play</p>
+              <span class="material-symbols-outlined text-on-surface-muted" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
