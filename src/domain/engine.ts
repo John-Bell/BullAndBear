@@ -73,6 +73,7 @@ export interface GameRunState {
   peRatios: Record<string, number | undefined>;
   marketMood: 'bull' | 'neutral' | 'bear';
   macro?: MacroSnapshot;
+  currentEventCard: EventCard | null;
   queuedOrders: QueuedOrder[];
   indexBenchmark: IndexBenchmarkState;
   totalDividendsCollected: number;
@@ -141,14 +142,12 @@ export function createInitialRunState(
     indexHoldings[company.id] = allocationPerCompany / company.initialPrice;
   }
 
-  const firstQuarter = pack.deck[0]!;
-
   return {
     runId,
     packId: pack.packId,
     packVersion: pack.packVersion,
     status: 'in_progress',
-    currentQuarter: 1,
+    currentQuarter: 0,
     totalQuarters: pack.rules.totalQuarters,
     currencySymbol: pack.rules.currencySymbol,
     startingCash: roundMoney(pack.rules.startingCash),
@@ -158,8 +157,9 @@ export function createInitialRunState(
     lastChangePct,
     dividends,
     peRatios,
-    marketMood: firstQuarter.marketMood,
-    macro: firstQuarter.macro ? { ...firstQuarter.macro } : undefined,
+    marketMood: 'neutral',
+    macro: undefined,
+    currentEventCard: null,
     queuedOrders: [],
     indexBenchmark: {
       holdings: indexHoldings,
@@ -170,6 +170,30 @@ export function createInitialRunState(
     startedAt: nowIso,
     updatedAt: nowIso,
   };
+}
+
+export function isOpeningPhase(state: GameRunState): boolean {
+  return state.currentQuarter === 0;
+}
+
+export function getCurrentQuarterCard(
+  state: GameRunState,
+  pack: ChapterPack,
+): QuarterDeckCard | null {
+  if (state.currentQuarter < 1) return null;
+  return pack.deck[state.currentQuarter - 1] ?? null;
+}
+
+export function getCurrentEventCard(
+  state: GameRunState,
+  pack: ChapterPack,
+): EventCard | null {
+  if (state.currentQuarter < 1) return null;
+  return (
+    state.currentEventCard ??
+    pack.deck[state.currentQuarter - 1]?.eventCard ??
+    null
+  );
 }
 
 function hasOwnKey(obj: Record<string, unknown>, key: string): boolean {
@@ -342,11 +366,10 @@ export function getBoardCompanies(
   state: GameRunState,
   pack: ChapterPack,
 ): CompanyBoardView[] {
-  const quarterIndex = Math.min(
-    Math.max(state.currentQuarter - 1, 0),
-    pack.deck.length - 1,
-  );
-  const quarterCard: QuarterDeckCard | undefined = pack.deck[quarterIndex];
+  const quarterCard: QuarterDeckCard | undefined =
+    state.currentQuarter >= 1
+      ? pack.deck[Math.min(state.currentQuarter - 1, pack.deck.length - 1)]
+      : undefined;
   const reportByCompany = new Map(
     (quarterCard?.companyReports ?? []).map((r) => [r.companyId, r]),
   );
@@ -471,11 +494,19 @@ export function resolveQuarter(
     return { ok: false, error: 'This chapter run is already completed.' };
   }
 
-  const quarterCard = pack.deck[state.currentQuarter - 1];
+  const targetQuarter = state.currentQuarter + 1;
+  if (targetQuarter > pack.rules.totalQuarters) {
+    return {
+      ok: false,
+      error: `All ${pack.rules.totalQuarters} quarters have already been resolved.`,
+    };
+  }
+
+  const quarterCard = pack.deck[targetQuarter - 1];
   if (!quarterCard) {
     return {
       ok: false,
-      error: `Missing deck card for quarter ${state.currentQuarter}.`,
+      error: `Missing deck card for quarter ${targetQuarter}.`,
     };
   }
 
@@ -649,7 +680,7 @@ export function resolveQuarter(
     : `${quarterCard.eventCard.headline}${dividendSnippet}`;
 
   const recap: QuarterRecap = {
-    quarter: state.currentQuarter,
+    quarter: targetQuarter,
     eventCard: quarterCard.eventCard,
     portfolioValueBefore,
     portfolioValueAfter,
@@ -663,26 +694,21 @@ export function resolveQuarter(
     recapBannerLine,
   };
 
-  const isFinalQuarter = state.currentQuarter >= pack.rules.totalQuarters;
-  const nextQuarter = isFinalQuarter
-    ? state.currentQuarter
-    : state.currentQuarter + 1;
-  const nextQuarterCard = pack.deck[nextQuarter - 1];
+  const isFinalQuarter = targetQuarter >= pack.rules.totalQuarters;
 
   const nextState: GameRunState = {
     ...state,
     status: isFinalQuarter ? 'completed' : 'in_progress',
-    currentQuarter: nextQuarter,
+    currentQuarter: targetQuarter,
     cash: nextCash,
     holdings: nextHoldings,
     prices: nextPrices,
     lastChangePct: nextLastChangePct,
     dividends: nextDividends,
     peRatios: nextPeRatios,
-    marketMood: nextQuarterCard?.marketMood ?? state.marketMood,
-    macro: nextQuarterCard?.macro
-      ? { ...nextQuarterCard.macro }
-      : state.macro,
+    marketMood: quarterCard.marketMood,
+    macro: quarterCard.macro ? { ...quarterCard.macro } : state.macro,
+    currentEventCard: quarterCard.eventCard,
     queuedOrders: [],
     indexBenchmark: {
       holdings: { ...state.indexBenchmark.holdings },

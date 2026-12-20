@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -8,16 +9,22 @@ import {
   Scale,
   Settings,
   Sparkles,
+  Trash2,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
 import { getPortfolioSummary } from '../domain/engine';
-import { formatSignedPct, formatWholeMoney } from '../domain/format';
+import {
+  formatQuarterLabel,
+  formatSignedPct,
+  formatWholeMoney,
+} from '../domain/format';
 import type {
   ActiveRunRecord,
   CompletedDossierRecord,
   InstalledPackRecord,
 } from '../storage/db';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 
 interface HubScreenProps {
   installedPacks: InstalledPackRecord[];
@@ -25,6 +32,7 @@ interface HubScreenProps {
   completedDossier: CompletedDossierRecord[];
   onResumeRun: (runId: string) => void;
   onStartChapter: (packId: string) => void;
+  onDeletePack: (packId: string) => Promise<void>;
   onOpenImport: () => void;
   onOpenSettings: () => void;
 }
@@ -44,9 +52,13 @@ export function HubScreen({
   completedDossier,
   onResumeRun,
   onStartChapter,
+  onDeletePack,
   onOpenImport,
   onOpenSettings,
 }: HubScreenProps) {
+  const [packPendingDelete, setPackPendingDelete] =
+    useState<InstalledPackRecord | null>(null);
+
   const latestActiveRun = activeRuns[0] ?? null;
   const activeRunByPack = new Map(activeRuns.map((run) => [run.packId, run]));
 
@@ -125,9 +137,8 @@ export function HubScreen({
                     {latestActiveRun.frozenPackSnapshot.chapterNumber
                       ? `Chapter ${latestActiveRun.frozenPackSnapshot.chapterNumber}: `
                       : ''}
-                    {latestActiveRun.frozenPackSnapshot.title} — Quarter{' '}
-                    {latestActiveRun.state.currentQuarter} of{' '}
-                    {latestActiveRun.state.totalQuarters}
+                    {latestActiveRun.frozenPackSnapshot.title} —{' '}
+                    {formatQuarterLabel(latestActiveRun.state.currentQuarter)}
                   </h2>
                 </div>
               </header>
@@ -164,7 +175,8 @@ export function HubScreen({
                   className="w-full inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-80"
                 >
                   <span>
-                    Continue Quarter {latestActiveRun.state.currentQuarter}
+                    Continue{' '}
+                    {formatQuarterLabel(latestActiveRun.state.currentQuarter)}
                   </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -278,11 +290,9 @@ export function HubScreen({
               // In Progress Card
               if (activeRun) {
                 return (
-                  <button
+                  <article
                     key={record.packId}
-                    type="button"
-                    onClick={() => onResumeRun(activeRun.runId)}
-                    className="text-left bg-surface-card border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-120 ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="bg-surface-card border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md"
                   >
                     <header className="w-full flex items-start justify-between gap-gutter-sm">
                       <div className="flex flex-col gap-gutter-xs">
@@ -297,17 +307,33 @@ export function HubScreen({
                         In Progress
                       </span>
                     </header>
-                    <div className="w-full flex items-center justify-between gap-gutter-sm pt-gutter-xs">
-                      <p className="font-body text-body-md text-on-surface-muted">
-                        Quarter {activeRun.state.currentQuarter} of{' '}
-                        {activeRun.state.totalQuarters} · Tap to resume
-                      </p>
-                      <ChevronRight
-                        className="w-5 h-5 text-primary shrink-0"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
+                    <footer className="w-full flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+                      <button
+                        type="button"
+                        onClick={() => onResumeRun(activeRun.runId)}
+                        className="flex-1 inline-flex items-center justify-between gap-gutter-sm min-h-11 px-gutter-md rounded-[8px] text-left bg-surface-subtle hover:bg-primary-container/40 transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <span className="font-body text-body-md text-on-surface">
+                          {formatQuarterLabel(activeRun.state.currentQuarter)} ·
+                          Tap to resume
+                        </span>
+                        <ChevronRight
+                          className="w-5 h-5 text-primary shrink-0"
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isCustom && (
+                        <button
+                          type="button"
+                          aria-label={`Delete ${record.pack.title}`}
+                          onClick={() => setPackPendingDelete(record)}
+                          className="shrink-0 inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline text-error hover:bg-error-container transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                        >
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      )}
+                    </footer>
+                  </article>
                 );
               }
 
@@ -351,13 +377,25 @@ export function HubScreen({
                           {formatSignedPct(bestCompletion.beatIndexPct)}
                         </strong>
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => onStartChapter(record.packId)}
-                        className="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded-[8px] bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-120 ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      >
-                        Replay
-                      </button>
+                      <div className="flex items-center gap-gutter-sm">
+                        {isCustom && (
+                          <button
+                            type="button"
+                            aria-label={`Delete ${record.pack.title}`}
+                            onClick={() => setPackPendingDelete(record)}
+                            className="inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline text-error hover:bg-error-container transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                          >
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onStartChapter(record.packId)}
+                          className="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded-[8px] bg-surface-card border border-outline-strong text-on-surface font-label text-label-md transition-colors duration-120 ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          Replay
+                        </button>
+                      </div>
                     </footer>
                   </article>
                 );
@@ -407,14 +445,26 @@ export function HubScreen({
                       {record.pack.rules.totalQuarters} Quarters ·{' '}
                       {record.pack.companies.length} Companies
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onStartChapter(record.packId)}
-                      className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg rounded-[8px] bg-primary text-on-primary font-label text-label-md transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <span>Start Chapter</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                    <div className="flex items-center gap-gutter-sm">
+                      {isCustom && (
+                        <button
+                          type="button"
+                          aria-label={`Delete ${record.pack.title}`}
+                          onClick={() => setPackPendingDelete(record)}
+                          className="inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline text-error hover:bg-error-container transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                        >
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onStartChapter(record.packId)}
+                        className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg rounded-[8px] bg-primary text-on-primary font-label text-label-md transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <span>Start Chapter</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </footer>
                 </article>
               );
@@ -422,6 +472,19 @@ export function HubScreen({
           </div>
         </section>
       </main>
+
+      {packPendingDelete && (
+        <ConfirmDialog
+          title={`Delete "${packPendingDelete.pack.title}"?`}
+          description="This permanently removes this imported chapter pack along with any saved runs and dossier history for it. Other chapters remain untouched."
+          confirmLabel="Delete Pack"
+          onCancel={() => setPackPendingDelete(null)}
+          onConfirm={async () => {
+            await onDeletePack(packPendingDelete.packId);
+            setPackPendingDelete(null);
+          }}
+        />
+      )}
     </div>
   );
 }

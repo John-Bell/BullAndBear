@@ -1,12 +1,15 @@
 {
   "schemaVersion": 1,
   "packId": "ch01-basics",
-  "packVersion": "1.0.0",
+  "packVersion": "1.1.0",
   "chapterNumber": 1,
   "title": "The Basics — Dividends & Risk",
   "subtitle": "Steady income vs. bumpy rides",
   "description": "Learn how regular dividend payouts cushion market dips, why spreading your money across different industries lowers risk, and why calm decisions beat chasing hype.",
-  "conceptsUnlocked": ["Dividends", "Risk & Spread"],
+  "conceptsUnlocked": [
+    "Dividends",
+    "Risk & Spread"
+  ],
   "uiUnlocks": {
     "showMarketMood": false,
     "showPE": false,
@@ -77,7 +80,11 @@
     {
       "quarter": 1,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.4, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q1-spring-opening",
         "category": "Market Dispatch",
@@ -128,7 +135,11 @@
     {
       "quarter": 2,
       "marketMood": "neutral",
-      "macro": { "inflationPct": 3.1, "inflationTrend": "up", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 3.1,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q2-oil-squeeze",
         "category": "Sector Dispatch",
@@ -179,7 +190,11 @@
     {
       "quarter": 3,
       "marketMood": "neutral",
-      "macro": { "inflationPct": 3.0, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 3.0,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q3-wet-summer",
         "category": "Consumer Watch",
@@ -230,7 +245,11 @@
     {
       "quarter": 4,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.8, "inflationTrend": "down", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 2.8,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q4-tech-fever",
         "category": "Market Gazette",
@@ -260,7 +279,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Headline hype surrounds Apex's next-generation chip, though actual profits remain quite thin.",
+          "previewReport": "Analyst coverage surged around Apex's next-generation chip prototype; quarterly net profit remains minimal.",
           "priceChangePct": 14.0,
           "whyItMoved": "Investors rushed in on big headlines, lifting the price sharply—making expectations very high for next quarter."
         },
@@ -281,13 +300,17 @@
     {
       "quarter": 5,
       "marketMood": "bear",
-      "macro": { "inflationPct": 2.9, "inflationTrend": "flat", "interestRatePct": 3.75 },
+      "macro": {
+        "inflationPct": 2.9,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
       "eventCard": {
         "id": "q5-chip-delay",
-        "category": "Risk Lesson",
+        "category": "Tech & Supply",
         "headline": "FACTORY BOTTLENECK RATTLES HIGH-FLYING TECH",
-        "summary": "A six-month production delay at a key supplier wipes out recent hype in speculative chip shares.",
-        "whyItMoved": "When a share is priced for perfection and pays no dividend, even temporary bad news can trigger a sharp fall. Spreading holdings across sectors softens the blow.",
+        "summary": "A six-month production delay at a key supplier wipes out recent gains in speculative chip shares.",
+        "whyItMoved": "When a share's price already assumes everything will go right and it pays no dividend, even temporary bad news can trigger a sharp fall. Spreading holdings across sectors softens the blow.",
         "recapLine": "Chip factory delay hit Tech hard; dividend payers cushioned portfolios"
       },
       "companyReports": [
@@ -311,9 +334,9 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Rumours circulate that overseas silicon packaging factories are struggling to meet Apex's delivery timetable.",
+          "previewReport": "Overseas silicon packaging factories confirmed a six-month production delay on Apex's flagship chip deliveries.",
           "priceChangePct": -13.5,
-          "whyItMoved": "Because last quarter's rally priced in flawless execution, a six-month delay caused impatient investors to sell all at once."
+          "whyItMoved": "Because last quarter's rally assumed flawless execution, a six-month delay caused impatient investors to sell all at once."
         },
         {
           "companyId": "caledonia-energy",
@@ -332,7 +355,11 @@
     {
       "quarter": 6,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.6, "inflationTrend": "down", "interestRatePct": 3.75 },
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
       "eventCard": {
         "id": "q6-rates-steady",
         "category": "Macro Event",
@@ -383,7 +410,11 @@
     {
       "quarter": 7,
       "marketMood": "bear",
-      "macro": { "inflationPct": 3.2, "inflationTrend": "up", "interestRatePct": 4.0 },
+      "macro": {
+        "inflationPct": 3.2,
+        "inflationTrend": "up",
+        "interestRatePct": 4.0
+      },
       "eventCard": {
         "id": "q7-consumer-chill",
         "category": "Economic Brief",
@@ -434,7 +465,11 @@
     {
       "quarter": 8,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.7, "inflationTrend": "down", "interestRatePct": 4.0 },
+      "macro": {
+        "inflationPct": 2.7,
+        "inflationTrend": "down",
+        "interestRatePct": 4.0
+      },
       "eventCard": {
         "id": "q8-dividend-lift",
         "category": "Dividend Watch",
@@ -488,7 +523,11 @@
     {
       "quarter": 9,
       "marketMood": "neutral",
-      "macro": { "inflationPct": 2.2, "inflationTrend": "down", "interestRatePct": 3.75 },
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
       "eventCard": {
         "id": "q9-fuel-drop",
         "category": "Sector Dispatch",
@@ -502,7 +541,7 @@
           "companyId": "albion-rail",
           "previewReport": "Falling diesel prices cut quarterly fuel expenses just as passenger counts hit fresh highs.",
           "priceChangePct": 5.4,
-          "whyItMoved": "Cheaper fuel widened rail profit margins—the mirror image of Quarter 2's energy spike."
+          "whyItMoved": "Cheaper fuel widened rail profit margins—the mirror image of Year 1 Q2's energy spike."
         },
         {
           "companyId": "thames-foods",
@@ -539,10 +578,14 @@
     {
       "quarter": 10,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.1, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q10-tech-breakthrough",
-        "category": "Growth Report",
+        "category": "Tech & Telecoms",
         "headline": "BRITISH CHIPMAKER SIGNS LANDMARK TELECOMS DEAL",
         "summary": "Apex Micro lands a three-year supply contract, turning early research spending into real revenue.",
         "whyItMoved": "Higher-risk growth companies can deliver strong rewards once real contracts replace hype—especially when balanced by steady dividend payers.",
@@ -569,7 +612,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Telecoms operators tested Apex's low-power chip with standout battery savings; contract talks near completion.",
+          "previewReport": "Apex signed a three-year supply contract with major telecoms operators following strong battery-saving tests on its low-power chip.",
           "priceChangePct": 12.5,
           "whyItMoved": "Turning promising prototypes into a multi-year paying contract validated years of reinvested profits."
         },
@@ -590,7 +633,11 @@
     {
       "quarter": 11,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.2, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q11-autumn-infrastructure",
         "category": "Policy Brief",
@@ -641,10 +688,14 @@
     {
       "quarter": 12,
       "marketMood": "bull",
-      "macro": { "inflationPct": 2.0, "inflationTrend": "flat", "interestRatePct": 3.5 },
+      "macro": {
+        "inflationPct": 2.0,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
       "eventCard": {
         "id": "q12-three-year-close",
-        "category": "Final Ledger",
+        "category": "Year-End Review",
         "headline": "THREE-YEAR LEDGER CLOSES ON BALANCED GROWTH",
         "summary": "Across twelve quarters of rallies, delays, and sector shifts, steady dividends and diversification proved their worth.",
         "whyItMoved": "Investing is rarely about guessing one lucky winner—combining dependable dividend income with a spread of sectors lets time do the heavy lifting.",

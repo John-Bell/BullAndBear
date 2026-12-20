@@ -18,6 +18,7 @@ import {
   saveActiveRunState,
   seedBuiltinPacks,
   startNewChapterRun,
+  wipeAllUserData,
   type ActiveRunRecord,
   type CompletedDossierRecord,
   type InstalledPackRecord,
@@ -78,6 +79,7 @@ interface AppState {
     | { ok: false; error: string }
   >;
   removeCustomPack: (packId: string) => Promise<void>;
+  resetAllData: () => Promise<void>;
   showToast: (message: string) => void;
   dismissToast: () => void;
 }
@@ -310,13 +312,52 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   removeCustomPack: async (packId: string) => {
     const deleted = await deleteInstalledPack(packId);
-    if (deleted) {
-      const installedPacks = await listInstalledPacks();
-      set({
+    if (!deleted) return;
+
+    const [installedPacks, activeRuns, completedDossier] = await Promise.all([
+      listInstalledPacks(),
+      listActiveRuns(),
+      listCompletedDossier(),
+    ]);
+
+    set((s) => {
+      const activeRunStillExists =
+        s.currentRunId !== null &&
+        activeRuns.some((r) => r.runId === s.currentRunId);
+      return {
         installedPacks,
-        toastMessage: 'Removed custom pack. Any active runs remain safely playable.',
-      });
-    }
+        activeRuns,
+        completedDossier,
+        currentRunId: activeRunStillExists ? s.currentRunId : null,
+        latestRecap: activeRunStillExists ? s.latestRecap : null,
+        tradeSheet: activeRunStillExists ? s.tradeSheet : null,
+        screen: activeRunStillExists ? s.screen : 'hub',
+        toastMessage:
+          'Deleted imported chapter pack and its associated saved progress.',
+      };
+    });
+  },
+
+  resetAllData: async () => {
+    await wipeAllUserData();
+    const [installedPacks, activeRuns, completedDossier] = await Promise.all([
+      listInstalledPacks(),
+      listActiveRuns(),
+      listCompletedDossier(),
+    ]);
+    set({
+      installedPacks,
+      activeRuns,
+      completedDossier,
+      currentRunId: null,
+      latestRecap: null,
+      tradeSheet: null,
+      screen: 'hub',
+      isImportModalOpen: false,
+      isSettingsModalOpen: false,
+      isResolvingQuarter: false,
+      toastMessage: 'Reset all saved progress and imported chapter packs.',
+    });
   },
 
   showToast: (message: string) => set({ toastMessage: message }),

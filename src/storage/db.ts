@@ -103,6 +103,11 @@ export function normalizeActiveRunRecord(
     defaultPeRatios[company.id] = company.initialPE;
   }
 
+  const quarterCard =
+    record.state.currentQuarter >= 1
+      ? pack.deck[record.state.currentQuarter - 1]
+      : undefined;
+
   const state: GameRunState = {
     ...record.state,
     startingCash:
@@ -113,7 +118,11 @@ export function normalizeActiveRunRecord(
     dividends: record.state.dividends ?? defaultDividends,
     peRatios: record.state.peRatios ?? defaultPeRatios,
     marketMood:
-      record.state.marketMood ?? pack.deck[0]?.marketMood ?? 'neutral',
+      record.state.marketMood ?? quarterCard?.marketMood ?? 'neutral',
+    currentEventCard:
+      record.state.currentEventCard !== undefined
+        ? record.state.currentEventCard
+        : quarterCard?.eventCard ?? null,
     queuedOrders: Array.isArray(record.state.queuedOrders)
       ? record.state.queuedOrders
       : [],
@@ -248,11 +257,55 @@ export async function deleteInstalledPack(
   database: BullAndBearDB = db,
 ): Promise<boolean> {
   const existing = await database.installedPacks.get(packId);
-  if (!existing || existing.source === 'builtin') {
+  if (
+    !existing ||
+    existing.source === 'builtin' ||
+    BUILTIN_PACK_IDS.has(packId)
+  ) {
     return false;
   }
-  await database.installedPacks.delete(packId);
+
+  await database.transaction(
+    'rw',
+    database.installedPacks,
+    database.activeRuns,
+    database.completedDossier,
+    async () => {
+      await database.installedPacks.delete(packId);
+      await database.activeRuns.where('packId').equals(packId).delete();
+      await database.completedDossier.where('packId').equals(packId).delete();
+    },
+  );
+
   return true;
+}
+
+export async function wipeAllUserData(
+  database: BullAndBearDB = db,
+): Promise<void> {
+  await database.transaction(
+    'rw',
+    database.installedPacks,
+    database.activeRuns,
+    database.completedDossier,
+    async () => {
+      await database.activeRuns.clear();
+      await database.completedDossier.clear();
+
+      const allPacks = await database.installedPacks.toArray();
+      const customPackIds = allPacks
+        .filter(
+          (record) =>
+            record.source !== 'builtin' && !BUILTIN_PACK_IDS.has(record.packId),
+        )
+        .map((record) => record.packId);
+      if (customPackIds.length > 0) {
+        await database.installedPacks.bulkDelete(customPackIds);
+      }
+    },
+  );
+
+  await seedBuiltinPacks(database);
 }
 
 export async function listInstalledPacks(
@@ -432,7 +485,7 @@ const ExportedProgressSchema = z
                 runId: z.string().min(1),
                 packId: z.string().min(1),
                 status: z.enum(['in_progress', 'completed']),
-                currentQuarter: z.number().int().min(1),
+                currentQuarter: z.number().int().min(0),
                 totalQuarters: z.number().int().min(4).max(40),
                 cash: z.number().finite(),
                 holdings: z.record(z.number().finite()),

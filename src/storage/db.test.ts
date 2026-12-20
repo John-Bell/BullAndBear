@@ -20,6 +20,7 @@ import {
   saveActiveRunState,
   seedBuiltinPacks,
   startNewChapterRun,
+  wipeAllUserData,
   type ActiveRunRecord,
   type CompletedDossierRecord,
 } from './db';
@@ -37,7 +38,7 @@ afterEach(async () => {
 });
 
 describe('Dexie storage & run snapshot isolation', () => {
-  it('seeds built-in Chapter 1 and isolates active runs from subsequent pack updates or deletions', async () => {
+  it('seeds built-in Chapter 1 and isolates active runs from subsequent pack updates', async () => {
     const seeded = await seedBuiltinPacks(testDb);
     expect(seeded.packId).toBe('ch01-basics');
     expect(seeded.sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -123,22 +124,25 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(activeAfterUpdate.frozenPackSnapshot.companies[0]!.name).toBe(
       'Albion Rail Co.',
     );
-    expect(activeAfterUpdate.state.currentQuarter).toBe(2);
+    expect(activeAfterUpdate.state.currentQuarter).toBe(1);
 
-    // Even deleting the custom pack from installedPacks leaves the active run intact & playable
-    const deleted = await deleteInstalledPack('custom-scenario', testDb);
-    expect(deleted).toBe(true);
-
-    const runsAfterDelete = await listActiveRuns(testDb);
-    expect(runsAfterDelete).toHaveLength(1);
+    // Active run can still resolve Q2 using its frozen v1.0.0 pack snapshot
     const q2 = resolveQuarter(
-      runsAfterDelete[0]!.state,
-      runsAfterDelete[0]!.frozenPackSnapshot,
+      activeAfterUpdate.state,
+      activeAfterUpdate.frozenPackSnapshot,
     );
     expect(q2.ok).toBe(true);
     if (q2.ok) {
-      expect(q2.value.state.currentQuarter).toBe(3);
+      expect(q2.value.state.currentQuarter).toBe(2);
     }
+
+    // Deleting the custom pack removes both the pack and its associated saved runs
+    const deleted = await deleteInstalledPack('custom-scenario', testDb);
+    expect(deleted).toBe(true);
+    expect(await testDb.installedPacks.get('custom-scenario')).toBeUndefined();
+    expect(await listActiveRuns(testDb)).toHaveLength(0);
+    // Built-in Chapter 1 remains intact
+    expect(await testDb.installedPacks.get('ch01-basics')).toBeDefined();
   });
 
   it('exports and imports progress JSON cleanly into a fresh database', async () => {
@@ -410,5 +414,86 @@ describe('Dexie storage & run snapshot isolation', () => {
     if (!second.ok) return;
     expect(second.status).toBe('duplicate');
     expect(second.record.installedAt).toBe(first.record.installedAt);
+  });
+
+  it('deleteInstalledPack removes the pack, its active runs, and its dossier history while leaving other packs intact and blocking built-in deletion', async () => {
+    await seedBuiltinPacks(testDb);
+
+    const customA = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-alpha',
+      packVersion: '1.0.0',
+      title: 'Custom Alpha',
+    });
+    const customB = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-beta',
+      packVersion: '1.0.0',
+      title: 'Custom Beta',
+    });
+    await installPackRecord(customA, '1'.repeat(64), 'file', undefined, testDb);
+    await installPackRecord(customB, '2'.repeat(64), 'file', undefined, testDb);
+
+    const runBuiltin = await startNewChapterRun('ch01-basics', testDb);
+    const runA = await startNewChapterRun('custom-alpha', testDb);
+    const runB = await startNewChapterRun('custom-beta', testDb);
+
+    // Also record a completed dossier entry for custom-alpha and ch01-basics
+    const doneA = await startNewChapterRun('custom-alpha', testDb);
+    await recordCompletedRun(doneA, testDb);
+    const doneBuiltin = await startNewChapterRun('ch01-basics', testDb);
+    await recordCompletedRun(doneBuiltin, testDb);
+
+    // Built-in chapter cannot be deleted
+    expect(await deleteInstalledPack('ch01-basics', testDb)).toBe(false);
+
+    // Delete custom-alpha -> removes pack, its active run, and its dossier entry
+    expect(await deleteInstalledPack('custom-alpha', testDb)).toBe(true);
+
+    expect(await testDb.installedPacks.get('custom-alpha')).toBeUndefined();
+    expect(await testDb.installedPacks.get('custom-beta')).toBeDefined();
+    expect(await testDb.installedPacks.get('ch01-basics')).toBeDefined();
+
+    const remainingRuns = await listActiveRuns(testDb);
+    expect(remainingRuns.map((r) => r.runId).sort()).toEqual(
+      [runBuiltin.runId, runB.runId].sort(),
+    );
+    expect(remainingRuns.some((r) => r.runId === runA.runId)).toBe(false);
+
+    const remainingDossier = await listCompletedDossier(testDb);
+    expect(remainingDossier.map((d) => d.packId)).toEqual(['ch01-basics']);
+  });
+
+  it('wipeAllUserData clears all saved runs, dossier history, and imported packs without corrupting built-in chapters', async () => {
+    const seeded = await seedBuiltinPacks(testDb);
+
+    const customPack = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-wipe-test',
+      packVersion: '1.0.0',
+      title: 'Custom Wipe Test',
+    });
+    await installPackRecord(customPack, '3'.repeat(64), 'file', undefined, testDb);
+
+    await startNewChapterRun('ch01-basics', testDb);
+    await startNewChapterRun('custom-wipe-test', testDb);
+    const completedRun = await startNewChapterRun('ch01-basics', testDb);
+    await recordCompletedRun(completedRun, testDb);
+
+    await wipeAllUserData(testDb);
+
+    expect(await listActiveRuns(testDb)).toHaveLength(0);
+    expect(await listCompletedDossier(testDb)).toHaveLength(0);
+
+    const remainingPacks = await testDb.installedPacks.toArray();
+    expect(remainingPacks).toHaveLength(1);
+    expect(remainingPacks[0]!.packId).toBe('ch01-basics');
+    expect(remainingPacks[0]!.source).toBe('builtin');
+    expect(remainingPacks[0]!.sha256).toBe(seeded.sha256);
+
+    // Built-in chapter remains cleanly playable after wipe
+    const freshRun = await startNewChapterRun('ch01-basics', testDb);
+    expect(freshRun.state.currentQuarter).toBe(0);
+    expect(freshRun.frozenPackSnapshot.packId).toBe('ch01-basics');
   });
 });

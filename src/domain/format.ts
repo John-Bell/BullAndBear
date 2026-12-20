@@ -39,3 +39,13 @@ export function formatSignedPct(pct: number, decimals = 1): string {
 export function formatShares(count: number): string {
   return `${count.toLocaleString('en-GB')} ${count === 1 ? 'share' : 'shares'}`;
 }
+
+export function formatQuarterLabel(quarter: number): string {
+  if (!Number.isFinite(quarter) || quarter <= 0) {
+    return 'Opening';
+  }
+  const normalized = Math.floor(quarter);
+  const year = Math.floor((normalized - 1) / 4) + 1;
+  const quarterInYear = ((normalized - 1) % 4) + 1;
+  return `Q${quarterInYear} · Year ${year}`;
+}

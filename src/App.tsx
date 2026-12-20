@@ -41,6 +41,7 @@ export function App() {
     closeSettingsModal,
     installValidatedPack,
     removeCustomPack,
+    resetAllData,
     dismissToast,
   } = useAppStore();
 
@@ -108,6 +109,7 @@ export function App() {
           completedDossier={completedDossier}
           onResumeRun={resumeRun}
           onStartChapter={(packId) => void startChapter(packId)}
+          onDeletePack={removeCustomPack}
           onOpenImport={openImportModal}
           onOpenSettings={openSettingsModal}
         />
@@ -173,6 +175,7 @@ export function App() {
           onClose={closeSettingsModal}
           onProgressImported={refreshFromDb}
           onDeletePack={removeCustomPack}
+          onResetAllData={resetAllData}
         />
       )}
 

@@ -170,7 +170,10 @@ describe('Pure deterministic market engine', () => {
 
     expect(state.cash).toBe(1000);
     expect(state.holdings).toEqual({ 'alpha-co': 0, 'beta-co': 0 });
-    expect(state.currentQuarter).toBe(1);
+    expect(state.currentQuarter).toBe(0);
+    expect(state.currentEventCard).toBeNull();
+    expect(state.marketMood).toBe('neutral');
+    expect(state.macro).toBeUndefined();
     expect(state.status).toBe('in_progress');
     expect(computeIndexValue(state)).toBe(1000);
 
@@ -322,7 +325,8 @@ describe('Pure deterministic market engine', () => {
     expect(summary.totalValue).toBe(1150);
     expect(summary.indexBenchmarkValue).toBe(975);
     expect(summary.beatIndexPct).toBe(17.5);
-    expect(state.currentQuarter).toBe(2);
+    expect(state.currentQuarter).toBe(1);
+    expect(recap.quarter).toBe(1);
     expect(state.queuedOrders).toEqual([]);
   });
 
@@ -343,11 +347,12 @@ describe('Pure deterministic market engine', () => {
     }
 
     for (let q = 1; q <= 12; q += 1) {
-      expect(state.currentQuarter).toBe(q);
+      expect(state.currentQuarter).toBe(q - 1);
       const outcome = resolveQuarter(state, ch01Pack);
       expect(outcome.ok).toBe(true);
       if (!outcome.ok) return;
       state = outcome.value.state;
+      expect(state.currentQuarter).toBe(q);
     }
 
     expect(state.status).toBe('completed');
