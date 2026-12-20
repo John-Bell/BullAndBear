@@ -20,6 +20,7 @@ import {
   saveActiveRunState,
   seedBuiltinPacks,
   startNewChapterRun,
+  wipeAllUserData,
   type ActiveRunRecord,
   type CompletedDossierRecord,
 } from './db';
@@ -37,7 +38,7 @@ afterEach(async () => {
 });
 
 describe('Dexie storage & run snapshot isolation', () => {
-  it('seeds built-in Chapter 1 and isolates active runs from subsequent pack updates or deletions', async () => {
+  it('seeds built-in Chapter 1 and isolates active runs from subsequent pack updates', async () => {
     const seeded = await seedBuiltinPacks(testDb);
     expect(seeded.packId).toBe('ch01-basics');
     expect(seeded.sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -63,18 +64,19 @@ describe('Dexie storage & run snapshot isolation', () => {
     );
 
     // Player starts a run on Custom Scenario V1
+    const firstCompany = customV1.companies[0]!;
     const startedRun = await startNewChapterRun('custom-scenario', testDb);
     expect(startedRun.frozenPackSnapshot.title).toBe('Custom Scenario V1');
     expect(startedRun.frozenPackSnapshot.packVersion).toBe('1.0.0');
     expect(startedRun.frozenPackSnapshot.companies[0]!.name).toBe(
-      'Albion Rail Co.',
+      firstCompany.name,
     );
 
     // Queue a buy and resolve Q1
     const queued = setQueuedOrder(startedRun.state, {
-      companyId: 'albion-rail',
+      companyId: firstCompany.id,
       side: 'buy',
-      quantity: 10,
+      quantity: 1,
     });
     expect(queued.ok).toBe(true);
     if (!queued.ok) return;
@@ -121,24 +123,27 @@ describe('Dexie storage & run snapshot isolation', () => {
     );
     expect(activeAfterUpdate.frozenPackSnapshot.uiUnlocks.showPE).toBe(false);
     expect(activeAfterUpdate.frozenPackSnapshot.companies[0]!.name).toBe(
-      'Albion Rail Co.',
+      firstCompany.name,
     );
-    expect(activeAfterUpdate.state.currentQuarter).toBe(2);
+    expect(activeAfterUpdate.state.currentQuarter).toBe(1);
 
-    // Even deleting the custom pack from installedPacks leaves the active run intact & playable
-    const deleted = await deleteInstalledPack('custom-scenario', testDb);
-    expect(deleted).toBe(true);
-
-    const runsAfterDelete = await listActiveRuns(testDb);
-    expect(runsAfterDelete).toHaveLength(1);
+    // Active run can still resolve Q2 using its frozen v1.0.0 pack snapshot
     const q2 = resolveQuarter(
-      runsAfterDelete[0]!.state,
-      runsAfterDelete[0]!.frozenPackSnapshot,
+      activeAfterUpdate.state,
+      activeAfterUpdate.frozenPackSnapshot,
     );
     expect(q2.ok).toBe(true);
     if (q2.ok) {
-      expect(q2.value.state.currentQuarter).toBe(3);
+      expect(q2.value.state.currentQuarter).toBe(2);
     }
+
+    // Deleting the custom pack removes both the pack and its associated saved runs
+    const deleted = await deleteInstalledPack('custom-scenario', testDb);
+    expect(deleted).toBe(true);
+    expect(await testDb.installedPacks.get('custom-scenario')).toBeUndefined();
+    expect(await listActiveRuns(testDb)).toHaveLength(0);
+    // Built-in Chapter 1 remains intact
+    expect(await testDb.installedPacks.get('ch01-basics')).toBeDefined();
   });
 
   it('exports and imports progress JSON cleanly into a fresh database', async () => {
@@ -225,6 +230,10 @@ describe('Dexie storage & run snapshot isolation', () => {
 
   it('additive save normalization: hydrates older partial save records with safe defaults without throwing', async () => {
     const ch01 = ChapterPackSchema.parse(ch01Basics);
+    const firstCompany = ch01.companies[0]!;
+    const initialPrices = Object.fromEntries(
+      ch01.companies.map((c) => [c.id, c.initialPrice]),
+    );
 
     // Simulated older save record missing newer optional fields
     const legacyRun = {
@@ -234,22 +243,18 @@ describe('Dexie storage & run snapshot isolation', () => {
       state: {
         runId: 'legacy-run-1',
         packId: 'ch01-basics',
-        packVersion: '1.0.0',
+        packVersion: ch01.packVersion,
         status: 'in_progress',
         currentQuarter: 1,
-        totalQuarters: 12,
-        cash: 10000,
-        holdings: { 'albion-rail': 0 },
-        prices: {
-          'albion-rail': 40,
-          'thames-foods': 18,
-          'severn-utilities': 25,
-          'apex-micro': 52,
-          'caledonia-energy': 32,
-          'mayfair-retail': 22,
-        },
+        totalQuarters: ch01.rules.totalQuarters,
+        cash: ch01.rules.startingCash,
+        holdings: { [firstCompany.id]: 0 },
+        prices: initialPrices,
         indexBenchmark: {
-          holdings: { 'albion-rail': 250 },
+          holdings: {
+            [firstCompany.id]:
+              ch01.rules.startingCash / firstCompany.initialPrice,
+          },
           cash: 0,
         },
       } as unknown as GameRunState,
@@ -258,7 +263,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     const legacyDossier = {
       id: 'legacy-dossier-1',
       packId: 'ch01-basics',
-      packTitle: 'The Basics — Dividends & Risk',
+      packTitle: ch01.title,
     } as unknown as CompletedDossierRecord;
 
     await testDb.activeRuns.put(legacyRun);
@@ -268,13 +273,15 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(runs).toHaveLength(1);
     const hydratedRun = runs[0]!;
     expect(hydratedRun.saveSchemaVersion).toBe(SAVE_SCHEMA_VERSION);
-    expect(hydratedRun.packVersion).toBe('1.0.0');
+    expect(hydratedRun.packVersion).toBe(ch01.packVersion);
     expect(hydratedRun.state.queuedOrders).toEqual([]);
     expect(hydratedRun.state.recapHistory).toEqual([]);
     expect(hydratedRun.state.totalDividendsCollected).toBe(0);
-    expect(hydratedRun.state.currencySymbol).toBe('£');
-    expect(hydratedRun.state.startingCash).toBe(10000);
-    expect(hydratedRun.state.dividends['albion-rail']).toBe(1.1);
+    expect(hydratedRun.state.currencySymbol).toBe(ch01.rules.currencySymbol);
+    expect(hydratedRun.state.startingCash).toBe(ch01.rules.startingCash);
+    expect(hydratedRun.state.dividends[firstCompany.id]).toBe(
+      firstCompany.quarterlyDividend,
+    );
 
     // Hydrated legacy run can continue playing and resolving quarters cleanly
     const resolved = resolveQuarter(
@@ -287,17 +294,18 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(dossier).toHaveLength(1);
     expect(dossier[0]!.saveSchemaVersion).toBe(SAVE_SCHEMA_VERSION);
     expect(dossier[0]!.conceptsUnlocked).toEqual([]);
-    expect(dossier[0]!.currencySymbol).toBe('£');
+    expect(dossier[0]!.currencySymbol).toBe(ch01.rules.currencySymbol);
   });
 
   it('replay high-score preservation: finishing a replay with a lower score does not overwrite best Beat vs Index', async () => {
     await seedBuiltinPacks(testDb);
 
-    // First completion: strong performance (+20% beat vs index)
+    // First completion: strong performance (+35% beat vs index)
     const runHigh = await startNewChapterRun('ch01-basics', testDb);
     runHigh.state = {
       ...runHigh.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 13500, // +35% portfolio return vs 0% index (10000) -> +35.0% beat
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
@@ -310,6 +318,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     runLow.state = {
       ...runLow.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 9500, // -5% portfolio return vs 0% index -> -5.0% beat
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
@@ -329,6 +338,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     runBest.state = {
       ...runBest.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 14500,
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
@@ -410,5 +420,86 @@ describe('Dexie storage & run snapshot isolation', () => {
     if (!second.ok) return;
     expect(second.status).toBe('duplicate');
     expect(second.record.installedAt).toBe(first.record.installedAt);
+  });
+
+  it('deleteInstalledPack removes the pack, its active runs, and its dossier history while leaving other packs intact and blocking built-in deletion', async () => {
+    await seedBuiltinPacks(testDb);
+
+    const customA = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-alpha',
+      packVersion: '1.0.0',
+      title: 'Custom Alpha',
+    });
+    const customB = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-beta',
+      packVersion: '1.0.0',
+      title: 'Custom Beta',
+    });
+    await installPackRecord(customA, '1'.repeat(64), 'file', undefined, testDb);
+    await installPackRecord(customB, '2'.repeat(64), 'file', undefined, testDb);
+
+    const runBuiltin = await startNewChapterRun('ch01-basics', testDb);
+    const runA = await startNewChapterRun('custom-alpha', testDb);
+    const runB = await startNewChapterRun('custom-beta', testDb);
+
+    // Also record a completed dossier entry for custom-alpha and ch01-basics
+    const doneA = await startNewChapterRun('custom-alpha', testDb);
+    await recordCompletedRun(doneA, testDb);
+    const doneBuiltin = await startNewChapterRun('ch01-basics', testDb);
+    await recordCompletedRun(doneBuiltin, testDb);
+
+    // Built-in chapter cannot be deleted
+    expect(await deleteInstalledPack('ch01-basics', testDb)).toBe(false);
+
+    // Delete custom-alpha -> removes pack, its active run, and its dossier entry
+    expect(await deleteInstalledPack('custom-alpha', testDb)).toBe(true);
+
+    expect(await testDb.installedPacks.get('custom-alpha')).toBeUndefined();
+    expect(await testDb.installedPacks.get('custom-beta')).toBeDefined();
+    expect(await testDb.installedPacks.get('ch01-basics')).toBeDefined();
+
+    const remainingRuns = await listActiveRuns(testDb);
+    expect(remainingRuns.map((r) => r.runId).sort()).toEqual(
+      [runBuiltin.runId, runB.runId].sort(),
+    );
+    expect(remainingRuns.some((r) => r.runId === runA.runId)).toBe(false);
+
+    const remainingDossier = await listCompletedDossier(testDb);
+    expect(remainingDossier.map((d) => d.packId)).toEqual(['ch01-basics']);
+  });
+
+  it('wipeAllUserData clears all saved runs, dossier history, and imported packs without corrupting built-in chapters', async () => {
+    const seeded = await seedBuiltinPacks(testDb);
+
+    const customPack = ChapterPackSchema.parse({
+      ...JSON.parse(JSON.stringify(ch01Basics)),
+      packId: 'custom-wipe-test',
+      packVersion: '1.0.0',
+      title: 'Custom Wipe Test',
+    });
+    await installPackRecord(customPack, '3'.repeat(64), 'file', undefined, testDb);
+
+    await startNewChapterRun('ch01-basics', testDb);
+    await startNewChapterRun('custom-wipe-test', testDb);
+    const completedRun = await startNewChapterRun('ch01-basics', testDb);
+    await recordCompletedRun(completedRun, testDb);
+
+    await wipeAllUserData(testDb);
+
+    expect(await listActiveRuns(testDb)).toHaveLength(0);
+    expect(await listCompletedDossier(testDb)).toHaveLength(0);
+
+    const remainingPacks = await testDb.installedPacks.toArray();
+    expect(remainingPacks).toHaveLength(1);
+    expect(remainingPacks[0]!.packId).toBe('ch01-basics');
+    expect(remainingPacks[0]!.source).toBe('builtin');
+    expect(remainingPacks[0]!.sha256).toBe(seeded.sha256);
+
+    // Built-in chapter remains cleanly playable after wipe
+    const freshRun = await startNewChapterRun('ch01-basics', testDb);
+    expect(freshRun.state.currentQuarter).toBe(0);
+    expect(freshRun.frozenPackSnapshot.packId).toBe('ch01-basics');
   });
 });

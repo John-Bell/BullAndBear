@@ -12,6 +12,7 @@ import {
 } from '../domain/engine';
 import {
   formatMoney,
+  formatQuarterLabel,
   formatSignedMoney,
   formatSignedPct,
   formatWholeMoney,
@@ -65,12 +66,12 @@ export function QuarterRecapScreen({
             <Newspaper className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
             <h1 className="font-headline text-headline-lg text-on-surface">
               {isCompleted
-                ? `Quarter ${recap.quarter} Final Results`
-                : `Quarter ${recap.quarter} Results`}
+                ? `${formatQuarterLabel(recap.quarter)} Final Results`
+                : `${formatQuarterLabel(recap.quarter)} Results`}
             </h1>
           </div>
           <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
-            Q{recap.quarter} / {run.state.totalQuarters}
+            {formatQuarterLabel(recap.quarter)}
           </span>
         </div>
       </header>
@@ -81,7 +82,7 @@ export function QuarterRecapScreen({
           <article className="bg-surface-card border border-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
             <header className="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
               <span className="font-label text-label-sm uppercase text-on-surface-muted">
-                Market Gazette · Quarter {recap.quarter}
+                Market Gazette · {formatQuarterLabel(recap.quarter)}
               </span>
               <span className="font-label text-label-sm uppercase text-primary">
                 {recap.eventCard.category}
@@ -337,7 +338,7 @@ export function QuarterRecapScreen({
             <span>
               {isCompleted
                 ? 'Finish Chapter & View Dossier →'
-                : `Start Quarter ${recap.quarter + 1} →`}
+                : `Trade ${formatQuarterLabel(recap.quarter)} →`}
             </span>
           </button>
         </div>

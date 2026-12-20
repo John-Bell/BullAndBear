@@ -29,12 +29,13 @@ describe('Chapter Pack Zod schema & security guardrails', () => {
     if (!result1.ok || !result2.ok) return;
 
     expect(result1.data.pack.packId).toBe('ch01-basics');
-    expect(result1.data.pack.rules.totalQuarters).toBe(12);
-    expect(result1.data.pack.uiUnlocks).toEqual({
-      showMarketMood: false,
-      showPE: false,
-      showMacroDials: false,
-    });
+    expect(result1.data.pack.rules.totalQuarters).toBe(
+      ch01Basics.rules.totalQuarters,
+    );
+    expect(result1.data.pack.deck).toHaveLength(
+      result1.data.pack.rules.totalQuarters,
+    );
+    expect(result1.data.pack.uiUnlocks).toEqual(ch01Basics.uiUnlocks);
     expect(result1.data.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(result1.data.sha256).toBe(result2.data.sha256);
 
@@ -138,13 +139,15 @@ describe('Chapter Pack Zod schema & security guardrails', () => {
   it('strips __proto__, constructor, and prototype keys cleanly without mutating Object.prototype', async () => {
     const baseJson = JSON.stringify(ch01Basics);
     // Inject raw JSON prototype pollution payloads at both root and nested uiUnlocks
-    const pollutedJson = baseJson.replace(
-      '"schemaVersion":1,',
-      '"schemaVersion":1,"__proto__":{"pollutedRoot":true},"constructor":{"prototype":{"pollutedCtor":true}},"prototype":{"pollutedProto":true},',
-    ).replace(
-      '"showMarketMood":false,',
-      '"showMarketMood":false,"__proto__":{"pollutedNested":true},',
-    );
+    const pollutedJson = baseJson
+      .replace(
+        '"schemaVersion":1,',
+        '"schemaVersion":1,"__proto__":{"pollutedRoot":true},"constructor":{"prototype":{"pollutedCtor":true}},"prototype":{"pollutedProto":true},',
+      )
+      .replace(
+        /"showMarketMood":(true|false),/,
+        '"showMarketMood":$1,"__proto__":{"pollutedNested":true},',
+      );
 
     const outcome = await validatePackString(pollutedJson);
     expect(outcome.ok).toBe(true);
@@ -261,7 +264,7 @@ describe('Chapter Pack Zod schema & security guardrails', () => {
   it('rejects packs with deck shorter than totalQuarters, or with missing/duplicate companyId in companyReports', async () => {
     // 1. Deck shorter than rules.totalQuarters
     const shortDeck = cloneChapter1();
-    shortDeck.deck = (shortDeck.deck as unknown[]).slice(0, 10);
+    shortDeck.deck = (shortDeck.deck as unknown[]).slice(0, -1);
     const shortDeckOutcome = await validatePackString(JSON.stringify(shortDeck));
     expect(shortDeckOutcome.ok).toBe(false);
     if (!shortDeckOutcome.ok) {

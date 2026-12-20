@@ -4,15 +4,18 @@ import {
   ChevronDown,
   ChevronUp,
   Minus,
+  Newspaper,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
 import {
   getBoardCompanies,
+  getCurrentEventCard,
   getPortfolioSummary,
+  isOpeningPhase,
   type TradeSide,
 } from '../domain/engine';
-import { formatWholeMoney } from '../domain/format';
+import { formatQuarterLabel, formatWholeMoney } from '../domain/format';
 import type { ActiveRunRecord } from '../storage/db';
 import { CompanyCard } from '../components/CompanyCard';
 
@@ -37,10 +40,12 @@ export function TradingBoardScreen({
   const { uiUnlocks } = pack;
   const { state } = run;
 
+  const opening = isOpeningPhase(state);
   const summary = getPortfolioSummary(state);
   const companies = getBoardCompanies(state, pack);
+  const currentEventCard = getCurrentEventCard(state, pack);
   const lastRecap =
-    state.recapHistory.length > 0
+    !opening && state.recapHistory.length > 0
       ? state.recapHistory[state.recapHistory.length - 1]
       : null;
 
@@ -73,12 +78,12 @@ export function TradingBoardScreen({
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
             </button>
             <span className="font-mono text-mono-lg text-on-surface tabular-nums">
-              Q{state.currentQuarter} / {state.totalQuarters}
+              {formatQuarterLabel(state.currentQuarter)}
             </span>
           </div>
 
-          {/* Conditional Bull/Bear Market Mood Badge (driven by uiUnlocks) */}
-          {uiUnlocks.showMarketMood ? (
+          {/* Conditional Bull/Bear Market Mood Badge (driven by uiUnlocks; hidden during Opening Bell) */}
+          {uiUnlocks.showMarketMood && !opening ? (
             state.marketMood === 'bull' ? (
               <span
                 role="status"
@@ -111,8 +116,8 @@ export function TradingBoardScreen({
           )}
         </div>
 
-        {/* Conditional Macro Dials Bar (driven by uiUnlocks) */}
-        {uiUnlocks.showMacroDials && state.macro && (
+        {/* Conditional Macro Dials Bar (driven by uiUnlocks; hidden during Opening Bell) */}
+        {uiUnlocks.showMacroDials && !opening && state.macro && (
           <div className="bg-surface-card border-t border-outline">
             <div className="max-w-2xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center gap-gutter-sm">
               <span
@@ -159,7 +164,7 @@ export function TradingBoardScreen({
                   }`}
                 >
                   <strong className="font-label text-on-surface-muted uppercase">
-                    Last Quarter Recap:
+                    {formatQuarterLabel(lastRecap.quarter)} Summary:
                   </strong>{' '}
                   {recapExpanded
                     ? lastRecap.recapBannerLine
@@ -214,6 +219,47 @@ export function TradingBoardScreen({
           </div>
         </section>
 
+        {/* Opening Bell Notice or Current Quarter Market Dispatch */}
+        {opening ? (
+          <section aria-label="Opening Bell">
+            <article className="bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm uppercase text-primary">
+                Opening Bell · Initial Allocation
+              </span>
+              <p className="font-body text-body-sm text-on-surface-muted text-pretty">
+                Queue your initial portfolio at opening share prices before Quarter 1 news hits the market.
+              </p>
+            </article>
+          </section>
+        ) : (
+          currentEventCard && (
+            <section aria-label="Quarter Market Dispatch">
+              <article className="bg-surface-card border border-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <header className="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                  <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-on-surface-muted">
+                    <Newspaper
+                      className="w-4 h-4 text-primary shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Market Gazette · {formatQuarterLabel(state.currentQuarter)}
+                    </span>
+                  </span>
+                  <span className="font-label text-label-sm uppercase text-primary">
+                    {currentEventCard.category}
+                  </span>
+                </header>
+                <h2 className="font-headline text-headline-sm text-on-surface text-balance">
+                  {currentEventCard.headline}
+                </h2>
+                <p className="font-body text-body-sm text-on-surface-muted text-pretty">
+                  {currentEventCard.summary}
+                </p>
+              </article>
+            </section>
+          )
+        )}
+
         {/* Scrollable Stack of Company Cards */}
         <section
           aria-labelledby="market-board-heading"
@@ -253,7 +299,7 @@ export function TradingBoardScreen({
         <div className="max-w-2xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
           <div className="flex flex-col">
             <span className="font-label text-label-sm uppercase text-on-surface-muted">
-              Quarter Actions
+              {opening ? 'Opening Allocation' : 'Quarter Actions'}
             </span>
             <span className="font-label text-label-lg text-on-surface">
               {queuedCount === 0
@@ -268,7 +314,9 @@ export function TradingBoardScreen({
             onClick={() => void handleEndQuarter()}
             className="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-xl py-gutter-sm rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
           >
-            <span>End Quarter {state.currentQuarter} →</span>
+            <span>
+              Start {formatQuarterLabel(state.currentQuarter + 1)} →
+            </span>
           </button>
         </div>
       </footer>

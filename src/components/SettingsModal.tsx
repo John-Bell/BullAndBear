@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Download,
+  RotateCcw,
   Trash2,
   Upload,
   Wifi,
@@ -13,12 +14,14 @@ import {
   importProgressJson,
   type InstalledPackRecord,
 } from '../storage/db';
+import { ConfirmDialog } from './ConfirmDialog';
 
 interface SettingsModalProps {
   installedPacks: InstalledPackRecord[];
   onClose: () => void;
   onProgressImported: () => Promise<void>;
   onDeletePack: (packId: string) => Promise<void>;
+  onResetAllData: () => Promise<void>;
 }
 
 export function SettingsModal({
@@ -26,11 +29,15 @@ export function SettingsModal({
   onClose,
   onProgressImported,
   onDeletePack,
+  onResetAllData,
 }: SettingsModalProps) {
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
     text: string;
   } | null>(null);
+  const [packPendingDelete, setPackPendingDelete] =
+    useState<InstalledPackRecord | null>(null);
+  const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
@@ -38,7 +45,9 @@ export function SettingsModal({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !packPendingDelete && !confirmResetAll) {
+        onClose();
+      }
     };
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -51,7 +60,7 @@ export function SettingsModal({
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [onClose]);
+  }, [onClose, packPendingDelete, confirmResetAll]);
 
   const handleExport = async () => {
     try {
@@ -231,8 +240,8 @@ export function SettingsModal({
                 {record.source !== 'builtin' && (
                   <button
                     type="button"
-                    aria-label={`Remove ${record.pack.title}`}
-                    onClick={() => void onDeletePack(record.packId)}
+                    aria-label={`Delete ${record.pack.title}`}
+                    onClick={() => setPackPendingDelete(record)}
                     className="shrink-0 inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline text-error hover:bg-error-container transition-colors"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -241,6 +250,21 @@ export function SettingsModal({
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Reset / Wipe All Data */}
+        <div className="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+          <h3 className="font-label text-label-sm uppercase text-error">
+            Danger Zone
+          </h3>
+          <button
+            type="button"
+            onClick={() => setConfirmResetAll(true)}
+            className="w-full inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded-[8px] bg-surface-card border border-error text-error font-label text-label-md hover:bg-error-container transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+          >
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <span>Reset All Progress &amp; Imported Packs</span>
+          </button>
         </div>
 
         <footer className="pt-gutter-sm border-t border-outline">
@@ -253,6 +277,32 @@ export function SettingsModal({
           </button>
         </footer>
       </section>
+
+      {packPendingDelete && (
+        <ConfirmDialog
+          title={`Delete "${packPendingDelete.pack.title}"?`}
+          description="This permanently removes this imported chapter pack along with any saved runs and dossier history for it. Other chapters remain untouched."
+          confirmLabel="Delete Pack"
+          onCancel={() => setPackPendingDelete(null)}
+          onConfirm={async () => {
+            await onDeletePack(packPendingDelete.packId);
+            setPackPendingDelete(null);
+          }}
+        />
+      )}
+
+      {confirmResetAll && (
+        <ConfirmDialog
+          title="Reset All Progress & Imported Packs?"
+          description="This permanently clears all saved runs, Investor Dossier history, and user-imported chapter packs from this device. Built-in chapters will stay intact."
+          confirmLabel="Reset Everything"
+          onCancel={() => setConfirmResetAll(false)}
+          onConfirm={async () => {
+            await onResetAllData();
+            setConfirmResetAll(false);
+          }}
+        />
+      )}
     </div>
   );
 }
