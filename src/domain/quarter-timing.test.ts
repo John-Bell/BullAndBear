@@ -522,7 +522,10 @@ describe('Zustand store final-quarter flow with Opening Bell timing', () => {
     });
   });
 
-  it('starts at Opening Bell (Q0), resolves Q1..Q12 cleanly, and transitions directly to completed summary on Q12', async () => {
+  it('starts at Opening Bell (Q0), resolves all quarters cleanly, and transitions directly to completed summary on the final quarter', async () => {
+    const totalQuarters = ch01Pack.rules.totalQuarters;
+    const firstCompanyId = ch01Pack.companies[0]!.id;
+
     await useAppStore.getState().bootstrap();
     await useAppStore.getState().startChapter(ch01Pack.packId);
 
@@ -534,14 +537,14 @@ describe('Zustand store final-quarter flow with Opening Bell timing', () => {
     expect(initialRun.state.currentEventCard).toBeNull();
     expect(useAppStore.getState().screen).toBe('board');
 
-    // Queue an opening buy at initialPrice (£40)
+    // Queue an opening buy at initialPrice
     const buyRes = await useAppStore
       .getState()
-      .submitTradeOrder('albion-rail', 'buy', 25);
+      .submitTradeOrder(firstCompanyId, 'buy', 1);
     expect(buyRes.ok).toBe(true);
 
-    // Play Q1 through Q11 (each ends on recap, then proceeds to board for reactive trading)
-    for (let q = 1; q < ch01Pack.rules.totalQuarters; q += 1) {
+    // Play Q1 through totalQuarters - 1 (each ends on recap, then proceeds to board for reactive trading)
+    for (let q = 1; q < totalQuarters; q += 1) {
       await useAppStore.getState().endCurrentQuarter();
       const s = useAppStore.getState();
       const run = s.activeRuns.find((r) => r.runId === runId)!;
@@ -554,17 +557,17 @@ describe('Zustand store final-quarter flow with Opening Bell timing', () => {
       expect(useAppStore.getState().screen).toBe('board');
     }
 
-    // Advance from Q11 into Q12 (final quarter): transitions to completed recap summary directly
+    // Advance into final quarter: transitions to completed recap summary directly
     await useAppStore.getState().endCurrentQuarter();
     const finalState = useAppStore.getState();
     const completedRun = finalState.activeRuns.find((r) => r.runId === runId)!;
     expect(finalState.screen).toBe('recap');
-    expect(finalState.latestRecap?.quarter).toBe(12);
-    expect(completedRun.state.currentQuarter).toBe(12);
+    expect(finalState.latestRecap?.quarter).toBe(totalQuarters);
+    expect(completedRun.state.currentQuarter).toBe(totalQuarters);
     expect(completedRun.state.status).toBe('completed');
-    expect(completedRun.state.recapHistory).toHaveLength(12);
+    expect(completedRun.state.recapHistory).toHaveLength(totalQuarters);
 
-    // Proceeding from final recap records the dossier and returns to hub (no Q12 dummy trading turn)
+    // Proceeding from final recap records the dossier and returns to hub (no dummy final trading turn)
     await useAppStore.getState().proceedFromRecap();
     expect(useAppStore.getState().screen).toBe('hub');
     expect(useAppStore.getState().completedDossier).toHaveLength(1);

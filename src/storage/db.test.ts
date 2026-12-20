@@ -64,18 +64,19 @@ describe('Dexie storage & run snapshot isolation', () => {
     );
 
     // Player starts a run on Custom Scenario V1
+    const firstCompany = customV1.companies[0]!;
     const startedRun = await startNewChapterRun('custom-scenario', testDb);
     expect(startedRun.frozenPackSnapshot.title).toBe('Custom Scenario V1');
     expect(startedRun.frozenPackSnapshot.packVersion).toBe('1.0.0');
     expect(startedRun.frozenPackSnapshot.companies[0]!.name).toBe(
-      'Albion Rail Co.',
+      firstCompany.name,
     );
 
     // Queue a buy and resolve Q1
     const queued = setQueuedOrder(startedRun.state, {
-      companyId: 'albion-rail',
+      companyId: firstCompany.id,
       side: 'buy',
-      quantity: 10,
+      quantity: 1,
     });
     expect(queued.ok).toBe(true);
     if (!queued.ok) return;
@@ -122,7 +123,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     );
     expect(activeAfterUpdate.frozenPackSnapshot.uiUnlocks.showPE).toBe(false);
     expect(activeAfterUpdate.frozenPackSnapshot.companies[0]!.name).toBe(
-      'Albion Rail Co.',
+      firstCompany.name,
     );
     expect(activeAfterUpdate.state.currentQuarter).toBe(1);
 
@@ -229,6 +230,10 @@ describe('Dexie storage & run snapshot isolation', () => {
 
   it('additive save normalization: hydrates older partial save records with safe defaults without throwing', async () => {
     const ch01 = ChapterPackSchema.parse(ch01Basics);
+    const firstCompany = ch01.companies[0]!;
+    const initialPrices = Object.fromEntries(
+      ch01.companies.map((c) => [c.id, c.initialPrice]),
+    );
 
     // Simulated older save record missing newer optional fields
     const legacyRun = {
@@ -238,22 +243,18 @@ describe('Dexie storage & run snapshot isolation', () => {
       state: {
         runId: 'legacy-run-1',
         packId: 'ch01-basics',
-        packVersion: '1.0.0',
+        packVersion: ch01.packVersion,
         status: 'in_progress',
         currentQuarter: 1,
-        totalQuarters: 12,
-        cash: 10000,
-        holdings: { 'albion-rail': 0 },
-        prices: {
-          'albion-rail': 40,
-          'thames-foods': 18,
-          'severn-utilities': 25,
-          'apex-micro': 52,
-          'caledonia-energy': 32,
-          'mayfair-retail': 22,
-        },
+        totalQuarters: ch01.rules.totalQuarters,
+        cash: ch01.rules.startingCash,
+        holdings: { [firstCompany.id]: 0 },
+        prices: initialPrices,
         indexBenchmark: {
-          holdings: { 'albion-rail': 250 },
+          holdings: {
+            [firstCompany.id]:
+              ch01.rules.startingCash / firstCompany.initialPrice,
+          },
           cash: 0,
         },
       } as unknown as GameRunState,
@@ -262,7 +263,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     const legacyDossier = {
       id: 'legacy-dossier-1',
       packId: 'ch01-basics',
-      packTitle: 'The Basics — Dividends & Risk',
+      packTitle: ch01.title,
     } as unknown as CompletedDossierRecord;
 
     await testDb.activeRuns.put(legacyRun);
@@ -272,13 +273,15 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(runs).toHaveLength(1);
     const hydratedRun = runs[0]!;
     expect(hydratedRun.saveSchemaVersion).toBe(SAVE_SCHEMA_VERSION);
-    expect(hydratedRun.packVersion).toBe('1.0.0');
+    expect(hydratedRun.packVersion).toBe(ch01.packVersion);
     expect(hydratedRun.state.queuedOrders).toEqual([]);
     expect(hydratedRun.state.recapHistory).toEqual([]);
     expect(hydratedRun.state.totalDividendsCollected).toBe(0);
-    expect(hydratedRun.state.currencySymbol).toBe('£');
-    expect(hydratedRun.state.startingCash).toBe(10000);
-    expect(hydratedRun.state.dividends['albion-rail']).toBe(1.1);
+    expect(hydratedRun.state.currencySymbol).toBe(ch01.rules.currencySymbol);
+    expect(hydratedRun.state.startingCash).toBe(ch01.rules.startingCash);
+    expect(hydratedRun.state.dividends[firstCompany.id]).toBe(
+      firstCompany.quarterlyDividend,
+    );
 
     // Hydrated legacy run can continue playing and resolving quarters cleanly
     const resolved = resolveQuarter(
@@ -291,17 +294,18 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(dossier).toHaveLength(1);
     expect(dossier[0]!.saveSchemaVersion).toBe(SAVE_SCHEMA_VERSION);
     expect(dossier[0]!.conceptsUnlocked).toEqual([]);
-    expect(dossier[0]!.currencySymbol).toBe('£');
+    expect(dossier[0]!.currencySymbol).toBe(ch01.rules.currencySymbol);
   });
 
   it('replay high-score preservation: finishing a replay with a lower score does not overwrite best Beat vs Index', async () => {
     await seedBuiltinPacks(testDb);
 
-    // First completion: strong performance (+20% beat vs index)
+    // First completion: strong performance (+35% beat vs index)
     const runHigh = await startNewChapterRun('ch01-basics', testDb);
     runHigh.state = {
       ...runHigh.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 13500, // +35% portfolio return vs 0% index (10000) -> +35.0% beat
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
@@ -314,6 +318,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     runLow.state = {
       ...runLow.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 9500, // -5% portfolio return vs 0% index -> -5.0% beat
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
@@ -333,6 +338,7 @@ describe('Dexie storage & run snapshot isolation', () => {
     runBest.state = {
       ...runBest.state,
       status: 'completed',
+      startingCash: 10000,
       cash: 14500,
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
