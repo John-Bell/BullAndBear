@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch02-market-moods",
+  "packVersion": "2.0.0",
+  "chapterNumber": 2,
+  "title": "Market Moods — Bull & Bear",
+  "subtitle": "Riding optimism and surviving downturns",
+  "description": "Experience a full four-year market cycle from booming confidence to a sharp downturn and recovery. Learn how bull and bear moods move whole sectors together, when cash becomes a shield, and why defensive shares steady the ship.",
+  "conceptsUnlocked": [
+    "Bull & Bear Cycles",
+    "Defensive Rotation"
+  ],
+  "uiUnlocks": {
+    "showMarketMood": true,
+    "showPE": false,
+    "showMacroDials": false
+  },
+  "rules": {
+    "totalQuarters": 16,
+    "startingCash": 10000,
+    "currencySymbol": "£",
+    "buyFeeBps": 0,
+    "sellFeeBps": 0,
+    "payCashInterest": true
+  },
+  "companies": [
+    {
+      "id": "albion-rail",
+      "name": "Albion Rail Co.",
+      "sector": "Transport",
+      "initialPrice": 42.0,
+      "quarterlyDividend": 0.48,
+      "initialPE": 14,
+      "summary": "Regional commuter and freight rail operator with steady everyday traffic and a solid quarterly dividend."
+    },
+    {
+      "id": "thames-foods",
+      "name": "Thames Valley Foods",
+      "sector": "Consumer",
+      "initialPrice": 20.0,
+      "quarterlyDividend": 0.21,
+      "initialPE": 16,
+      "summary": "Household pantry staples sold in every supermarket, prized for resilience when shoppers tighten budgets."
+    },
+    {
+      "id": "severn-utilities",
+      "name": "Severn Grid Utilities",
+      "sector": "Utilities",
+      "initialPrice": 26.0,
+      "quarterlyDividend": 0.34,
+      "initialPE": 13,
+      "summary": "Regulated power and water supplier delivering dependable cash dividends through booms and slumps."
+    },
+    {
+      "id": "apex-micro",
+      "name": "Apex Micro Systems",
+      "sector": "Tech",
+      "initialPrice": 58.0,
+      "quarterlyDividend": 0,
+      "initialPE": 38,
+      "summary": "Fast-growing British chipmaker that surges in optimistic markets and swings sharply when sentiment turns."
+    },
+    {
+      "id": "meridian-airways",
+      "name": "Meridian Airways",
+      "sector": "Travel",
+      "initialPrice": 30.0,
+      "quarterlyDividend": 0.3,
+      "initialPE": 15,
+      "summary": "European holiday and business airline whose profits soar in booms and drop quickly when travel slows."
+    },
+    {
+      "id": "sterling-builders",
+      "name": "Sterling Housebuilders",
+      "sector": "Property",
+      "initialPrice": 36.0,
+      "quarterlyDividend": 0.42,
+      "initialPE": 12,
+      "summary": "National homebuilder sensitive to buyer confidence, mortgage borrowing, and the wider economic mood."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.3,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q1-optimism-wave",
+        "category": "Market Desk",
+        "headline": "CONFIDENT START LIFTS UK EQUITIES",
+        "summary": "Upbeat hiring figures and brisk holiday bookings set an optimistic tone across London trading desks.",
+        "whyItMoved": "In a bull market, rising confidence lifts almost every sector—especially travel, property, and growth tech.",
+        "recapLine": "Optimistic start lifted Travel, Tech, and Property shares"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Commuter and freight volumes opened the year firmly ahead of forecasts.",
+          "priceChangePct": 3.0,
+          "whyItMoved": "Healthy economic activity kept trains full and reinforced Albion's reliable dividend."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket orders are steady, though investors are currently chasing faster-moving names.",
+          "priceChangePct": 1.0,
+          "whyItMoved": "Defensive food makers often lag slightly during cheerful bull rallies because shoppers already buy groceries every week."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Power and water operations run like clockwork; £0.34 quarterly dividend confirmed.",
+          "priceChangePct": 0.8,
+          "whyItMoved": "Utilities shine in storms rather than booms—most of Severn's return arrives as steady quarterly cash."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Cloud providers expanded orders for Apex's next-generation server chips.",
+          "priceChangePct": 9.5,
+          "whyItMoved": "Optimistic investors willingly pay up for future growth when the broader market mood is bullish."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Early summer seat bookings hit a record pace across Mediterranean routes.",
+          "priceChangePct": 7.4,
+          "whyItMoved": "Airlines are classic cyclical shares—when consumers feel flush, holiday bookings jump quickly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Show-home visits climbed 12 percent as mortgage approvals picked up.",
+          "priceChangePct": 6.0,
+          "whyItMoved": "Housebuilders thrive when buyers feel confident about jobs and borrowing."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q2-boom-momentum",
+        "category": "Corporate Earnings",
+        "headline": "INVESTOR ENTHUSIASM DRIVES BROAD RALLY",
+        "summary": "Strong corporate earnings keep buyers piling into cyclical and technology shares.",
+        "whyItMoved": "Bull markets build momentum as good news feeds optimism—rewarding invested portfolios while punishing idle cash.",
+        "recapLine": "Strong earnings pushed Tech and Travel higher in a broad rally"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Business travel passes ticked higher alongside steady regional freight contracts.",
+          "priceChangePct": 3.5,
+          "whyItMoved": "Consistent ridership growth and dependable cash flow kept Albion climbing steadily."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Margins stayed tidy, though enthusiastic bull-market buyers rotated out of staples into faster movers.",
+          "priceChangePct": -1.2,
+          "whyItMoved": "During energetic bull runs, investors often trim sleepy staples to chase faster-moving cyclicals."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Grid upgrades remain on schedule; trading flows were lighter than in cyclical sectors.",
+          "priceChangePct": -1.5,
+          "whyItMoved": "During energetic bull markets, investors sometimes trim sleepy dividend shares to chase faster risers."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Analysts raised revenue estimates twice this month after strong data-centre demand.",
+          "priceChangePct": 11.5,
+          "whyItMoved": "When momentum takes hold in a bull market, high-growth tech shares can surge well ahead of the wider index."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Planes are flying nearly full, letting Meridian raise average ticket prices.",
+          "priceChangePct": 8.8,
+          "whyItMoved": "Full flights turn fixed aircraft costs into rapidly expanding profits."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Land bank expansions and brisk reservations lifted forward sales to a three-year high.",
+          "priceChangePct": 6.5,
+          "whyItMoved": "Rising home prices and busy construction sites fuelled strong profit expectations."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 3.1,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch2-q3-frothy-summer",
+        "category": "Market Desk",
+        "headline": "SUMMER SURGE PUSHES VALUATIONS TO MULTI-YEAR HIGHS",
+        "summary": "Headlines celebrate effortless gains, though a few veteran fund managers warn prices look stretched.",
+        "whyItMoved": "Late in a bull market, excitement often outruns fundamentals—creating tempting gains right before the tide turns.",
+        "recapLine": "Frothy late-bull surge lifted Tech and Travel even further"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Peak summer passenger numbers beat targets, though overtime wage bills crept up.",
+          "priceChangePct": 2.2,
+          "whyItMoved": "Higher ridership offset rising staff costs, delivering a modest gain."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Packaging and ingredient costs edged higher, keeping growth muted.",
+          "priceChangePct": 0.6,
+          "whyItMoved": "Consumer staples held steady while riskier sectors grabbed the headlines."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Quiet quarter on the network; quarterly dividend paid right on time.",
+          "priceChangePct": 0.4,
+          "whyItMoved": "Utilities rarely chase late-cycle euphoria, preserving a calmer valuation."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Broad retail inflows lifted chip shares following prominent media coverage.",
+          "priceChangePct": 9.5,
+          "whyItMoved": "Pure market enthusiasm drove another jump—leaving very little margin for error if growth slows."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Peak holiday traffic is booming, even as jet fuel prices begin creeping higher.",
+          "priceChangePct": 5.2,
+          "whyItMoved": "Strong summer bookings kept buyers upbeat despite early signs of rising fuel bills."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "First-time buyers are stretching budgets as mortgage rates tick slightly upward.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Property shares often slow down first when borrowing costs start nudging higher."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.6,
+        "inflationTrend": "up",
+        "interestRatePct": 4.25
+      },
+      "eventCard": {
+        "id": "ch2-q4-rate-warning",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK SIGNALS TIGHTER CREDIT TO COOL PRICES",
+        "summary": "A surprise half-point interest rate rise cools the year-long rally and makes traders pause.",
+        "whyItMoved": "Market moods rarely flip without a trigger—higher borrowing costs cool optimism and hit debt-sensitive sectors first.",
+        "recapLine": "Rate hike cooled the rally; Property and Tech slipped back"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Commuter demand remains firm, though freight bookings flattened late in the quarter.",
+          "priceChangePct": -2.0,
+          "whyItMoved": "A cooler economic outlook trimmed cyclical transport expectations slightly."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Grocery aisles stay busy as households trim restaurant meals in favour of cooking at home.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "When the wider mood turns cautious, investors begin rotating back toward dependable essentials."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "A surprise rate rise to 4.25 percent weighed on utility valuations, though the £0.34 payout stayed secure.",
+          "priceChangePct": -3.6,
+          "whyItMoved": "Utilities carry infrastructure debt and compete with cash yields, so sudden rate rises pull them down at first."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Enterprise tech buyers are taking longer to sign off on next year's hardware budgets.",
+          "priceChangePct": -7.0,
+          "whyItMoved": "High-flying shares whose prices already assume years of flawless growth feel the chill immediately when borrowing costs rise."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Autumn corporate travel softened while jet fuel stayed elevated.",
+          "priceChangePct": -5.5,
+          "whyItMoved": "Travel demand reacts swiftly when companies and families tighten discretionary budgets."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Mortgage enquiries dropped sharply after lenders raised five-year fixed rates.",
+          "priceChangePct": -8.2,
+          "whyItMoved": "Higher mortgage rates directly shrink what homebuyers can afford, hitting housebuilders hard."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.8,
+        "inflationTrend": "flat",
+        "interestRatePct": 4.75
+      },
+      "eventCard": {
+        "id": "ch2-q5-bear-arrives",
+        "category": "Economy",
+        "headline": "SELL-OFF DEEPENS AS GROWTH FORECASTS SLASHED",
+        "summary": "Weak manufacturing surveys and cautious profit warnings pull the wider market into a bear mood.",
+        "whyItMoved": "In a bear market, fear spreads across sectors at once—high-growth and cyclical shares fall hardest while cash and staples cushion the blow.",
+        "recapLine": "Bear sell-off hit Tech, Travel, and Property; Foods and cash cushioned portfolios"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Industrial freight volumes dipped, though daily commuter tickets kept cash flow healthy.",
+          "priceChangePct": -5.2,
+          "whyItMoved": "Even solid businesses get dragged down somewhat when general market sentiment turns sour."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Own-brand staples and family breakfast packs saw rising volume across supermarkets.",
+          "priceChangePct": 2.0,
+          "whyItMoved": "People still eat three meals a day in a downturn—making consumer staples a classic bear-market shelter."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher 4.75 percent rates kept pressure on utility shares even as the board reaffirmed its £0.34 payout.",
+          "priceChangePct": -3.2,
+          "whyItMoved": "Rising rates still tug on utilities, though reliable dividends cushion the dip far better than high-beta tech."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Two major cloud clients pushed chip orders back by two quarters to conserve cash.",
+          "priceChangePct": -14.5,
+          "whyItMoved": "Growth shares with no dividend cushion tend to suffer the steepest falls when bear-market fear sets in."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Leisure bookings slowed noticeably; management grounded three older jets to cut costs.",
+          "priceChangePct": -12.0,
+          "whyItMoved": "Holidays are one of the first things families postpone during an economic chill."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Weekly home reservations fell by a third; incentives offered to keep sales moving.",
+          "priceChangePct": -11.4,
+          "whyItMoved": "Falling sales volumes and buyer incentives squeeze housebuilder profits sharply."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.5,
+        "inflationTrend": "down",
+        "interestRatePct": 4.75
+      },
+      "eventCard": {
+        "id": "ch2-q6-dividend-squeeze",
+        "category": "Corporate Earnings",
+        "headline": "CYCLICAL FIRMS TRIM PAYOUTS TO PROTECT CASH",
+        "summary": "With profits under pressure, travel and property boards trim dividends to keep balance sheets safe.",
+        "whyItMoved": "Not all dividends are equally safe—cyclical companies often cut payouts in a slump, whereas essential utilities usually hold firm.",
+        "recapLine": "Meridian and Sterling cut dividends; defensive payers stood out"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Passenger revenue dipped slightly, but strong reserves comfortably cover the £0.48 payout.",
+          "priceChangePct": -3.2,
+          "whyItMoved": "Holding its dividend steady helped Albion avoid the heavier selling seen in deeper cyclicals."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket demand stays rock-solid; management nudges next quarter's dividend up to £0.23.",
+          "priceChangePct": 1.6,
+          "nextDividend": 0.23,
+          "whyItMoved": "Raising a dividend during a bear market is a powerful signal of business strength."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Cash collections remain steady and predictable with zero sign of dividend stress.",
+          "priceChangePct": 2.2,
+          "whyItMoved": "Reliable cash payouts each quarter give investors a steady anchor when headlines are gloomy."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Quarterly revenue came in flat—solid by normal standards, yet far below last year's hype.",
+          "priceChangePct": -10.5,
+          "whyItMoved": "In a bear market, even decent results get punished if investors are still unwinding earlier euphoria."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "To preserve cash during quieter skies, the board plans to suspend next quarter's dividend.",
+          "priceChangePct": -9.5,
+          "nextDividend": 0,
+          "whyItMoved": "Suspending a dividend often sparks another drop, even when it is the sensible move for survival."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Management slows new site openings and plans to halve next quarter's dividend to £0.21.",
+          "priceChangePct": -9.0,
+          "nextDividend": 0.21,
+          "whyItMoved": "Halving the payout confirmed that housing conditions would take time to mend."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.0,
+        "inflationTrend": "down",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch2-q7-capitulation-gloom",
+        "category": "Market Desk",
+        "headline": "GLOOM PEAKS AS HEADLINES PREDICT LONG SLUMP",
+        "summary": "Newspaper front pages turn universally bleak, pushing battered cyclical shares to multi-year lows.",
+        "whyItMoved": "Bear markets feel darkest right near the bottom—selling in panic locks in losses just as patient buyers start looking for bargains.",
+        "recapLine": "Peak pessimism pushed cyclicals to lows while staples stayed steady"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Commuter numbers have stabilised at a lower floor; maintenance costs are well controlled.",
+          "priceChangePct": -3.4,
+          "whyItMoved": "General gloom nudged Albion slightly lower despite operations showing early signs of steadying."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.23 dividend takes effect this quarter as grocery sales stay dependable.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Defensive earnings and rising cash payouts continued to protect portfolios during peak fear."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Network reliability hit a five-year high; safe-haven buying keeps shares firm.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Utilities did their job as portfolio ballast while cyclical shares endured heavy swings."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "R&D teams hit a key power-efficiency milestone, though trading remained weak.",
+          "priceChangePct": -7.0,
+          "whyItMoved": "At the bottom of a bear market, good company news is often ignored until the wider mood shifts."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Fuel costs have finally fallen sharply, quietly improving margins on remaining routes.",
+          "priceChangePct": -6.2,
+          "whyItMoved": "Fearful sellers focused on weak headlines, overlooking improving underlying costs."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Build-cost inflation has cooled and mortgage lenders trimmed rates slightly.",
+          "priceChangePct": -5.8,
+          "whyItMoved": "Sentiment lagged behind the first green shoots of lower costs and easier lending."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "down",
+        "interestRatePct": 4.25
+      },
+      "eventCard": {
+        "id": "ch2-q8-first-rate-cut",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK DELIVERS FIRST INTEREST RATE CUT",
+        "summary": "With inflation easing back toward target, lower borrowing costs offer relief to battered industries.",
+        "whyItMoved": "Markets are forward-looking—shares often begin recovering while economic headlines still sound cautious.",
+        "recapLine": "First rate cut sparked a relief bounce in beaten-down sectors"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Freight bookings ticked upward for the first time in a year as factories restocked.",
+          "priceChangePct": 4.2,
+          "whyItMoved": "Signs of industrial restocking lifted transport shares quickly from subdued levels."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady grocery performance continues, though portfolio flows rotated toward cyclicals.",
+          "priceChangePct": -2.8,
+          "whyItMoved": "When fear recedes, defensive safe havens often pause as money rotates back into recovery plays."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower interest rates ease future debt costs; dividend remains rock-solid at £0.34.",
+          "priceChangePct": 0.8,
+          "whyItMoved": "Utilities held their value while more sensitive sectors led the bounce."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Lower rates and postponed cloud upgrades brought corporate buyers back to the table.",
+          "priceChangePct": 13.0,
+          "whyItMoved": "Beaten-down growth shares often snap back fastest once interest rates begin falling."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Spring holiday enquiries jumped 18 percent as household confidence thawed.",
+          "priceChangePct": 11.0,
+          "whyItMoved": "Cheap fuel plus returning passengers created a sharp early-recovery rebound."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Mortgage applications surged within weeks of the central bank's rate cut.",
+          "priceChangePct": 12.0,
+          "whyItMoved": "Just as housebuilders fell first when rates rose, they led the rebound when rates fell."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch2-q9-recovery-takes-hold",
+        "category": "Economy",
+        "headline": "RECOVERY GATHERS PACE AS CONFIDENCE RETURNS",
+        "summary": "A second rate cut and healthier retail sales confirm the downturn has given way to a fresh expansion.",
+        "whyItMoved": "Early bull markets reward investors who stayed invested—or deployed spare cash—during the gloom.",
+        "recapLine": "Second rate cut confirmed recovery across Tech, Travel, and Property"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Commuter passes and regional leisure tickets both climbed steadily this quarter.",
+          "priceChangePct": 4.8,
+          "whyItMoved": "Rising travel volumes lifted profits without needing heavy new investment."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Stable grocery margins and dependable cash flow keep compounding calmly.",
+          "priceChangePct": 1.0,
+          "whyItMoved": "Staples rarely race ahead in early recoveries, yet still add quiet growth and dividends."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Grid expansion remains on budget; management plans a modest dividend lift to £0.36 next quarter.",
+          "priceChangePct": 1.6,
+          "nextDividend": 0.36,
+          "whyItMoved": "A growing dividend kept Severn attractive even as investors embraced riskier sectors."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Delayed chip contracts are now converting into brisk quarterly shipments.",
+          "priceChangePct": 14.5,
+          "whyItMoved": "Returning corporate tech budgets turned pent-up demand into rapid revenue growth."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Strong bookings prompted management to reinstate a £0.24 quarterly dividend next quarter.",
+          "priceChangePct": 12.0,
+          "nextDividend": 0.24,
+          "whyItMoved": "Restoring a suspended dividend signals a business has put the downturn behind it."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Site activity accelerated; the board plans to lift next quarter's dividend back to £0.34.",
+          "priceChangePct": 10.5,
+          "nextDividend": 0.34,
+          "whyItMoved": "Recovering home sales and a higher payout brought institutional buyers back."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q10-steady-expansion",
+        "category": "Corporate Earnings",
+        "headline": "STEADY EXPANSION LIFTS BROAD LONDON MARKET",
+        "summary": "Low inflation and moderate interest rates create a calm runway for businesses across every sector.",
+        "whyItMoved": "Mid-cycle bull markets tend to be calmer than early rebounds—allowing steady earnings growth to drive share prices.",
+        "recapLine": "Calm expansion delivered balanced gains across all six companies"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "New timetable efficiency cut energy costs while ridership rose gently.",
+          "priceChangePct": 3.6,
+          "whyItMoved": "Widening profit margins and reliable income rewarded patient shareholders."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Premium bakery range launched across 400 supermarkets with strong repeat purchases.",
+          "priceChangePct": 1.6,
+          "whyItMoved": "Higher-margin products gave steady grocery earnings a pleasant lift."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "New £0.36 quarterly dividend arrives on schedule alongside smooth operations.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "A higher dividend yield in a lower-rate world drew fresh income buyers."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "European telecoms and automotive makers expanded orders for low-power chips.",
+          "priceChangePct": 9.5,
+          "whyItMoved": "Broadening its customer base made Apex's growth look sturdier than in the previous cycle."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Reinstated £0.24 dividend pays this quarter as business-class seats fill up.",
+          "priceChangePct": 7.2,
+          "whyItMoved": "Higher-margin business travel boosted profitability alongside leisure flights."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Rebuilt £0.34 dividend takes effect; completions are running slightly ahead of plan.",
+          "priceChangePct": 6.5,
+          "whyItMoved": "Affordable mortgages and steady demand kept housebuilder earnings climbing."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q11-midcycle-wobble",
+        "category": "Trade & Industry",
+        "headline": "OVERSEAS TRADE TENSIONS SPARK BRIEF WOBBLE",
+        "summary": "Talk of new customs tariffs rattles exporters and airlines, testing whether the bull market still has legs.",
+        "whyItMoved": "Not every dip is a new bear market—normal mid-cycle pullbacks test investor nerves without breaking healthy trends.",
+        "recapLine": "Trade tariff jitters caused a brief wobble in Tech and Travel"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Domestic commuter routes are unaffected by overseas tariff talk.",
+          "priceChangePct": 0.6,
+          "whyItMoved": "Purely domestic revenue sheltered Albion from international trade jitters."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Mostly British-sourced ingredients kept supply chains running smoothly.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Once again, local consumer staples offered quiet stability during a headline scare."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Domestic water and power bills carried on without a ripple.",
+          "priceChangePct": 1.4,
+          "whyItMoved": "Regulated local utilities barely blinked at international trade headlines."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Proposed customs tariffs prompted profit-taking after a three-quarter advance.",
+          "priceChangePct": -5.5,
+          "whyItMoved": "Exporters with global supply chains react quickly to tariff headlines, even before any rules change."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Corporate conference trips paused briefly while overseas trade talks dragged on.",
+          "priceChangePct": -4.5,
+          "whyItMoved": "Short-term uncertainty trimmed travel shares after their sharp recovery."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Imported timber costs ticked slightly higher, though buyer demand stayed intact.",
+          "priceChangePct": -2.2,
+          "whyItMoved": "Mild cost pressure led to a modest pullback rather than a major downturn."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q12-trade-truce",
+        "category": "Trade & Industry",
+        "headline": "TRADE TRUCE RESTORES CALM AND LIFTS EXPORTERS",
+        "summary": "Negotiators agree to shelve proposed tariffs, sparking relief across technology and travel stocks.",
+        "whyItMoved": "Investors who stayed calm through a mid-cycle wobble captured the rebound without paying the cost of panic selling.",
+        "recapLine": "Trade truce lifted Tech and Travel as calm returned"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Strong autumn bookings prompt management to raise next quarter's dividend to £0.54.",
+          "priceChangePct": 3.8,
+          "nextDividend": 0.54,
+          "whyItMoved": "A dividend increase confirmed Albion's steady post-downturn earnings power."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Predictable autumn supermarket sales kept annual earnings firmly on track.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Reliable execution delivered another quiet gain alongside steady dividends."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Clean-energy battery storage opened on time, lowering peak power costs.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Sensible capital projects and dependable payouts kept Severn inching upward."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Tariff relief unlocked two delayed overseas distribution agreements.",
+          "priceChangePct": 11.0,
+          "whyItMoved": "Removing trade uncertainty let investors refocus on Apex's strong order book."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Winter sun routes sold out early; board plans to lift next quarter's dividend to £0.34.",
+          "priceChangePct": 8.5,
+          "nextDividend": 0.34,
+          "whyItMoved": "Full winter flights and a higher dividend put Meridian back above its pre-slump payout."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Timber prices settled back down as autumn home completions beat expectations.",
+          "priceChangePct": 6.0,
+          "whyItMoved": "Calmer material costs and steady mortgages supported healthy profit margins."
+        }
+      ]
+    },
+    {
+      "quarter": 13,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q13-consumer-boom",
+        "category": "Economy",
+        "headline": "RISING WAGES FUEL STRONG CONSUMER SPENDING",
+        "summary": "Real household incomes reach a four-year high, boosting travel, housing, and rail demand.",
+        "whyItMoved": "Healthy wage growth with contained inflation creates one of the friendliest backdrops for company profits.",
+        "recapLine": "Rising real wages boosted Travel, Property, and Transport"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Higher £0.54 dividend takes effect alongside record leisure and commuter revenue.",
+          "priceChangePct": 4.0,
+          "whyItMoved": "Strong passenger numbers and a larger cash payout kept Albion climbing."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Shoppers traded up to higher-margin deli and bakery ranges.",
+          "priceChangePct": 1.4,
+          "whyItMoved": "Confident shoppers spending a little extra per basket nudged margins upward."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Quiet quarter with dependable £0.36 dividend and low share-price drama.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Utilities kept compounding reliably through dividends while cyclicals ran ahead."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Strong consumer electronics sales lifted demand for Apex's mobile power chips.",
+          "priceChangePct": 8.5,
+          "whyItMoved": "Diversified chip demand across phones and servers sustained steady growth."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Higher £0.34 dividend arrives as families book longer summer breaks.",
+          "priceChangePct": 7.5,
+          "whyItMoved": "Full cabins and disciplined fleet size kept profits expanding smoothly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Stronger household savings lifted demand for larger family homes; dividend rising to £0.42 next quarter.",
+          "priceChangePct": 8.0,
+          "nextDividend": 0.42,
+          "whyItMoved": "Returning the dividend to its full pre-slump level marked a complete turnaround."
+        }
+      ]
+    },
+    {
+      "quarter": 14,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.0,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch2-q14-cooling-signals",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK NUDGES RATES UP TO KEEP BOOM TIDY",
+        "summary": "A modest quarter-point rate rise reminds markets that expansions do not run in a straight line forever.",
+        "whyItMoved": "Recognising late-cycle signals lets you rebalance calmly—taking some profits from high flyers before moods sour.",
+        "recapLine": "Small rate rise cooled high flyers while dividend payers held steady"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Passenger growth moderated from peak levels, though profits remain comfortable.",
+          "priceChangePct": -1.0,
+          "whyItMoved": "Slower growth led to a gentle pause rather than any real worry."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket demand and reliable £0.23 dividend supported defensive flows.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Investors locking in cyclical gains quietly rotated some cash back into staples."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "A small rate rise nudged utility shares slightly lower, though the £0.36 payout stayed solid.",
+          "priceChangePct": -1.4,
+          "whyItMoved": "Even small rate nudges can trim bond-like utilities briefly while cash yields tick higher."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Shares paused after a big two-year climb as analysts flagged tougher comparisons ahead.",
+          "priceChangePct": -3.5,
+          "whyItMoved": "Even healthy growth companies pull back when expectations run ahead of reality."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Competitors added extra holiday flights, capping further ticket price increases.",
+          "priceChangePct": -3.5,
+          "whyItMoved": "Airlines face tougher competition late in booms as rivals expand capacity."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Restored £0.42 dividend pays this quarter, though buyer enquiries flattened slightly.",
+          "priceChangePct": -2.5,
+          "whyItMoved": "A small rate nudge cooled property enthusiasm slightly after a strong recovery."
+        }
+      ]
+    },
+    {
+      "quarter": 15,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 2.9,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch2-q15-autumn-squall",
+        "category": "Market Desk",
+        "headline": "AUTUMN SQUALL TESTS INVESTOR NERVES",
+        "summary": "Weaker European factory data triggers a sharp, short-lived burst of pessimism across London shares.",
+        "whyItMoved": "Holding a balanced mix of defensive dividend payers alongside growth shares keeps a sudden bear squall manageable.",
+        "recapLine": "Autumn squall dented cyclicals; Utilities and Foods cushioned portfolios"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Freight dipped modestly, while steady commuter fares kept the £0.54 dividend secure.",
+          "priceChangePct": -2.4,
+          "whyItMoved": "Reliable commuter cash flow limited the downside compared with pure cyclicals."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Everyday grocery volumes stayed rock-solid through the gloomy autumn headlines.",
+          "priceChangePct": 1.2,
+          "whyItMoved": "Consumer staples once again rose gently while riskier shares wobbled."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Essential grid services and the £0.36 dividend offered calm shelter in the squall.",
+          "priceChangePct": 1.8,
+          "whyItMoved": "Defensive utilities did their job when market mood briefly turned bearish."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "European industrial orders softened briefly, sparking quick selling in tech.",
+          "priceChangePct": -6.5,
+          "whyItMoved": "High-beta tech shares tend to swing twice as far as the market in both directions."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Business bookings slowed for a month amid cautious European sentiment.",
+          "priceChangePct": -6.0,
+          "whyItMoved": "Travel shares reacted sharply to short-term economic nerves."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Autumn viewing numbers softened modestly before steadying late in the quarter.",
+          "priceChangePct": -4.5,
+          "whyItMoved": "Property shares dipped alongside broader caution, though far less than in Year 2's deep slump."
+        }
+      ]
+    },
+    {
+      "quarter": 16,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch2-q16-full-cycle-close",
+        "category": "Year-End Review",
+        "headline": "FOUR-YEAR MARKET CYCLE CLOSES ON FIRMER GROUND",
+        "summary": "Cooling inflation and calm year-end trading wrap up a full journey through bull rallies, a true bear slump, and recovery.",
+        "whyItMoved": "Bull and bear moods are two halves of the same rhythm—protecting capital in slumps and staying invested for recoveries is how long-term wealth is built.",
+        "recapLine": "Year 4 closed calmly, completing a full bull-and-bear cycle"
+      },
+      "companyReports": [
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Festive travel closed a resilient four-year run of uninterrupted, growing dividends.",
+          "priceChangePct": 3.2,
+          "whyItMoved": "Balanced transport demand and rising payouts delivered steady full-cycle compounding."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Sixteenth straight dividend cheque caps a remarkably calm four years.",
+          "priceChangePct": 1.4,
+          "whyItMoved": "Thames Valley proved why boring staples shine most when the market mood turns stormy."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Steady winter operations and £0.36 payout round off four years of dependable shelter.",
+          "priceChangePct": 1.4,
+          "whyItMoved": "Reliable quarterly cash flow softened every bear dip across the chapter."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Year-end chip shipments beat expectations, rewarding investors who tolerated the swings.",
+          "priceChangePct": 10.0,
+          "whyItMoved": "Growth tech delivered the biggest highs and deepest drops—rewarding patience and sensible sizing."
+        },
+        {
+          "companyId": "meridian-airways",
+          "previewReport": "Strong winter bookings and restored dividends capped a dramatic full-cycle comeback.",
+          "priceChangePct": 7.2,
+          "whyItMoved": "Cyclicals swing wildly between booms and slumps, offering big rewards to patient recovery buyers."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Lower year-end mortgage rates lifted reservations to finish Year 4 in fine shape.",
+          "priceChangePct": 6.5,
+          "whyItMoved": "Interest-sensitive shares showed how closely borrowing costs and market moods move together."
+        }
+      ]
+    }
+  ]
+}

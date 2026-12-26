@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch04-macro-dials",
+  "packVersion": "2.1.0",
+  "chapterNumber": 4,
+  "title": "Macro Dials — Inflation & Interest Rates",
+  "subtitle": "Navigating pricing power, rate hikes, and false dawns",
+  "description": "Inflation and interest rates act like gravity on share prices—but they do not hit every sector the same way. Watch the macro dials closely, respect pricing power, and beware assuming the first dip in inflation is the last.",
+  "conceptsUnlocked": [
+    "Inflation & Pricing Power",
+    "Interest Rate Gravity",
+    "Double-Wave Inflation"
+  ],
+  "uiUnlocks": {
+    "showMarketMood": true,
+    "showPE": true,
+    "showMacroDials": true
+  },
+  "rules": {
+    "totalQuarters": 16,
+    "startingCash": 10000,
+    "currencySymbol": "£",
+    "buyFeeBps": 50,
+    "sellFeeBps": 0,
+    "payCashInterest": true
+  },
+  "companies": [
+    {
+      "id": "caledonia-energy",
+      "name": "Caledonia Energy Plc",
+      "sector": "Energy",
+      "initialPrice": 34.0,
+      "quarterlyDividend": 0.42,
+      "initialPE": 10,
+      "summary": "North Sea oil, gas, and offshore wind producer whose cash flows rise with energy prices."
+    },
+    {
+      "id": "thames-foods",
+      "name": "Thames Valley Foods",
+      "sector": "Consumer",
+      "initialPrice": 25.0,
+      "quarterlyDividend": 0.25,
+      "initialPE": 16,
+      "summary": "Branded everyday grocery supplier with strong supermarket shelf power and minimal debt."
+    },
+    {
+      "id": "sterling-builders",
+      "name": "Sterling Housebuilders",
+      "sector": "Property",
+      "initialPrice": 36.0,
+      "quarterlyDividend": 0.56,
+      "initialPE": 11,
+      "summary": "National homebuilder whose sales volumes depend heavily on mortgage affordability."
+    },
+    {
+      "id": "apex-micro",
+      "name": "Apex Micro Systems",
+      "sector": "Tech",
+      "initialPrice": 60.0,
+      "quarterlyDividend": 0.0,
+      "initialPE": 42,
+      "summary": "Fast-growing semiconductor designer reinvesting all earnings into next-generation chips."
+    },
+    {
+      "id": "severn-utilities",
+      "name": "Severn Grid Utilities",
+      "sector": "Utilities",
+      "initialPrice": 28.0,
+      "quarterlyDividend": 0.35,
+      "initialPE": 14,
+      "summary": "Regulated power and water operator carrying long-term infrastructure bonds."
+    },
+    {
+      "id": "kestrel-pharma",
+      "name": "Kestrel BioPharma",
+      "sector": "Healthcare",
+      "initialPrice": 54.0,
+      "quarterlyDividend": 0.32,
+      "initialPE": 21,
+      "summary": "Debt-free hospital therapeutics group with patented treatments and steady international demand."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 4.2,
+        "inflationTrend": "up",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch4-q1-hot-opening",
+        "category": "Economy",
+        "headline": "INFLATION CLIMBS TO 4.2% ON ENERGY AND WAGE PRESSURES",
+        "summary": "Stubbornly high fuel and wage figures pushed annual inflation above 4 percent right out of the gate, keeping rates elevated at 4.5 percent.",
+        "whyItMoved": "Unlike calm openings, starting in an inflationary backdrop immediately favours energy producers and low-debt essentials over rate-sensitive builders and high-P/E tech.",
+        "recapLine": "4.2% inflation lifted Energy while weighing on Property and Tech"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Firm oil and gas prices lifted quarterly operating cash flow 14 percent.",
+          "priceChangePct": 6.8,
+          "nextPE": 10,
+          "whyItMoved": "Energy producers act as a direct hedge when fuel prices drive inflation higher."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Implemented a 4 percent shelf-price increase across core pantry brands with minimal volume loss.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Strong household brands can pass rising costs on to shoppers—that is pricing power."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Five-year mortgage rates crossed 5.5 percent, slowing first-time buyer reservations 12 percent.",
+          "priceChangePct": -6.4,
+          "nextPE": 10,
+          "whyItMoved": "Housebuilders feel higher interest rates immediately through mortgage affordability."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Chip orders grew 18 percent, though sticky inflation weighed on 42x-multiple valuations.",
+          "priceChangePct": -5.8,
+          "nextPE": 39,
+          "whyItMoved": "Higher rates reduce the present value of distant tech profits even when orders are healthy."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher 4.5 percent rates nudged bond-refinancing estimates upward; £0.35 dividend confirmed.",
+          "priceChangePct": -2.2,
+          "nextPE": 13,
+          "whyItMoved": "Indebted utilities face a double squeeze when rates rise: pricier debt and tougher competition from cash yields."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital prescriptions grew 6 percent; net cash balance earned higher deposit interest.",
+          "priceChangePct": 2.0,
+          "nextPE": 21,
+          "whyItMoved": "Zero debt and essential medical demand insulated Kestrel cleanly."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 5.4,
+        "inflationTrend": "up",
+        "interestRatePct": 5.25
+      },
+      "eventCard": {
+        "id": "ch4-q2-rate-surge",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK HIKES TO 5.25% AS INFLATION HITS 5.4%",
+        "summary": "A sharp 0.75-point hike rattled rate-sensitive sectors as policymakers moved aggressively to contain rising prices.",
+        "whyItMoved": "Interest rates above 5 percent pull money out of long-duration growth stocks, property, and even utilities into cash and energy.",
+        "recapLine": "5.25% rate hike hammered Tech, Builders, and Utilities; Energy jumped"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Crude oil topped $92 a barrel; board lifts next quarter's dividend to £0.50.",
+          "priceChangePct": 9.4,
+          "nextDividend": 0.5,
+          "nextPE": 10,
+          "whyItMoved": "Surging energy prices drove higher profits and a bigger cash payout."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Packaging and haulage bills jumped, squeezing quarterly operating margins by 0.8 points.",
+          "priceChangePct": -3.4,
+          "nextPE": 15,
+          "whyItMoved": "Even strong food brands feel a mild lag before shelf-price rises catch up with fast input inflation."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Home reservations fell 28 percent; board halves next quarter's dividend to £0.28.",
+          "priceChangePct": -14.2,
+          "nextDividend": 0.28,
+          "nextPE": 9,
+          "whyItMoved": "Mortgage shocks hit housebuilder cash flows directly, forcing a defensive payout cut."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Higher 5.25 percent rates sparked heavy selling across high-P/E tech despite solid chip demand.",
+          "priceChangePct": -13.5,
+          "nextPE": 33,
+          "whyItMoved": "Rate gravity pulled Apex's multiple down sharply from 39x to 33x."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "With cash accounts paying over 5 percent, investors marked down Severn's 5 percent utility yield.",
+          "priceChangePct": -5.6,
+          "nextPE": 12,
+          "whyItMoved": "A key macro lesson: utilities are NOT a safe haven when interest rates spike rapidly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European hospital sales grew 5 percent with zero debt, though the 5.25 percent hike trimmed valuation slightly.",
+          "priceChangePct": -2.4,
+          "nextPE": 20,
+          "whyItMoved": "Even debt-free healthcare felt a mild multiple dip on a 0.75-point hike—far shallower than indebted sectors."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 5.8,
+        "inflationTrend": "up",
+        "interestRatePct": 5.75
+      },
+      "eventCard": {
+        "id": "ch4-q3-stagflation-bite",
+        "category": "Economy",
+        "headline": "GROWTH STALLS AS INFLATION PEAKS AT 5.8%; RATES AT 5.75%",
+        "summary": "Flat GDP alongside 5.8 percent inflation squeezed corporate budgets and household spending simultaneously.",
+        "whyItMoved": "Stagflation—slow growth paired with high inflation—leaves very few places to hide beyond energy, cash, and debt-free essentials.",
+        "recapLine": "5.8% inflation and 5.75% rates extended losses in Builders, Tech, and Utilities"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Higher £0.50 dividend paid; tight global fuel supplies kept margins robust.",
+          "priceChangePct": 4.2,
+          "nextPE": 10,
+          "whyItMoved": "Strong cash flow kept Energy positive even as the broader economy stalled."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Shoppers traded down from restaurants to supermarkets; shelf-price adjustments restored margins.",
+          "priceChangePct": 2.2,
+          "nextPE": 16,
+          "whyItMoved": "Once price rises caught up with costs, Thames Valley's pricing power shone through."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Lower £0.28 dividend paid; management paused land purchases to preserve cash.",
+          "priceChangePct": -9.8,
+          "nextPE": 9,
+          "whyItMoved": "Near-6 percent base rates froze housing activity across the country."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Corporate hardware budgets tightened; P/E compressed further to 29x.",
+          "priceChangePct": -9.6,
+          "nextPE": 29,
+          "whyItMoved": "High rates and cautious IT spending squeezed growth tech from both sides."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Refinanced £200m of grid debt at 5.9 percent, trimming next year's profit forecast 4 percent.",
+          "priceChangePct": -4.8,
+          "nextPE": 11,
+          "whyItMoved": "Rolling cheap old bonds into 5.9 percent debt directly reduced utility earnings."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Essential hospital prescriptions rose 5 percent regardless of stagnant GDP.",
+          "priceChangePct": 1.8,
+          "nextPE": 21,
+          "whyItMoved": "Patients do not delay hospital care during stagflation."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 4.7,
+        "inflationTrend": "down",
+        "interestRatePct": 5.75
+      },
+      "eventCard": {
+        "id": "ch4-q4-inflation-eases",
+        "category": "Central Bank",
+        "headline": "INFLATION COOLS TO 4.7%; BANK HOLDS RATES AT 5.75%",
+        "summary": "A drop in wholesale gas prices pulled headline inflation down a full point, prompting policymakers to pause their hiking cycle.",
+        "whyItMoved": "The first clear drop in inflation often sparks sharp relief rallies in battered rate-sensitive sectors—even before rates are actually cut.",
+        "recapLine": "Inflation dip to 4.7% sparked a sharp relief bounce in Tech and Builders"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Softer wholesale gas prices trimmed quarterly profits from Year 1 peaks.",
+          "priceChangePct": -6.5,
+          "nextPE": 10,
+          "whyItMoved": "Falling energy prices cool inflation—and pull energy producers back at the same time."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Easing fuel and packaging bills widened grocery margins cleanly.",
+          "priceChangePct": 2.4,
+          "nextPE": 16,
+          "whyItMoved": "Lower input costs boosted profits without forcing further price rises."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Lenders shaved 0.3 points off fixed mortgages on hopes rates had peaked.",
+          "priceChangePct": 8.4,
+          "nextPE": 10,
+          "whyItMoved": "Housing shares move ahead of actual rate cuts as soon as mortgage lenders soften pricing."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Steady 16 percent chip revenue growth drew bargain hunters back at 29x P/E.",
+          "priceChangePct": 9.2,
+          "nextPE": 31,
+          "whyItMoved": "Once rates paused, compressed growth tech snapped back quickly."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Pausing rate hikes relieved immediate bond-yield pressure; £0.35 dividend paid.",
+          "priceChangePct": 3.4,
+          "nextPE": 12,
+          "whyItMoved": "Utilities bounced as soon as the ceiling on interest rates appeared in sight."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Board raises next quarter's dividend to £0.36 on steady international clinic growth.",
+          "priceChangePct": 3.0,
+          "nextDividend": 0.36,
+          "nextPE": 21,
+          "whyItMoved": "Consistent execution and a rising payout kept Kestrel climbing."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 3.6,
+        "inflationTrend": "down",
+        "interestRatePct": 5.25
+      },
+      "eventCard": {
+        "id": "ch4-q5-early-cut",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK DELIVERS FIRST RATE CUT TO 5.25%",
+        "summary": "With inflation sliding to 3.6 percent, policymakers trimmed rates half a point, sparking broad optimism across London.",
+        "whyItMoved": "Early rate cuts often convince markets the inflation battle is won—lifting builders, tech, and utilities sharply.",
+        "recapLine": "First cut to 5.25% lifted Builders, Tech, and Utilities; Energy dipped"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Global oil slipped toward $76; board normalises next quarter's dividend to £0.42.",
+          "priceChangePct": -5.8,
+          "nextDividend": 0.42,
+          "nextPE": 10,
+          "whyItMoved": "Cooling oil prices weighed on energy shares as traders rotated into rate-cut winners."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Calm ingredient costs and steady supermarket traffic lifted margins.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Staples delivered a tidy, low-drama gain."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Spring buyer enquiries jumped 22 percent following the rate cut.",
+          "priceChangePct": 10.6,
+          "nextPE": 11,
+          "whyItMoved": "Falling mortgage costs rapidly revived housing optimism."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Cloud providers resumed hardware orders; quarterly sales rose 19 percent.",
+          "priceChangePct": 11.4,
+          "nextPE": 34,
+          "whyItMoved": "Lower rates plus accelerating orders powered a strong tech rebound."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower 5.25 percent rates eased refinancing worries; £0.35 dividend paid.",
+          "priceChangePct": 4.2,
+          "nextPE": 12,
+          "whyItMoved": "Falling yields lifted regulated utilities cleanly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.36 dividend paid; hospital sales grew 6 percent.",
+          "priceChangePct": 2.8,
+          "nextPE": 21,
+          "whyItMoved": "Dependable healthcare compounded calmly."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 3.4,
+        "inflationTrend": "flat",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch4-q6-sticky-services",
+        "category": "Economy",
+        "headline": "RATES TRIMMED TO 5.0% AS WAGE GROWTH STAYS FIRM",
+        "summary": "A modest quarter-point cut extended the spring rally, though service-sector wages remained above 5 percent.",
+        "whyItMoved": "Cutting rates while wages and services inflation stay warm can quietly reignite price pressures later.",
+        "recapLine": "5.0% rate trim extended gains across Tech, Builders, and Pharma"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Normalised £0.42 dividend paid; offshore wind output rose 9 percent.",
+          "priceChangePct": 1.2,
+          "nextPE": 10,
+          "whyItMoved": "Oil found a floor while wind generation steadied cash flow."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket demand; board raises next quarter's dividend to £0.28.",
+          "priceChangePct": 2.0,
+          "nextDividend": 0.28,
+          "nextPE": 16,
+          "whyItMoved": "Healthy cash flow supported a well-covered payout lift."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Completions climbed 11 percent; board lifts next quarter's dividend to £0.36.",
+          "priceChangePct": 5.8,
+          "nextDividend": 0.36,
+          "nextPE": 11,
+          "whyItMoved": "Improving reservations and a higher payout extended the builder rally."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "New data-centre chip orders lifted quarterly revenue 20 percent.",
+          "priceChangePct": 6.4,
+          "nextPE": 35,
+          "whyItMoved": "Lower rates and brisk orders pushed Apex back toward 35x P/E."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Calm quarter on the grid; £0.35 dividend paid.",
+          "priceChangePct": 2.0,
+          "nextPE": 13,
+          "whyItMoved": "Lower borrowing costs kept Severn advancing."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Expanded hospital clinic distribution across Northern Europe.",
+          "priceChangePct": 3.0,
+          "nextPE": 21,
+          "whyItMoved": "Steady global growth added another clean gain."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 4.5,
+        "inflationTrend": "up",
+        "interestRatePct": 5.5
+      },
+      "eventCard": {
+        "id": "ch4-q7-second-wave",
+        "category": "Energy & Resources",
+        "headline": "INFLATION REBOUNDS TO 4.5%; BANK REVERSES COURSE TO 5.5%",
+        "summary": "A shipping disruption and sticky wage settlements sent inflation surging back above 4.5 percent, forcing an unexpected half-point rate hike.",
+        "whyItMoved": "Historically (as in the 1970s), inflation rarely falls in a straight line—a second wave punishes anyone who assumed rates were on a one-way trip down.",
+        "recapLine": "Second inflation wave forced a surprise hike to 5.5%, reversing Q5–Q6 gains"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Disrupted tanker routes pushed crude oil up 19 percent; cash flow surged.",
+          "priceChangePct": 10.2,
+          "nextPE": 10,
+          "whyItMoved": "Energy once again protected portfolios when a second inflation wave arrived."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.28 dividend paid; shipping disruptions briefly nudged ingredient bills higher before price updates.",
+          "priceChangePct": -1.4,
+          "nextPE": 16,
+          "whyItMoved": "Renewed cost inflation caused a brief dip before brand pricing power caught up."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Higher £0.36 dividend paid, yet mortgage lenders abruptly pulled 4.8 percent deals after the hike.",
+          "priceChangePct": -11.4,
+          "nextPE": 10,
+          "whyItMoved": "A sudden U-turn in interest rates hit housing sentiment immediately."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Renewed rate hikes hammered 35x-P/E growth valuations across London.",
+          "priceChangePct": -12.2,
+          "nextPE": 30,
+          "whyItMoved": "Reversing rate cuts caught momentum tech buyers completely off guard."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Jumping gilt yields pulled utility shares back down despite steady £0.35 payouts.",
+          "priceChangePct": -4.6,
+          "nextPE": 12,
+          "whyItMoved": "Renewed rate pressure hit bond-like utilities immediately."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital prescriptions rose 5 percent; net cash balance grew further.",
+          "priceChangePct": 1.4,
+          "nextPE": 21,
+          "whyItMoved": "Debt-free healthcare stayed calm through the second macro squall."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 5.1,
+        "inflationTrend": "up",
+        "interestRatePct": 6.0
+      },
+      "eventCard": {
+        "id": "ch4-q8-six-percent-ceiling",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK HIKES TO 6.0% TO BREAK INFLATION WAVE",
+        "summary": "Policymakers lifted the base rate to 6.0 percent and pledged to hold it there until wage and price growth cooled decisively.",
+        "whyItMoved": "A 6 percent base rate acts like heavy gravity—squeezing property, indebted utilities, and high-multiple tech while rewarding cash and low-debt earners.",
+        "recapLine": "6.0% base rate weighed heavily on Builders, Utilities, and Tech"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Elevated oil and gas realisations lifted quarterly profit 11 percent.",
+          "priceChangePct": 4.8,
+          "nextPE": 10,
+          "whyItMoved": "High energy prices continued offsetting losses elsewhere in the market."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Modest 3 percent shelf-price update protected supermarket margins.",
+          "priceChangePct": 1.4,
+          "nextPE": 16,
+          "whyItMoved": "Essential groceries with zero debt quietly preserved capital."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Home reservations fell 24 percent at 6 percent base rates; incentives widened.",
+          "priceChangePct": -10.5,
+          "nextPE": 9,
+          "whyItMoved": "Six percent rates froze the housing ladder once again."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Orders slowed to 12 percent growth as corporate clients conserved cash at 6 percent rates.",
+          "priceChangePct": -8.4,
+          "nextPE": 27,
+          "whyItMoved": "Multiple compression continued toward 27x under 6 percent rate gravity."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher debt-service projections trimmed earnings guidance 5 percent; £0.35 payout held.",
+          "priceChangePct": -5.2,
+          "nextPE": 11,
+          "whyItMoved": "At 6 percent cash rates, a 5 percent utility yield faced heavy valuation pressure."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Clinic margins held at 27 percent, though broad 6.0 percent rate selling trimmed healthcare shares modestly.",
+          "priceChangePct": -3.0,
+          "nextPE": 20,
+          "whyItMoved": "In a 6 percent rate shock, fund managers often trim even quality winners to raise cash."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 4.3,
+        "inflationTrend": "down",
+        "interestRatePct": 6.0
+      },
+      "eventCard": {
+        "id": "ch4-q9-high-rate-hold",
+        "category": "Economy",
+        "headline": "INFLATION COOLS TO 4.3% UNDER 6.0% RATES",
+        "summary": "Tighter credit cooled wage growth and shipping bottlenecks eased, though central bankers kept rates firmly on hold at 6.0 percent.",
+        "whyItMoved": "Holding rates high slows demand enough to genuinely cool inflation—setting a sturdier foundation than Year 2's premature cut.",
+        "recapLine": "Inflation cooled under 6.0% rates; markets steadied cautiously"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Shipping lanes reopened and crude oil eased 9 percent from its peak.",
+          "priceChangePct": -4.8,
+          "nextPE": 10,
+          "whyItMoved": "Easing energy prices cooled inflation and trimmed energy shares."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady grocery volumes and easing freight costs lifted profits 4 percent.",
+          "priceChangePct": 2.0,
+          "nextPE": 16,
+          "whyItMoved": "Lower input costs plus steady shelf prices widened margins."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Build-cost inflation finally turned flat; reservations stabilised at a low base.",
+          "priceChangePct": 1.8,
+          "nextPE": 9,
+          "whyItMoved": "Stabilising costs and a low 9x P/E helped Builders find a floor."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Strong efficiency gains kept chip profits rising 14 percent at a grounded 27x P/E.",
+          "priceChangePct": 3.6,
+          "nextPE": 27,
+          "whyItMoved": "At 27x P/E instead of 42x, real profit growth began lifting Apex even at 6 percent rates."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Calmer inflation eased maintenance cost pressure; £0.35 dividend paid.",
+          "priceChangePct": 1.4,
+          "nextPE": 11,
+          "whyItMoved": "Cheap 11x valuation drew early income buyers."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Approved a new hospital therapy in Europe; cash reserves climbed.",
+          "priceChangePct": 3.4,
+          "nextPE": 21,
+          "whyItMoved": "Operational progress kept Kestrel compounding calmly."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.4,
+        "inflationTrend": "down",
+        "interestRatePct": 5.5
+      },
+      "eventCard": {
+        "id": "ch4-q10-disciplined-cut",
+        "category": "Central Bank",
+        "headline": "WAGE COOLING ALLOWS MEASURED CUT TO 5.5%",
+        "summary": "With both headline inflation and wage growth clearly trending lower, policymakers began a cautious rate-cutting cycle.",
+        "whyItMoved": "When inflation falls for real—driven by both goods and wages—rate cuts become durable tailwinds for equities.",
+        "recapLine": "Measured cut to 5.5% lifted Builders, Tech, and Utilities"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Oil settled in a calm $72–$76 range; £0.42 dividend comfortably covered.",
+          "priceChangePct": -1.8,
+          "nextPE": 10,
+          "whyItMoved": "Calm energy prices kept Caledonia trading sideways while paying steady income."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket demand and lower packaging bills delivered a clean gain.",
+          "priceChangePct": 2.2,
+          "nextPE": 16,
+          "whyItMoved": "Reliable staples kept compounding quietly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Mortgage approvals jumped 16 percent as lenders trimmed five-year rates.",
+          "priceChangePct": 7.6,
+          "nextPE": 10,
+          "whyItMoved": "Durable rate relief lifted beaten-down housing shares cleanly."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Lower discount rates and brisk cloud orders lifted shares 7 percent.",
+          "priceChangePct": 7.2,
+          "nextPE": 28,
+          "whyItMoved": "Falling rates plus a reset P/E gave Apex a healthy runway."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Falling gilt yields lifted utility shares cleanly from 11x P/E.",
+          "priceChangePct": 4.4,
+          "nextPE": 12,
+          "whyItMoved": "Rate cuts reversed the exact bond-yield drag that hurt Severn in Year 1–2."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Board lifts next quarter's dividend to £0.40 on steady global clinic growth.",
+          "priceChangePct": 3.0,
+          "nextDividend": 0.4,
+          "nextPE": 21,
+          "whyItMoved": "Rising cash payouts rewarded patient holders."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.8,
+        "inflationTrend": "down",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch4-q11-disinflation-run",
+        "category": "Economy",
+        "headline": "INFLATION DROPS BELOW 3%; RATES REDUCED TO 5.0%",
+        "summary": "Cooling prices and a second half-point cut restored business confidence across domestic and export sectors.",
+        "whyItMoved": "Falling inflation paired with falling interest rates is one of the strongest environments for broad equity compounding.",
+        "recapLine": "Sub-3% inflation and 5.0% rates sparked broad gains across London"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Steady global fuel demand and expanding wind output lifted profit 4 percent.",
+          "priceChangePct": 2.4,
+          "nextPE": 10,
+          "whyItMoved": "Diversified energy cash flows advanced smoothly."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher household disposable income lifted premium bakery ranges.",
+          "priceChangePct": 2.6,
+          "nextPE": 16,
+          "whyItMoved": "Improving real wages gave staples a gentle boost."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Site activity accelerated; board raises next quarter's dividend to £0.44.",
+          "priceChangePct": 8.4,
+          "nextDividend": 0.44,
+          "nextPE": 11,
+          "whyItMoved": "Recovering reservations and a growing dividend rebuilt confidence."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Telecoms and data-centre chip shipments rose 18 percent year on year.",
+          "priceChangePct": 8.8,
+          "nextPE": 29,
+          "whyItMoved": "Strong profit growth at 29x P/E powered a durable advance."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Refinanced upcoming bonds at lower 4.6 percent rates; £0.35 payout well covered.",
+          "priceChangePct": 3.8,
+          "nextPE": 13,
+          "whyItMoved": "Cheaper debt refinancing directly improved utility profit outlooks."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.40 dividend paid alongside 7 percent hospital sales growth.",
+          "priceChangePct": 3.4,
+          "nextPE": 21,
+          "whyItMoved": "Consistent global execution kept Kestrel moving higher."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "down",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch4-q12-goldilocks-return",
+        "category": "Central Bank",
+        "headline": "RATES CUT TO 4.5% AS INFLATION NEARS TARGET",
+        "summary": "Steadily easing borrowing costs lifted corporate investment and consumer activity without reigniting price pressures.",
+        "whyItMoved": "Once inflation is genuinely tamed, rate cuts allow both cyclical builders and steady compounders to advance together.",
+        "recapLine": "4.5% rate cut supported broad gains led by Tech and Builders"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Calm oil markets and reliable £0.42 dividend delivered a steady quarter.",
+          "priceChangePct": 2.0,
+          "nextPE": 10,
+          "whyItMoved": "Solid cash generation ticked upward with the wider economy."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes rose 2.5 percent on stable costs.",
+          "priceChangePct": 2.0,
+          "nextPE": 16,
+          "whyItMoved": "Dependable grocery earnings compounded calmly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Higher £0.44 dividend paid; autumn reservations rose 15 percent.",
+          "priceChangePct": 6.8,
+          "nextPE": 11,
+          "whyItMoved": "Improving mortgage affordability drove brisk home sales."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Operating profit jumped 20 percent on strong European cloud orders.",
+          "priceChangePct": 7.6,
+          "nextPE": 30,
+          "whyItMoved": "Real earnings momentum lifted Apex cleanly."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Board lifts next quarter's dividend to £0.38 as borrowing costs ease.",
+          "priceChangePct": 3.6,
+          "nextDividend": 0.38,
+          "nextPE": 13,
+          "whyItMoved": "A growing payout plus falling rates kept Severn climbing."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "International clinic demand lifted quarterly earnings 6 percent.",
+          "priceChangePct": 3.2,
+          "nextPE": 21,
+          "whyItMoved": "Steady healthcare compounding carried right on."
+        }
+      ]
+    },
+    {
+      "quarter": 13,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch4-q13-four-percent-rates",
+        "category": "Economy",
+        "headline": "BASE RATE REACHES 4.0% ON CALM PRICE DATA",
+        "summary": "Balanced wage growth and 2.2 percent inflation created a calm runway for UK households and businesses.",
+        "whyItMoved": "Moderate rates and low inflation let business fundamentals—rather than macro shocks—drive returns.",
+        "recapLine": "4.0% rates and 2.2% inflation lifted all six sectors calmly"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "New North Sea offshore wind array came online on budget.",
+          "priceChangePct": 2.8,
+          "nextPE": 10,
+          "whyItMoved": "Long-term wind contracts added steady cash flow alongside oil."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Board raises next quarter's dividend to £0.30 on tidy margins.",
+          "priceChangePct": 2.4,
+          "nextDividend": 0.3,
+          "nextPE": 16,
+          "whyItMoved": "Consistent execution and a higher payout rewarded holders."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Stronger mortgage demand lifted completions; board restores dividend to £0.52 next quarter.",
+          "priceChangePct": 6.2,
+          "nextDividend": 0.52,
+          "nextPE": 12,
+          "whyItMoved": "Nearly restoring its pre-squeeze dividend marked a full operational recovery."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Initiated a £0.12 quarterly dividend next quarter alongside 17 percent profit growth.",
+          "priceChangePct": 6.4,
+          "nextDividend": 0.12,
+          "nextPE": 30,
+          "whyItMoved": "Strong cash generation and lower rates kept Apex advancing smoothly."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher £0.38 dividend paid; grid operations stayed on plan.",
+          "priceChangePct": 2.8,
+          "nextPE": 14,
+          "whyItMoved": "Cheaper credit returned Severn to its opening valuation cleanly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Clinic orders rose 6 percent across Europe and North America.",
+          "priceChangePct": 3.0,
+          "nextPE": 21,
+          "whyItMoved": "Quiet, debt-free growth compounded steadily."
+        }
+      ]
+    },
+    {
+      "quarter": 14,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "up",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch4-q14-mild-bump",
+        "category": "Market Desk",
+        "headline": "SLIGHT INFLATION TICK-UP KEEPS RATES ON HOLD AT 4.0%",
+        "summary": "A modest uptick in inflation to 2.5 percent prompted central bankers to pause cuts, producing a quiet, mixed quarter.",
+        "whyItMoved": "A minor pause near target is very different from a 5.8 percent inflation shock—reading the scale on the macro dials prevents overreaction.",
+        "recapLine": "Rate pause at 4.0% led to a calm, mixed quarter"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Firmer crude oil prices lifted quarterly margins modestly.",
+          "priceChangePct": 2.6,
+          "nextPE": 10,
+          "whyItMoved": "Energy ticked up slightly alongside the minor inflation bump."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.30 dividend paid; steady supermarket shelf sales.",
+          "priceChangePct": 1.4,
+          "nextPE": 16,
+          "whyItMoved": "Staples shrugged off a minor rate pause effortlessly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Higher £0.52 dividend paid; spring viewings paused slightly on unchanged mortgage rates.",
+          "priceChangePct": -1.8,
+          "nextPE": 11,
+          "whyItMoved": "A mild breather after four strong quarters of recovery."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "First £0.12 dividend paid; minor profit-taking trimmed shares slightly.",
+          "priceChangePct": -2.2,
+          "nextPE": 29,
+          "whyItMoved": "Routine pause with underlying chip orders completely intact."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Unchanged 4.0 percent rates kept utility shares flat alongside £0.38 payout.",
+          "priceChangePct": -0.6,
+          "nextPE": 14,
+          "whyItMoved": "Utilities paused briefly while rates held steady."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady prescription volumes lifted quarterly earnings 5 percent.",
+          "priceChangePct": 2.2,
+          "nextPE": 21,
+          "whyItMoved": "Consistent healthcare demand ignored minor macro noise."
+        }
+      ]
+    },
+    {
+      "quarter": 15,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch4-q15-autumn-cut",
+        "category": "Central Bank",
+        "headline": "INFLATION RETURNS TO 2.1%; RATES TRIMMED TO 3.75%",
+        "summary": "A quarter-point cut and healthy autumn earnings lifted broad UK equities cleanly.",
+        "whyItMoved": "With inflation anchored near 2 percent, businesses and households can plan ahead with confidence.",
+        "recapLine": "Cut to 3.75% lifted Builders, Tech, and Healthcare cleanly"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Balanced oil and wind earnings kept the £0.42 payout comfortably covered.",
+          "priceChangePct": 1.6,
+          "nextPE": 10,
+          "whyItMoved": "Steady operations delivered a quiet gain."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Calm ingredient costs and steady supermarket volumes lifted profit 4 percent.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Reliable compounding continued smoothly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Cheaper mortgages lifted autumn home completions 9 percent.",
+          "priceChangePct": 4.4,
+          "nextPE": 12,
+          "whyItMoved": "Lower rates supported healthy housing margins."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Strong autumn chip shipments lifted quarterly profit 16 percent.",
+          "priceChangePct": 5.2,
+          "nextPE": 29,
+          "whyItMoved": "Real earnings growth drove clean gains at 29x P/E."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower 3.75 percent rates lifted utility shares alongside £0.38 dividend.",
+          "priceChangePct": 2.0,
+          "nextPE": 14,
+          "whyItMoved": "Lower yields continued supporting Severn."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "International clinic demand lifted earnings 6 percent.",
+          "priceChangePct": 2.8,
+          "nextPE": 21,
+          "whyItMoved": "Steady global growth kept Kestrel advancing."
+        }
+      ]
+    },
+    {
+      "quarter": 16,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.0,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch4-q16-year-end-review",
+        "category": "Year-End Review",
+        "headline": "FOUR-YEAR LEDGER CLOSES: MACRO WAVES REWARD ADAPTABILITY",
+        "summary": "From 5.8 percent stagflation and a Year 2 second wave to 2.0 percent stability, this chapter showed how inflation and interest rates rotate winners across sectors.",
+        "whyItMoved": "Inflation and rates do not move in neat straight lines. Energy and debt-free pricing power shielded portfolios when rates hit 6 percent, utilities proved they are NOT immune to rate spikes, and builders and tech only delivered lasting recoveries once inflation truly cooled.",
+        "recapLine": "Year 4 closed, capping a two-wave inflation cycle and disciplined recovery"
+      },
+      "companyReports": [
+        {
+          "companyId": "caledonia-energy",
+          "previewReport": "Balanced energy output caps four years as the standout inflation shield.",
+          "priceChangePct": 1.8,
+          "nextPE": 10,
+          "whyItMoved": "Energy surged during both inflation waves, balancing dips in rate-sensitive sectors."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Sixteenth straight dividend wraps up four resilient years of strong pricing power.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Passing rising costs through strong brands protected real wealth smoothly."
+        },
+        {
+          "companyId": "sterling-builders",
+          "previewReport": "Steady winter reservations cap a volatile four-year ride tied closely to mortgage rates.",
+          "priceChangePct": 3.4,
+          "nextPE": 12,
+          "whyItMoved": "Builders suffered twice under 5.75–6.0 percent rates before recovering once cuts stuck."
+        },
+        {
+          "companyId": "apex-micro",
+          "previewReport": "Strong chip deliveries close a sharp reset-and-recovery arc from 42x to 29x P/E.",
+          "priceChangePct": 4.2,
+          "nextPE": 29,
+          "whyItMoved": "High-P/E tech felt rate gravity hardest, then compounded cleanly once rates fell."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Sixteenth dividend closes four years that showed how closely utilities track bond yields.",
+          "priceChangePct": 1.6,
+          "nextPE": 14,
+          "whyItMoved": "Safe dividends still drop when cash rates hit 6 percent—and rebound when rates fall."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Debt-free global healthcare closes Year 4 at a fresh high.",
+          "priceChangePct": 2.6,
+          "nextPE": 21,
+          "whyItMoved": "Zero debt and essential demand made Kestrel the calmest all-weather performer."
+        }
+      ]
+    }
+  ]
+}
