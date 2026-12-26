@@ -99,7 +99,7 @@
       "companyReports": [
         {
           "companyId": "albion-rail",
-          "previewReport": "Spring commuter bookings are up slightly; management confirms the quarterly dividend is well covered.",
+          "previewReport": "Spring commuter bookings rose modestly; management confirmed the £0.45 dividend is covered while noting diesel contracts renew next quarter.",
           "priceChangePct": 2.8,
           "whyItMoved": "Steady ticket revenue and a dependable dividend attracted cautious buyers seeking income plus modest growth."
         },
@@ -123,7 +123,7 @@
         },
         {
           "companyId": "caledonia-energy",
-          "previewReport": "Global crude oil prices ticked slightly higher over winter, keeping drilling margins comfortable.",
+          "previewReport": "Winter crude prices firmed slightly, keeping margins comfortable as global shipping lanes tighten ahead of summer.",
           "priceChangePct": 2.2,
           "whyItMoved": "Firm energy prices supported profits and made Caledonia's dividend look easy to sustain."
         },
@@ -178,13 +178,13 @@
         },
         {
           "companyId": "caledonia-energy",
-          "previewReport": "North Sea crude output is running smoothly just as global benchmark oil prices climb.",
+          "previewReport": "North Sea output surged alongside benchmark oil prices; analysts note overseas producers are preparing to boost supply.",
           "priceChangePct": 11.5,
           "whyItMoved": "Higher fuel prices flowed almost straight to Caledonia's bottom line, offsetting dips in fuel-using sectors."
         },
         {
           "companyId": "mayfair-retail",
-          "previewReport": "Higher delivery charges and pricier petrol left weekend shoppers a touch more selective.",
+          "previewReport": "Higher delivery bills and pricier petrol left weekend shoppers selective; summer stock is now hitting high-street racks.",
           "priceChangePct": -4.2,
           "whyItMoved": "When households pay more for fuel and bills, discretionary high-street shops often feel the pinch first."
         }
@@ -227,7 +227,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Analysts debate whether new chip orders will ramp up this autumn or slip into next year.",
+          "previewReport": "Analysts debated shipment timing after a quiet quarter, with an upcoming prototype showcase generating early buzz.",
           "priceChangePct": -3.0,
           "whyItMoved": "High-growth shares can dip simply on uncertainty, because investors expect rapid progress every single quarter."
         },
@@ -239,7 +239,7 @@
         },
         {
           "companyId": "mayfair-retail",
-          "previewReport": "Summer wardrobes required early discounts to clear unsold stock before autumn.",
+          "previewReport": "Early summer discounts squeezed margins, leaving management focused on tighter inventory for the festive quarter.",
           "priceChangePct": -6.8,
           "whyItMoved": "Heavy discounting protects store traffic but cuts deeply into profit margins, pulling the share price lower."
         }
@@ -282,7 +282,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Analyst coverage surged around Apex's next-generation chip prototype; quarterly net profit remains minimal.",
+          "previewReport": "Heavy hype lifted the shares sharply despite minimal net profit, leaving little room for error in overseas chip packaging.",
           "priceChangePct": 15.5,
           "whyItMoved": "Investors rushed in on big headlines, lifting the price sharply—making expectations very high for next quarter."
         },
@@ -319,7 +319,7 @@
       "companyReports": [
         {
           "companyId": "albion-rail",
-          "previewReport": "Winter timetables ran smoothly with steady season-ticket renewals from commuters.",
+          "previewReport": "Winter timetables ran smoothly with steady season-ticket renewals ahead of planned regional route launches.",
           "priceChangePct": 1.0,
           "whyItMoved": "While tech headlines dominated the news, commuters still bought train tickets—proving the value of unrelated sectors."
         },
@@ -337,7 +337,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Overseas silicon packaging factories confirmed a six-month production delay on Apex's flagship chip deliveries.",
+          "previewReport": "A six-month packaging delay hit the shares hard; management is now auditing backup suppliers to steady deliveries.",
           "priceChangePct": -17.5,
           "whyItMoved": "Because last quarter's rally assumed flawless execution, a six-month delay caused impatient investors to sell all at once."
         },
@@ -374,7 +374,7 @@
       "companyReports": [
         {
           "companyId": "albion-rail",
-          "previewReport": "Passenger numbers hit a 5-year high; new regional routes are opening next quarter.",
+          "previewReport": "Passenger counts hit a 5-year high as new regional routes prepare to open, though fleet financing stays sensitive to borrowing costs.",
           "priceChangePct": 4.2,
           "whyItMoved": "Rising passenger volumes plus stable borrowing costs for new carriages lifted both earnings and confidence."
         },
@@ -386,7 +386,7 @@
         },
         {
           "companyId": "severn-utilities",
-          "previewReport": "Stable interest rates keep Severn's borrowing costs predictable for water pipe renewals.",
+          "previewReport": "Steady interest rates kept borrowing predictable this quarter, though sticky inflation keeps rate-hike risk on the radar.",
           "priceChangePct": 2.0,
           "whyItMoved": "Utilities borrow heavily to maintain infrastructure, so steady interest rates are welcome news for shareholders."
         },
@@ -441,13 +441,13 @@
         },
         {
           "companyId": "severn-utilities",
-          "previewReport": "Higher interest rates raised refinancing costs on grid debt, while regulators flagged stricter upgrade targets.",
+          "previewReport": "Higher interest rates pressured debt refinancing, though cost-cutting leaves the board reviewing its payout for Year 3.",
           "priceChangePct": -5.8,
           "whyItMoved": "Utilities carry substantial infrastructure debt, so rising interest rates directly reduce their appeal compared to safer cash yields."
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "Corporate tech clients delayed minor hardware upgrades while reviewing annual budgets.",
+          "previewReport": "Slower corporate tech budgets weighed on the shares while investors await final quality sign-off from the backup factory.",
           "priceChangePct": -6.2,
           "whyItMoved": "Without a dividend cushion, slower order momentum and higher rates caused investors to mark the share price down."
         },
@@ -511,7 +511,7 @@
         },
         {
           "companyId": "caledonia-energy",
-          "previewReport": "Cash flow remains healthy; board maintains the £0.48 quarterly payout.",
+          "previewReport": "Cash flow remained healthy and the £0.48 payout held firm, though rising global crude inventories are worth watching.",
           "priceChangePct": 1.8,
           "whyItMoved": "Confirming the dividend reassured income investors that energy cash flows remained well covered."
         },
@@ -560,7 +560,7 @@
         },
         {
           "companyId": "apex-micro",
-          "previewReport": "First large batches of new chips shipped to European cloud customers on schedule.",
+          "previewReport": "First large chip batches shipped on schedule, with European telecoms operators now running final low-power trials.",
           "priceChangePct": 7.0,
           "whyItMoved": "Delivering real hardware rather than promises rebuilt trust among cautious investors."
         },
@@ -597,7 +597,7 @@
       "companyReports": [
         {
           "companyId": "albion-rail",
-          "previewReport": "Steady summer bookings keep revenue on track, though new carriage deliveries add minor upfront costs.",
+          "previewReport": "Steady summer bookings kept revenue on track, with regional councils reviewing bids for co-funded commuter lines.",
           "priceChangePct": 1.4,
           "whyItMoved": "Solid operational progress and a stronger dividend kept Albion moving smoothly forward."
         },
@@ -609,7 +609,7 @@
         },
         {
           "companyId": "severn-utilities",
-          "previewReport": "Regulator approved a fair five-year pricing plan covering grid investments.",
+          "previewReport": "A fair five-year regulatory pricing plan eased uncertainty as clean-grid investment grants come up for autumn review.",
           "priceChangePct": 1.4,
           "whyItMoved": "Regulatory clarity removed uncertainty around Severn's long-term dividend reliability."
         },

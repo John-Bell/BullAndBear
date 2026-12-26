@@ -9,6 +9,7 @@ import {
 import {
   createInitialRunState,
   getPortfolioSummary,
+  roundMoney,
   roundPct,
   type GameRunState,
 } from '../domain/engine';
@@ -113,10 +114,16 @@ export function normalizeActiveRunRecord(
   const defaultLastChangePct: Record<string, number | null> = {};
   const defaultDividends: Record<string, number> = {};
   const defaultPeRatios: Record<string, number | undefined> = {};
+  const reconstructedPriceHistory: Record<string, number[]> = {};
+  const reconstructedAvgCostBasis: Record<string, number> = {};
+  const replayHoldings: Record<string, number> = {};
   for (const company of pack.companies) {
     defaultLastChangePct[company.id] = null;
     defaultDividends[company.id] = company.quarterlyDividend;
     defaultPeRatios[company.id] = company.initialPE;
+    reconstructedPriceHistory[company.id] = [roundMoney(company.initialPrice)];
+    reconstructedAvgCostBasis[company.id] = 0;
+    replayHoldings[company.id] = 0;
   }
 
   const quarterCard =
@@ -146,6 +153,36 @@ export function normalizeActiveRunRecord(
   let computedPeakIndex = startingCash;
   let computedIndexMaxDrawdown = 0;
   for (const r of recapHistory) {
+    for (const order of r.executedOrders ?? []) {
+      const prevShares = replayHoldings[order.companyId] ?? 0;
+      const prevAvg = reconstructedAvgCostBasis[order.companyId] ?? 0;
+      if (order.side === 'buy') {
+        const nextShares = prevShares + order.quantity;
+        replayHoldings[order.companyId] = nextShares;
+        reconstructedAvgCostBasis[order.companyId] =
+          nextShares > 0
+            ? roundMoney(
+                (prevShares * prevAvg + order.totalAmount) / nextShares,
+              )
+            : 0;
+      } else {
+        const nextShares = Math.max(0, prevShares - order.quantity);
+        replayHoldings[order.companyId] = nextShares;
+        if (nextShares <= 0) {
+          reconstructedAvgCostBasis[order.companyId] = 0;
+        }
+      }
+    }
+    const moverByCompany = new Map(
+      (r.companyMovers ?? []).map((m) => [m.companyId, m]),
+    );
+    for (const company of pack.companies) {
+      const mover = moverByCompany.get(company.id);
+      const history = reconstructedPriceHistory[company.id]!;
+      const lastKnown = history[history.length - 1] ?? company.initialPrice;
+      history.push(mover ? roundMoney(mover.newPrice) : lastKnown);
+    }
+
     computedPeakPortfolio = Math.max(
       computedPeakPortfolio,
       r.portfolioValueAfter,
@@ -182,6 +219,8 @@ export function normalizeActiveRunRecord(
       typeof record.state.payCashInterest === 'boolean'
         ? record.state.payCashInterest
         : pack.rules.payCashInterest ?? false,
+    avgCostBasis: record.state.avgCostBasis ?? reconstructedAvgCostBasis,
+    priceHistory: record.state.priceHistory ?? reconstructedPriceHistory,
     lastChangePct: record.state.lastChangePct ?? defaultLastChangePct,
     dividends: record.state.dividends ?? defaultDividends,
     peRatios: record.state.peRatios ?? defaultPeRatios,

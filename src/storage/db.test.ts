@@ -282,6 +282,10 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(hydratedRun.state.dividends[firstCompany.id]).toBe(
       firstCompany.quarterlyDividend,
     );
+    expect(hydratedRun.state.priceHistory[firstCompany.id]).toEqual([
+      firstCompany.initialPrice,
+    ]);
+    expect(hydratedRun.state.avgCostBasis[firstCompany.id]).toBe(0);
 
     // Hydrated legacy run can continue playing and resolving quarters cleanly
     const resolved = resolveQuarter(
