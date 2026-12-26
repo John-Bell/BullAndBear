@@ -56,6 +56,10 @@ export function QuarterRecapScreen({
 
   const dividendDecimals =
     Math.abs(recap.dividendsCollected % 1) < 0.005 ? 0 : 2;
+  const interestCollected = recap.cashInterestCollected ?? 0;
+  const interestDecimals = Math.abs(interestCollected % 1) < 0.005 ? 0 : 2;
+  const feesPaid = recap.totalFeesPaid ?? 0;
+  const feeDecimals = Math.abs(feesPaid % 1) < 0.005 ? 0 : 2;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -146,7 +150,7 @@ export function QuarterRecapScreen({
               </div>
             </div>
 
-            <div className="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div className="pt-gutter-md border-t border-outline flex flex-wrap items-center gap-gutter-sm">
               <span
                 role="status"
                 className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline font-label text-label-md"
@@ -163,6 +167,38 @@ export function QuarterRecapScreen({
                   </strong>
                 </span>
               </span>
+
+              {interestCollected > 0 && (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-outline font-label text-label-md"
+                >
+                  <span>
+                    Cash Interest:{' '}
+                    <strong className="font-mono tabular-nums">
+                      {formatSignedMoney(
+                        interestCollected,
+                        currency,
+                        interestDecimals,
+                      )}
+                    </strong>
+                  </span>
+                </span>
+              )}
+
+              {feesPaid > 0 && (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle text-on-surface-muted border border-outline font-label text-label-md"
+                >
+                  <span>
+                    Trading Fees:{' '}
+                    <strong className="font-mono tabular-nums text-on-surface">
+                      -{formatMoney(feesPaid, currency, feeDecimals)}
+                    </strong>
+                  </span>
+                </span>
+              )}
             </div>
           </article>
         </section>
@@ -184,7 +220,7 @@ export function QuarterRecapScreen({
                 </h2>
               </header>
 
-              <div className="grid grid-cols-3 gap-gutter-sm bg-surface-card border border-outline rounded-[8px] p-gutter-md">
+              <div className="grid grid-cols-2 gap-gutter-md bg-surface-card border border-outline rounded-[8px] p-gutter-md">
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-body text-body-sm text-on-surface-muted">
                     Final Net Worth
@@ -193,9 +229,9 @@ export function QuarterRecapScreen({
                     {formatWholeMoney(summary.totalValue, currency)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+                <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
                   <span className="font-body text-body-sm text-on-surface-muted">
-                    vs Index
+                    vs Total Return Index
                   </span>
                   <span
                     className={`font-mono text-mono-md tabular-nums ${
@@ -205,7 +241,24 @@ export function QuarterRecapScreen({
                     {formatSignedPct(summary.beatIndexPct)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+                <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+                  <span className="font-body text-body-sm text-on-surface-muted">
+                    Max Drawdown
+                  </span>
+                  <span
+                    className={`font-mono text-mono-md tabular-nums ${
+                      summary.maxDrawdownPct < 0
+                        ? 'text-error'
+                        : 'text-on-surface'
+                    }`}
+                  >
+                    {formatSignedPct(summary.maxDrawdownPct)}
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface-muted">
+                    Index: {formatSignedPct(summary.indexMaxDrawdownPct)}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-l border-outline pl-gutter-md">
                   <span className="font-body text-body-sm text-on-surface-muted">
                     Total Dividends
                   </span>

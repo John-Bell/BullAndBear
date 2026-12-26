@@ -147,6 +147,9 @@ function makeCrashTimingPack(totalQuarters: 2 | 4 = 4): ChapterPack {
       totalQuarters,
       startingCash: 1000,
       currencySymbol: '£',
+      buyFeeBps: 0,
+      sellFeeBps: 0,
+      payCashInterest: false,
     },
     companies: [
       {
@@ -455,18 +458,17 @@ describe('Quarter timing ("Tomorrow\'s Newspaper" fix)', () => {
     expect(resolveQuarter(q2.value.state, twoQuarterPack).ok).toBe(false);
   });
 
-  it('passive index benchmark allocates at initialPrice and receives all 16 quarters of dividends and price moves', () => {
+  it('Total Return (DRIP) passive index benchmark allocates at initialPrice and reinvests quarterly dividends at quarter-end prices across all 16 quarters', () => {
     const pack = make16QuarterPack();
     let state = createInitialRunState(pack, 'run-16q', '2026-01-01T00:00:00Z');
 
-    // Independent benchmark calculation
-    const unitsA = 5000 / 100; // 50 units
-    const unitsB = 5000 / 50; // 100 units
+    // Independent Total Return (DRIP) benchmark calculation
+    let unitsA = 5000 / 100; // 50 units
+    let unitsB = 5000 / 50; // 100 units
     let expectedPriceA = 100;
     let expectedPriceB = 50;
     let expectedDivA = 2;
     let expectedDivB = 1.5;
-    let expectedIndexCash = 0;
 
     expect(computeIndexValue(state)).toBe(10000);
 
@@ -475,12 +477,16 @@ describe('Quarter timing ("Tomorrow\'s Newspaper" fix)', () => {
       const repA = card.companyReports.find((r) => r.companyId === 'alpha-bank')!;
       const repB = card.companyReports.find((r) => r.companyId === 'beta-grid')!;
 
-      expectedIndexCash = roundMoney(expectedIndexCash + unitsA * expectedDivA);
-      expectedIndexCash = roundMoney(expectedIndexCash + unitsB * expectedDivB);
+      const divPool = unitsA * expectedDivA + unitsB * expectedDivB;
       expectedPriceA = roundMoney(expectedPriceA * (1 + repA.priceChangePct / 100));
       expectedPriceB = roundMoney(expectedPriceB * (1 + repB.priceChangePct / 100));
       if (repA.nextDividend !== undefined) expectedDivA = roundMoney(repA.nextDividend);
       if (repB.nextDividend !== undefined) expectedDivB = roundMoney(repB.nextDividend);
+
+      // Reinvest quarterly dividend pool equally across companies at quarter-end prices
+      const perCompany = divPool / 2;
+      unitsA += perCompany / expectedPriceA;
+      unitsB += perCompany / expectedPriceB;
 
       const res = resolveQuarter(state, pack, '2026-01-01T00:00:00Z');
       expect(res.ok).toBe(true);
@@ -490,12 +496,12 @@ describe('Quarter timing ("Tomorrow\'s Newspaper" fix)', () => {
     }
 
     const expectedIndexValue = roundMoney(
-      expectedIndexCash + unitsA * expectedPriceA + unitsB * expectedPriceB,
+      unitsA * expectedPriceA + unitsB * expectedPriceB,
     );
 
     expect(state.status).toBe('completed');
     expect(state.recapHistory).toHaveLength(16);
-    expect(state.indexBenchmark.cash).toBe(expectedIndexCash);
+    expect(state.indexBenchmark.cash).toBe(0);
     expect(computeIndexValue(state)).toBe(expectedIndexValue);
   });
 });

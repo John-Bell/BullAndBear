@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import ch01Basics from '../packs/ch01-basics.json';
 import { ChapterPackSchema, type ChapterPack } from './schema';
 import {
+  calculateOrderBreakdown,
   computeIndexValue,
   createInitialRunState,
   getAvailableCash,
@@ -1037,5 +1038,190 @@ describe('engine edge cases & invariants', () => {
     if (!q2.ok) return;
     expect(q2.value.state.lastChangePct['beta-co']).toBe(0);
     expect(q2.value.state.prices['beta-co']).toBe(q1.value.state.prices['beta-co']);
+  });
+});
+
+describe('market realism & balance mechanics', () => {
+  it('applies opt-in buyFeeBps and sellFeeBps accurately across order sizing, queuing, and execution', () => {
+    const base = makeMiniPack();
+    const feePack = ChapterPackSchema.parse({
+      ...base,
+      packId: 'fee-test',
+      rules: {
+        ...base.rules,
+        startingCash: 1000,
+        buyFeeBps: 50, // 0.50% buy fee (UK stamp duty)
+        sellFeeBps: 25, // 0.25% sell fee
+      },
+    });
+
+    const start = createInitialRunState(feePack, 'run-fees');
+    // At £100/sh with 0.5% buy fee, 10 shares costs £1,005 > £1,000 -> max buy is 9 shares (£900 + £4.50 = £904.50)
+    expect(getMaxBuyQuantity(start, 'alpha-co', true)).toBe(9);
+    const overBuy = setQueuedOrder(start, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 10,
+    });
+    expect(overBuy.ok).toBe(false);
+
+    const breakdownBuy = calculateOrderBreakdown(start, 'alpha-co', 'buy', 9);
+    expect(breakdownBuy.grossAmount).toBe(900);
+    expect(breakdownBuy.fee).toBe(4.5);
+    expect(breakdownBuy.netTotal).toBe(904.5);
+
+    const buy9 = setQueuedOrder(start, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 9,
+    });
+    expect(buy9.ok).toBe(true);
+    if (!buy9.ok) return;
+    expect(getAvailableCash(buy9.value)).toBe(95.5);
+
+    const q1 = resolveQuarter(buy9.value, feePack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+
+    // Cash: £1,000 - £904.50 (9 shares + £4.50 fee) + £45.00 dividend (9 * £5) = £140.50
+    expect(q1.value.recap.totalFeesPaid).toBe(4.5);
+    expect(q1.value.state.totalFeesPaid).toBe(4.5);
+    expect(q1.value.recap.executedOrders[0]?.fee).toBe(4.5);
+    expect(q1.value.state.cash).toBe(140.5);
+
+    // Sell 5 shares at Q1 post-news price £110 -> gross £550, sell fee 0.25% = £1.38, net £548.62
+    const sell5 = setQueuedOrder(q1.value.state, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 5,
+    });
+    expect(sell5.ok).toBe(true);
+    if (!sell5.ok) return;
+    expect(getAvailableCash(sell5.value)).toBe(roundMoney(140.5 + 548.62));
+
+    const q2 = resolveQuarter(sell5.value, feePack);
+    expect(q2.ok).toBe(true);
+    if (!q2.ok) return;
+    expect(q2.value.recap.totalFeesPaid).toBe(1.38);
+    expect(q2.value.state.totalFeesPaid).toBe(5.88);
+    // Cash: £140.50 + £548.62 (net sell) + £20.00 (4 remaining shares * £5) = £709.12
+    expect(q2.value.state.cash).toBe(709.12);
+  });
+
+  it('pays quarterly cash interest only when payCashInterest is enabled in pack rules', () => {
+    const base = makeMiniPack(); // macro interestRatePct = 4% -> 1% per quarter
+    const noInterestStart = createInitialRunState(base, 'run-no-int');
+    const q1Off = resolveQuarter(noInterestStart, base);
+    expect(q1Off.ok).toBe(true);
+    if (!q1Off.ok) return;
+    expect(q1Off.value.recap.cashInterestCollected).toBe(0);
+    expect(q1Off.value.state.cash).toBe(1000);
+
+    const interestPack = ChapterPackSchema.parse({
+      ...base,
+      packId: 'interest-test',
+      rules: {
+        ...base.rules,
+        payCashInterest: true,
+      },
+    });
+    const interestStart = createInitialRunState(interestPack, 'run-int');
+    const q1On = resolveQuarter(interestStart, interestPack);
+    expect(q1On.ok).toBe(true);
+    if (!q1On.ok) return;
+    // £1,000 * (4% / 4) = £10.00 interest
+    expect(q1On.value.recap.cashInterestCollected).toBe(10);
+    expect(q1On.value.state.totalCashInterestCollected).toBe(10);
+    expect(q1On.value.state.cash).toBe(1010);
+  });
+
+  it('auto-scales P/E ratios proportionally with share price when nextPE is omitted and honors explicit nextPE', () => {
+    const pack = makeMiniPack();
+    // Alpha: initialPrice £100, initialPE 12, Q1 +10% -> £110 -> scaled P/E 13.2
+    // Beta: initialPrice £50, initialPE 30, Q1 -20% -> £40 -> scaled P/E 24
+    const start = createInitialRunState(pack, 'run-pe');
+    const q1 = resolveQuarter(start, pack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    expect(q1.value.state.peRatios['alpha-co']).toBe(13.2);
+    expect(q1.value.state.peRatios['beta-co']).toBe(24);
+
+    // Explicit nextPE overrides auto-scaling
+    const overridePack: ChapterPack = {
+      ...pack,
+      deck: pack.deck.map((card, idx) =>
+        idx === 0
+          ? {
+              ...card,
+              companyReports: card.companyReports.map((r) =>
+                r.companyId === 'alpha-co' ? { ...r, nextPE: 18 } : r,
+              ),
+            }
+          : card,
+      ),
+    };
+    const q1Override = resolveQuarter(start, overridePack);
+    expect(q1Override.ok).toBe(true);
+    if (!q1Override.ok) return;
+    expect(q1Override.value.state.peRatios['alpha-co']).toBe(18);
+  });
+
+  it('tracks peak-to-trough maxDrawdownPct for both player portfolio and index', () => {
+    const pack = makeMiniPack();
+    const start = createInitialRunState(pack, 'run-dd');
+
+    // Buy 20 shares of Beta (£50 each -> £1,000) which drops -20% every quarter
+    const buyBeta = setQueuedOrder(start, {
+      companyId: 'beta-co',
+      side: 'buy',
+      quantity: 20,
+    });
+    expect(buyBeta.ok).toBe(true);
+    if (!buyBeta.ok) return;
+
+    const q1 = resolveQuarter(buyBeta.value, pack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    // Portfolio drops from £1,000 -> £800 (-20.0%), Index drops £1,000 -> £975 (-2.5%)
+    expect(q1.value.state.maxDrawdownPct).toBe(-20);
+    expect(q1.value.state.indexMaxDrawdownPct).toBe(-2.5);
+
+    const q2 = resolveQuarter(q1.value.state, pack);
+    expect(q2.ok).toBe(true);
+    if (!q2.ok) return;
+    // Beta drops another 20%: £800 -> £640 (-36.0% from £1,000 peak)
+    expect(q2.value.state.maxDrawdownPct).toBe(-36);
+    expect(getPortfolioSummary(q2.value.state).maxDrawdownPct).toBe(-36);
+  });
+
+  it('Chapter 1 balance invariants: realistic yields (<= 7%), Severn Grid has real drawdown, and no single-stock utility free lunch beats the Total Return index', () => {
+    for (const company of ch01Pack.companies) {
+      const annualYieldPct =
+        ((company.quarterlyDividend * 4) / company.initialPrice) * 100;
+      expect(annualYieldPct).toBeLessThanOrEqual(7);
+    }
+
+    // Simulate all-in Severn Grid with quarterly DRIP vs Total Return Index
+    let state = createInitialRunState(ch01Pack, 'run-severn-check');
+    for (let q = 1; q <= ch01Pack.rules.totalQuarters; q += 1) {
+      const maxQty = getMaxBuyQuantity(state, 'severn-utilities', true);
+      if (maxQty > 0) {
+        const buy = setQueuedOrder(state, {
+          companyId: 'severn-utilities',
+          side: 'buy',
+          quantity: maxQty,
+        });
+        expect(buy.ok).toBe(true);
+        if (buy.ok) state = buy.value;
+      }
+      const res = resolveQuarter(state, ch01Pack);
+      expect(res.ok).toBe(true);
+      if (!res.ok) return;
+      state = res.value.state;
+    }
+
+    const summary = getPortfolioSummary(state);
+    expect(summary.maxDrawdownPct).toBeLessThan(0);
+    expect(summary.totalValue).toBeLessThan(summary.indexBenchmarkValue);
   });
 });
