@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
 import {
+  calculateOrderBreakdown,
   getAvailableCash,
   getMaxBuyQuantity,
   getMaxSellQuantity,
@@ -62,10 +63,11 @@ export function TradeSheet({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
-  const orderTotal = roundMoney(quantity * company.price);
-  const cashAfterTrade = isBuy
-    ? roundMoney(baseProjectedCash - orderTotal)
-    : roundMoney(baseProjectedCash + orderTotal);
+  const breakdown = calculateOrderBreakdown(runState, company.id, side, quantity);
+  const orderTotal = breakdown.netTotal;
+  const cashAfterTrade = roundMoney(
+    baseProjectedCash + breakdown.netCashImpact,
+  );
 
   const handleDirectPreset = (preset: number | 'max') => {
     setErrorMessage(null);
@@ -240,9 +242,34 @@ export function TradeSheet({
 
         {/* Live Calculation Summary */}
         <div className="bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          {breakdown.feeBps > 0 && (
+            <>
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Shares Subtotal
+                </span>
+                <span className="font-mono text-mono-sm text-on-surface tabular-nums">
+                  {formatMoney(breakdown.grossAmount, runState.currencySymbol)}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Trading Fee ({(breakdown.feeBps / 100).toFixed(2)}%)
+                </span>
+                <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                  {isBuy ? '+' : '-'}
+                  {formatMoney(breakdown.fee, runState.currencySymbol)}
+                </span>
+              </div>
+            </>
+          )}
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="font-body text-body-md text-on-surface-muted">
-              Order Total
+              {breakdown.feeBps > 0
+                ? isBuy
+                  ? 'Total Cost'
+                  : 'Net Proceeds'
+                : 'Order Total'}
             </span>
             <span className="font-mono text-mono-md text-on-surface tabular-nums">
               {formatMoney(orderTotal, runState.currencySymbol)}

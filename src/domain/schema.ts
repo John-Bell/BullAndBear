@@ -43,6 +43,9 @@ export const PackRulesSchema = z
     totalQuarters: z.number().int().min(4).max(40),
     startingCash: z.number().finite().min(100).max(1_000_000),
     currencySymbol: z.enum(['£', '$', '€']).default('£'),
+    buyFeeBps: z.number().finite().min(0).max(500).default(0),
+    sellFeeBps: z.number().finite().min(0).max(500).default(0),
+    payCashInterest: z.boolean().default(false),
   })
   .strip();
 

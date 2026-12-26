@@ -330,16 +330,23 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(dossierAfterLow).toHaveLength(1);
     expect(dossierAfterLow[0]!.beatIndexPct).toBe(35);
     expect(dossierAfterLow[0]!.finalNetWorth).toBe(13500);
+    // Blind First Run remains locked at +35.0%, while Best Replay records -5.0%
+    expect(dossierAfterLow[0]!.runCount).toBe(2);
+    expect(dossierAfterLow[0]!.firstRun?.beatIndexPct).toBe(35);
+    expect(dossierAfterLow[0]!.bestReplay?.beatIndexPct).toBe(-5);
     // Finished replay run was cleaned up from activeRuns
     expect(await listActiveRuns(testDb)).toHaveLength(0);
 
-    // Third replay: new personal best (+45% beat vs index) DOES update the record
+    // Third replay: new personal best (+45% beat vs index, -8.5% max drawdown) updates Best Replay & overall best,
+    // while First Run remains permanently locked at +35%
     const runBest = await startNewChapterRun('ch01-basics', testDb);
     runBest.state = {
       ...runBest.state,
       status: 'completed',
       startingCash: 10000,
       cash: 14500,
+      maxDrawdownPct: -8.5,
+      indexMaxDrawdownPct: -3.2,
       indexBenchmark: { holdings: {}, cash: 10000 },
     };
     await saveActiveRunState(runBest.runId, runBest.state, testDb);
@@ -349,6 +356,11 @@ describe('Dexie storage & run snapshot isolation', () => {
     expect(dossierAfterBest).toHaveLength(1);
     expect(dossierAfterBest[0]!.beatIndexPct).toBe(45);
     expect(dossierAfterBest[0]!.finalNetWorth).toBe(14500);
+    expect(dossierAfterBest[0]!.maxDrawdownPct).toBe(-8.5);
+    expect(dossierAfterBest[0]!.runCount).toBe(3);
+    expect(dossierAfterBest[0]!.firstRun?.beatIndexPct).toBe(35);
+    expect(dossierAfterBest[0]!.bestReplay?.beatIndexPct).toBe(45);
+    expect(dossierAfterBest[0]!.bestReplay?.maxDrawdownPct).toBe(-8.5);
   });
 
   it('rejects custom pack imports that collide with built-in packIds', async () => {

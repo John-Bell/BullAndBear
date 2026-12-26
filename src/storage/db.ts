@@ -9,6 +9,7 @@ import {
 import {
   createInitialRunState,
   getPortfolioSummary,
+  roundPct,
   type GameRunState,
 } from '../domain/engine';
 
@@ -40,6 +41,16 @@ export interface ActiveRunRecord {
   updatedAt: string;
 }
 
+export interface DossierRunSnapshot {
+  completedAt: string;
+  finalNetWorth: number;
+  finalIndexValue: number;
+  beatIndexPct: number;
+  totalDividends: number;
+  maxDrawdownPct: number;
+  indexMaxDrawdownPct: number;
+}
+
 export interface CompletedDossierRecord {
   id: string;
   saveSchemaVersion: number;
@@ -51,6 +62,11 @@ export interface CompletedDossierRecord {
   finalIndexValue: number;
   beatIndexPct: number;
   totalDividends: number;
+  maxDrawdownPct: number;
+  indexMaxDrawdownPct: number;
+  runCount: number;
+  firstRun?: DossierRunSnapshot;
+  bestReplay?: DossierRunSnapshot;
   currencySymbol: string;
   conceptsUnlocked: string[];
 }
@@ -108,12 +124,64 @@ export function normalizeActiveRunRecord(
       ? pack.deck[record.state.currentQuarter - 1]
       : undefined;
 
+  const startingCash =
+    typeof record.state.startingCash === 'number'
+      ? record.state.startingCash
+      : pack.rules.startingCash;
+
+  const recapHistory = Array.isArray(record.state.recapHistory)
+    ? record.state.recapHistory.map((r) => ({
+        ...r,
+        cashInterestCollected:
+          typeof r.cashInterestCollected === 'number'
+            ? r.cashInterestCollected
+            : 0,
+        totalFeesPaid:
+          typeof r.totalFeesPaid === 'number' ? r.totalFeesPaid : 0,
+      }))
+    : [];
+
+  let computedPeakPortfolio = startingCash;
+  let computedMaxDrawdown = 0;
+  let computedPeakIndex = startingCash;
+  let computedIndexMaxDrawdown = 0;
+  for (const r of recapHistory) {
+    computedPeakPortfolio = Math.max(
+      computedPeakPortfolio,
+      r.portfolioValueAfter,
+    );
+    if (computedPeakPortfolio > 0) {
+      const dd = roundPct(
+        ((r.portfolioValueAfter - computedPeakPortfolio) /
+          computedPeakPortfolio) *
+          100,
+      );
+      computedMaxDrawdown = Math.min(computedMaxDrawdown, dd);
+    }
+    computedPeakIndex = Math.max(computedPeakIndex, r.indexValueAfter);
+    if (computedPeakIndex > 0) {
+      const idxDd = roundPct(
+        ((r.indexValueAfter - computedPeakIndex) / computedPeakIndex) * 100,
+      );
+      computedIndexMaxDrawdown = Math.min(computedIndexMaxDrawdown, idxDd);
+    }
+  }
+
   const state: GameRunState = {
     ...record.state,
-    startingCash:
-      typeof record.state.startingCash === 'number'
-        ? record.state.startingCash
-        : pack.rules.startingCash,
+    startingCash,
+    buyFeeBps:
+      typeof record.state.buyFeeBps === 'number'
+        ? record.state.buyFeeBps
+        : pack.rules.buyFeeBps ?? 0,
+    sellFeeBps:
+      typeof record.state.sellFeeBps === 'number'
+        ? record.state.sellFeeBps
+        : pack.rules.sellFeeBps ?? 0,
+    payCashInterest:
+      typeof record.state.payCashInterest === 'boolean'
+        ? record.state.payCashInterest
+        : pack.rules.payCashInterest ?? false,
     lastChangePct: record.state.lastChangePct ?? defaultLastChangePct,
     dividends: record.state.dividends ?? defaultDividends,
     peRatios: record.state.peRatios ?? defaultPeRatios,
@@ -126,13 +194,35 @@ export function normalizeActiveRunRecord(
     queuedOrders: Array.isArray(record.state.queuedOrders)
       ? record.state.queuedOrders
       : [],
-    recapHistory: Array.isArray(record.state.recapHistory)
-      ? record.state.recapHistory
-      : [],
+    recapHistory,
     totalDividendsCollected:
       typeof record.state.totalDividendsCollected === 'number'
         ? record.state.totalDividendsCollected
         : 0,
+    totalCashInterestCollected:
+      typeof record.state.totalCashInterestCollected === 'number'
+        ? record.state.totalCashInterestCollected
+        : 0,
+    totalFeesPaid:
+      typeof record.state.totalFeesPaid === 'number'
+        ? record.state.totalFeesPaid
+        : 0,
+    peakPortfolioValue:
+      typeof record.state.peakPortfolioValue === 'number'
+        ? record.state.peakPortfolioValue
+        : computedPeakPortfolio,
+    maxDrawdownPct:
+      typeof record.state.maxDrawdownPct === 'number'
+        ? record.state.maxDrawdownPct
+        : computedMaxDrawdown,
+    peakIndexValue:
+      typeof record.state.peakIndexValue === 'number'
+        ? record.state.peakIndexValue
+        : computedPeakIndex,
+    indexMaxDrawdownPct:
+      typeof record.state.indexMaxDrawdownPct === 'number'
+        ? record.state.indexMaxDrawdownPct
+        : computedIndexMaxDrawdown,
     currencySymbol:
       record.state.currencySymbol ?? pack.rules.currencySymbol ?? '£',
     updatedAt: record.state.updatedAt ?? record.updatedAt ?? now,
@@ -155,17 +245,84 @@ export function normalizeCompletedDossierRecord(
   record: Partial<CompletedDossierRecord> &
     Pick<CompletedDossierRecord, 'id' | 'packId' | 'packTitle'>,
 ): CompletedDossierRecord {
+  const completedAt = record.completedAt ?? new Date().toISOString();
+  const finalNetWorth = record.finalNetWorth ?? 0;
+  const finalIndexValue = record.finalIndexValue ?? 0;
+  const beatIndexPct = record.beatIndexPct ?? 0;
+  const totalDividends = record.totalDividends ?? 0;
+  const maxDrawdownPct =
+    typeof record.maxDrawdownPct === 'number' ? record.maxDrawdownPct : 0;
+  const indexMaxDrawdownPct =
+    typeof record.indexMaxDrawdownPct === 'number'
+      ? record.indexMaxDrawdownPct
+      : 0;
+  const runCount =
+    typeof record.runCount === 'number' && record.runCount >= 1
+      ? Math.floor(record.runCount)
+      : record.bestReplay
+        ? 2
+        : 1;
+
+  const firstRun: DossierRunSnapshot = record.firstRun
+    ? {
+        completedAt: record.firstRun.completedAt ?? completedAt,
+        finalNetWorth: record.firstRun.finalNetWorth ?? finalNetWorth,
+        finalIndexValue: record.firstRun.finalIndexValue ?? finalIndexValue,
+        beatIndexPct: record.firstRun.beatIndexPct ?? beatIndexPct,
+        totalDividends: record.firstRun.totalDividends ?? totalDividends,
+        maxDrawdownPct:
+          typeof record.firstRun.maxDrawdownPct === 'number'
+            ? record.firstRun.maxDrawdownPct
+            : 0,
+        indexMaxDrawdownPct:
+          typeof record.firstRun.indexMaxDrawdownPct === 'number'
+            ? record.firstRun.indexMaxDrawdownPct
+            : 0,
+      }
+    : {
+        completedAt,
+        finalNetWorth,
+        finalIndexValue,
+        beatIndexPct,
+        totalDividends,
+        maxDrawdownPct,
+        indexMaxDrawdownPct,
+      };
+
+  const bestReplay: DossierRunSnapshot | undefined = record.bestReplay
+    ? {
+        completedAt: record.bestReplay.completedAt ?? completedAt,
+        finalNetWorth: record.bestReplay.finalNetWorth ?? 0,
+        finalIndexValue: record.bestReplay.finalIndexValue ?? 0,
+        beatIndexPct: record.bestReplay.beatIndexPct ?? 0,
+        totalDividends: record.bestReplay.totalDividends ?? 0,
+        maxDrawdownPct:
+          typeof record.bestReplay.maxDrawdownPct === 'number'
+            ? record.bestReplay.maxDrawdownPct
+            : 0,
+        indexMaxDrawdownPct:
+          typeof record.bestReplay.indexMaxDrawdownPct === 'number'
+            ? record.bestReplay.indexMaxDrawdownPct
+            : 0,
+      }
+    : undefined;
+
   return {
     id: record.id,
     saveSchemaVersion: record.saveSchemaVersion ?? SAVE_SCHEMA_VERSION,
     packId: record.packId,
     packTitle: record.packTitle,
     packVersion: record.packVersion ?? '1.0.0',
-    completedAt: record.completedAt ?? new Date().toISOString(),
-    finalNetWorth: record.finalNetWorth ?? 0,
-    finalIndexValue: record.finalIndexValue ?? 0,
-    beatIndexPct: record.beatIndexPct ?? 0,
-    totalDividends: record.totalDividends ?? 0,
+    completedAt,
+    finalNetWorth,
+    finalIndexValue,
+    beatIndexPct,
+    totalDividends,
+    maxDrawdownPct,
+    indexMaxDrawdownPct,
+    runCount,
+    firstRun,
+    bestReplay,
     currencySymbol: record.currencySymbol ?? '£',
     conceptsUnlocked: Array.isArray(record.conceptsUnlocked)
       ? record.conceptsUnlocked
@@ -394,6 +551,16 @@ export async function recordCompletedRun(
   const summary = getPortfolioSummary(run.state);
   const completedAt = new Date().toISOString();
 
+  const currentSnapshot: DossierRunSnapshot = {
+    completedAt,
+    finalNetWorth: summary.totalValue,
+    finalIndexValue: summary.indexBenchmarkValue,
+    beatIndexPct: summary.beatIndexPct,
+    totalDividends: run.state.totalDividendsCollected,
+    maxDrawdownPct: summary.maxDrawdownPct,
+    indexMaxDrawdownPct: summary.indexMaxDrawdownPct,
+  };
+
   let savedRecord!: CompletedDossierRecord;
 
   await database.transaction(
@@ -406,45 +573,89 @@ export async function recordCompletedRun(
         .equals(run.packId)
         .toArray();
 
-      const existingBest = existingEntries.reduce<CompletedDossierRecord | null>(
+      const existingBestRaw = existingEntries.reduce<CompletedDossierRecord | null>(
         (best, item) =>
           !best || item.beatIndexPct > best.beatIndexPct ? item : best,
         null,
       );
+      const existingBest = existingBestRaw
+        ? normalizeCompletedDossierRecord(existingBestRaw)
+        : null;
 
-      if (existingBest && summary.beatIndexPct <= existingBest.beatIndexPct) {
-        // Preserve player's best Beat vs Index high score; merge any newly unlocked concepts
+      if (!existingBest) {
+        // First completion for this chapter: lock in blind First Run
+        savedRecord = {
+          id: generateId('dossier'),
+          saveSchemaVersion: SAVE_SCHEMA_VERSION,
+          packId: run.packId,
+          packTitle: run.frozenPackSnapshot.title,
+          packVersion: run.packVersion,
+          completedAt,
+          finalNetWorth: currentSnapshot.finalNetWorth,
+          finalIndexValue: currentSnapshot.finalIndexValue,
+          beatIndexPct: currentSnapshot.beatIndexPct,
+          totalDividends: currentSnapshot.totalDividends,
+          maxDrawdownPct: currentSnapshot.maxDrawdownPct,
+          indexMaxDrawdownPct: currentSnapshot.indexMaxDrawdownPct,
+          runCount: 1,
+          firstRun: currentSnapshot,
+          bestReplay: undefined,
+          currencySymbol: run.state.currencySymbol,
+          conceptsUnlocked: Array.from(
+            new Set(run.frozenPackSnapshot.conceptsUnlocked),
+          ),
+        };
+        await database.completedDossier.put(savedRecord);
+      } else {
+        // Replay completion: preserve immutable firstRun, update bestReplay & overall best independently
         const mergedConcepts = Array.from(
           new Set([
             ...existingBest.conceptsUnlocked,
             ...run.frozenPackSnapshot.conceptsUnlocked,
           ]),
         );
-        savedRecord = normalizeCompletedDossierRecord({
+        const nextBestReplay =
+          !existingBest.bestReplay ||
+          currentSnapshot.beatIndexPct > existingBest.bestReplay.beatIndexPct
+            ? currentSnapshot
+            : existingBest.bestReplay;
+        const isNewOverallBest =
+          currentSnapshot.beatIndexPct > existingBest.beatIndexPct;
+
+        savedRecord = {
           ...existingBest,
           saveSchemaVersion: SAVE_SCHEMA_VERSION,
+          packTitle: isNewOverallBest
+            ? run.frozenPackSnapshot.title
+            : existingBest.packTitle,
+          packVersion: isNewOverallBest
+            ? run.packVersion
+            : existingBest.packVersion,
+          completedAt: isNewOverallBest
+            ? completedAt
+            : existingBest.completedAt,
+          finalNetWorth: isNewOverallBest
+            ? currentSnapshot.finalNetWorth
+            : existingBest.finalNetWorth,
+          finalIndexValue: isNewOverallBest
+            ? currentSnapshot.finalIndexValue
+            : existingBest.finalIndexValue,
+          beatIndexPct: isNewOverallBest
+            ? currentSnapshot.beatIndexPct
+            : existingBest.beatIndexPct,
+          totalDividends: isNewOverallBest
+            ? currentSnapshot.totalDividends
+            : existingBest.totalDividends,
+          maxDrawdownPct: isNewOverallBest
+            ? currentSnapshot.maxDrawdownPct
+            : existingBest.maxDrawdownPct,
+          indexMaxDrawdownPct: isNewOverallBest
+            ? currentSnapshot.indexMaxDrawdownPct
+            : existingBest.indexMaxDrawdownPct,
+          runCount: existingBest.runCount + 1,
+          firstRun: existingBest.firstRun,
+          bestReplay: nextBestReplay,
           conceptsUnlocked: mergedConcepts,
-        });
-        await database.completedDossier.put(savedRecord);
-      } else {
-        savedRecord = {
-          id: existingBest?.id ?? generateId('dossier'),
-          saveSchemaVersion: SAVE_SCHEMA_VERSION,
-          packId: run.packId,
-          packTitle: run.frozenPackSnapshot.title,
-          packVersion: run.packVersion,
-          completedAt,
-          finalNetWorth: summary.totalValue,
-          finalIndexValue: summary.indexBenchmarkValue,
-          beatIndexPct: summary.beatIndexPct,
-          totalDividends: run.state.totalDividendsCollected,
-          currencySymbol: run.state.currencySymbol,
-          conceptsUnlocked: Array.from(
-            new Set([
-              ...(existingBest?.conceptsUnlocked ?? []),
-              ...run.frozenPackSnapshot.conceptsUnlocked,
-            ]),
-          ),
         };
         await database.completedDossier.put(savedRecord);
       }
@@ -464,6 +675,18 @@ export async function listCompletedDossier(
     .map((r) => normalizeCompletedDossierRecord(r))
     .sort((a, b) => b.completedAt.localeCompare(a.completedAt));
 }
+
+const DossierRunSnapshotSchema = z
+  .object({
+    completedAt: z.string().optional(),
+    finalNetWorth: z.number().finite().optional(),
+    finalIndexValue: z.number().finite().optional(),
+    beatIndexPct: z.number().finite().optional(),
+    totalDividends: z.number().finite().optional(),
+    maxDrawdownPct: z.number().finite().optional(),
+    indexMaxDrawdownPct: z.number().finite().optional(),
+  })
+  .strip();
 
 const ExportedProgressSchema = z
   .object({
@@ -516,6 +739,11 @@ const ExportedProgressSchema = z
             finalIndexValue: z.number().finite().optional(),
             beatIndexPct: z.number().finite().optional(),
             totalDividends: z.number().finite().optional(),
+            maxDrawdownPct: z.number().finite().optional(),
+            indexMaxDrawdownPct: z.number().finite().optional(),
+            runCount: z.number().int().min(1).optional(),
+            firstRun: DossierRunSnapshotSchema.optional(),
+            bestReplay: DossierRunSnapshotSchema.optional(),
             currencySymbol: z.string().max(4).optional(),
             conceptsUnlocked: z.array(z.string().max(64)).max(12).optional(),
           })
@@ -580,7 +808,10 @@ export async function importProgressJson(
     }),
   );
   const normalizedDossier = parsed.data.completedDossier.map((entry) =>
-    normalizeCompletedDossierRecord(entry),
+    normalizeCompletedDossierRecord(
+      entry as Partial<CompletedDossierRecord> &
+        Pick<CompletedDossierRecord, 'id' | 'packId' | 'packTitle'>,
+    ),
   );
 
   await database.transaction(

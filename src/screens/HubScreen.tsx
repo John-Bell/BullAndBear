@@ -71,10 +71,16 @@ export function HubScreen({
   }
 
   const completedUniqueCount = bestBeatByPack.size;
-  const overallBestBeat =
-    completedDossier.length > 0
-      ? Math.max(...completedDossier.map((d) => d.beatIndexPct))
-      : null;
+  const firstRunBeats = Array.from(bestBeatByPack.values()).map(
+    (d) => d.firstRun?.beatIndexPct ?? d.beatIndexPct,
+  );
+  const overallBestFirstRun =
+    firstRunBeats.length > 0 ? Math.max(...firstRunBeats) : null;
+  const firstRunDrawdowns = Array.from(bestBeatByPack.values()).map(
+    (d) => d.firstRun?.maxDrawdownPct ?? d.maxDrawdownPct ?? 0,
+  );
+  const worstFirstRunDrawdown =
+    firstRunDrawdowns.length > 0 ? Math.min(...firstRunDrawdowns) : null;
 
   const unlockedConcepts = Array.from(
     new Set(completedDossier.flatMap((d) => d.conceptsUnlocked)),
@@ -197,7 +203,7 @@ export function HubScreen({
             Investor Dossier
           </h2>
           <article className="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <div className="grid grid-cols-2 gap-gutter-md">
+            <div className="grid grid-cols-3 gap-gutter-sm">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-body text-body-sm text-on-surface-muted">
                   Chapters Completed
@@ -206,21 +212,39 @@ export function HubScreen({
                   {completedUniqueCount} / {installedPacks.length}
                 </span>
               </div>
-              <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-md">
+              <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
                 <span className="font-body text-body-sm text-on-surface-muted">
-                  Best Beat vs Index
+                  First-Run Best
                 </span>
                 <span
                   className={`font-mono text-mono-md tabular-nums ${
-                    overallBestBeat === null
+                    overallBestFirstRun === null
                       ? 'text-on-surface-muted'
-                      : overallBestBeat >= 0
+                      : overallBestFirstRun >= 0
                         ? 'text-primary'
                         : 'text-error'
                   }`}
                 >
-                  {overallBestBeat !== null
-                    ? formatSignedPct(overallBestBeat)
+                  {overallBestFirstRun !== null
+                    ? formatSignedPct(overallBestFirstRun)
+                    : '—'}
+                </span>
+              </div>
+              <div className="flex flex-col gap-gutter-xs border-l border-outline pl-gutter-sm">
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Max Drawdown
+                </span>
+                <span
+                  className={`font-mono text-mono-md tabular-nums ${
+                    worstFirstRunDrawdown === null
+                      ? 'text-on-surface-muted'
+                      : worstFirstRunDrawdown < 0
+                        ? 'text-error'
+                        : 'text-on-surface'
+                  }`}
+                >
+                  {worstFirstRunDrawdown !== null
+                    ? formatSignedPct(worstFirstRunDrawdown)
                     : '—'}
                 </span>
               </div>
@@ -365,18 +389,54 @@ export function HubScreen({
                       {record.pack.description}
                     </p>
                     <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
-                      <span className="font-body text-body-sm text-on-surface-muted">
-                        Best vs index:{' '}
-                        <strong
-                          className={`font-mono tabular-nums ${
-                            bestCompletion.beatIndexPct >= 0
-                              ? 'text-primary'
-                              : 'text-error'
-                          }`}
-                        >
-                          {formatSignedPct(bestCompletion.beatIndexPct)}
-                        </strong>
-                      </span>
+                      <div className="flex flex-col gap-gutter-xs">
+                        <span className="font-body text-body-sm text-on-surface-muted">
+                          First Run:{' '}
+                          <strong
+                            className={`font-mono tabular-nums ${
+                              (bestCompletion.firstRun?.beatIndexPct ??
+                                bestCompletion.beatIndexPct) >= 0
+                                ? 'text-primary'
+                                : 'text-error'
+                            }`}
+                          >
+                            {formatSignedPct(
+                              bestCompletion.firstRun?.beatIndexPct ??
+                                bestCompletion.beatIndexPct,
+                            )}
+                          </strong>
+                          {' · '}Max DD{' '}
+                          <strong className="font-mono tabular-nums text-on-surface">
+                            {formatSignedPct(
+                              bestCompletion.firstRun?.maxDrawdownPct ??
+                                bestCompletion.maxDrawdownPct ??
+                                0,
+                            )}
+                          </strong>
+                        </span>
+                        {bestCompletion.bestReplay && (
+                          <span className="font-body text-body-sm text-on-surface-muted">
+                            Best Replay:{' '}
+                            <strong
+                              className={`font-mono tabular-nums ${
+                                bestCompletion.bestReplay.beatIndexPct >= 0
+                                  ? 'text-primary'
+                                  : 'text-error'
+                              }`}
+                            >
+                              {formatSignedPct(
+                                bestCompletion.bestReplay.beatIndexPct,
+                              )}
+                            </strong>
+                            {' · '}Max DD{' '}
+                            <strong className="font-mono tabular-nums text-on-surface">
+                              {formatSignedPct(
+                                bestCompletion.bestReplay.maxDrawdownPct,
+                              )}
+                            </strong>
+                          </span>
+                        )}
+                      </div>
                       <div className="flex items-center gap-gutter-sm">
                         {isCustom && (
                           <button
