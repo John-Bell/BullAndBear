@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch03-pe-valuation",
+  "packVersion": "2.1.0",
+  "chapterNumber": 3,
+  "title": "Valuation & P/E — What You Pay Matters",
+  "subtitle": "Growth, multiples, and value traps",
+  "description": "A great company can still be a poor investment if you overpay for its earnings—and a low P/E ratio is not always a bargain. Read the valuations, dividends, and company updates to separate genuine value from stretched multiples and fading businesses.",
+  "conceptsUnlocked": [
+    "P/E Ratio",
+    "Multiple Compression",
+    "Value Traps"
+  ],
+  "uiUnlocks": {
+    "showMarketMood": true,
+    "showPE": true,
+    "showMacroDials": false
+  },
+  "rules": {
+    "totalQuarters": 16,
+    "startingCash": 10000,
+    "currencySymbol": "£",
+    "buyFeeBps": 25,
+    "sellFeeBps": 0,
+    "payCashInterest": true
+  },
+  "companies": [
+    {
+      "id": "aurora-cloud",
+      "name": "Aurora Cloud Systems",
+      "sector": "Tech",
+      "initialPrice": 64.0,
+      "quarterlyDividend": 0.0,
+      "initialPE": 56,
+      "summary": "Fast-growing enterprise software provider reinvesting all profits into global customer acquisition."
+    },
+    {
+      "id": "meridian-medtech",
+      "name": "Meridian MedTech",
+      "sector": "Healthcare",
+      "initialPrice": 50.0,
+      "quarterlyDividend": 0.25,
+      "initialPE": 28,
+      "summary": "Surgical diagnostics manufacturer with recurring hospital contracts and steady double-digit profit growth."
+    },
+    {
+      "id": "clyde-industrials",
+      "name": "Clyde Engineering Plc",
+      "sector": "Industrials",
+      "initialPrice": 38.0,
+      "quarterlyDividend": 0.36,
+      "initialPE": 13,
+      "summary": "Precision turbine and power-grid components maker with a multi-year order book."
+    },
+    {
+      "id": "thames-foods",
+      "name": "Thames Valley Foods",
+      "sector": "Consumer",
+      "initialPrice": 24.0,
+      "quarterlyDividend": 0.26,
+      "initialPE": 15,
+      "summary": "National supplier of everyday bakery and pantry staples to UK supermarkets."
+    },
+    {
+      "id": "albion-retail",
+      "name": "Albion High Street",
+      "sector": "Retail",
+      "initialPrice": 22.0,
+      "quarterlyDividend": 0.46,
+      "initialPE": 8,
+      "summary": "Legacy department store group operating 90 town-centre sites with a high headline dividend."
+    },
+    {
+      "id": "severn-utilities",
+      "name": "Severn Grid Utilities",
+      "sector": "Utilities",
+      "initialPrice": 28.0,
+      "quarterlyDividend": 0.34,
+      "initialPE": 14,
+      "summary": "Regulated regional water and electricity network operator paying scheduled quarterly dividends."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q1-tech-demand",
+        "category": "Tech & Software",
+        "headline": "ENTERPRISE SOFTWARE ORDERS LIFT OPENING QUARTER",
+        "summary": "Corporate IT spending rose 14 percent year on year, drawing heavy buying into software and medical technology shares.",
+        "whyItMoved": "Strong revenue growth lifts high-P/E shares rapidly when optimism is high, pushing valuations even further ahead of current profits.",
+        "recapLine": "Software and MedTech led a brisk opening quarter"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Annual recurring revenue rose 38 percent; client retention held at 96 percent.",
+          "priceChangePct": 10.5,
+          "nextPE": 62,
+          "whyItMoved": "Rapid subscription growth drew momentum buyers, stretching Aurora's P/E from 56x to 62x."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Hospital diagnostic installations climbed 14 percent across UK and Nordic clinics.",
+          "priceChangePct": 4.8,
+          "nextPE": 29,
+          "whyItMoved": "Steady profit growth lifted Meridian while keeping its P/E below 30x."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Signed two five-year grid turbine servicing contracts; operating margin held at 15 percent.",
+          "priceChangePct": 2.6,
+          "nextPE": 13,
+          "whyItMoved": "Solid contract wins added quiet gains at a modest 13x multiple."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket pantry volumes grew 2.0 percent; £0.26 dividend confirmed.",
+          "priceChangePct": 1.4,
+          "nextPE": 15,
+          "whyItMoved": "Predictable grocery demand moved shares gently forward."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Town-centre footfall dipped 3.5 percent year on year; board maintained the £0.46 dividend.",
+          "priceChangePct": -2.2,
+          "nextPE": 8,
+          "whyItMoved": "Even at 8x P/E and an 8 percent yield, shrinking store traffic kept buyers cautious."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Grid operations ran on budget; £0.34 quarterly payout declared.",
+          "priceChangePct": 0.8,
+          "nextPE": 14,
+          "whyItMoved": "Utilities moved quietly as capital flowed into faster-growing sectors."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.3,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q2-broad-expansion",
+        "category": "Corporate Earnings",
+        "headline": "SPRING EARNINGS BEAT FORECASTS ACROSS LONDON",
+        "summary": "Healthy corporate profit reports kept equity inflows strong, with software valuations expanding further.",
+        "whyItMoved": "During sustained bull runs, rising P/E multiples often contribute more to short-term share gains than actual profit growth.",
+        "recapLine": "Strong spring earnings lifted Tech, MedTech, and Industrials"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Quarterly revenue grew 35 percent; management expanded its European sales force by 200 staff.",
+          "priceChangePct": 9.8,
+          "nextPE": 67,
+          "whyItMoved": "Buyers focused on top-line growth, lifting the valuation to 67x annual earnings."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Consumable test-kit sales rose 16 percent; quarterly profit beat estimates by 5 percent.",
+          "priceChangePct": 5.2,
+          "nextPE": 30,
+          "whyItMoved": "Expanding recurring revenue pushed Meridian steadily higher."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Factory utilisation reached 92 percent; order backlog rose to £390m.",
+          "priceChangePct": 4.2,
+          "nextPE": 14,
+          "whyItMoved": "Growing backlog drew institutional buyers to a 13x–14x industrial."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Own-brand bakery volumes rose 2.4 percent with stable wheat costs.",
+          "priceChangePct": 1.8,
+          "nextPE": 15,
+          "whyItMoved": "Steady margins produced a calm quarterly advance."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Spring promotions lifted store traffic briefly, though gross margins narrowed by 1.8 points.",
+          "priceChangePct": -3.4,
+          "nextPE": 8,
+          "whyItMoved": "Cutting prices to defend footfall eroded profits—explaining why the P/E stayed stuck at 8x."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Capital works stayed on schedule; £0.34 dividend paid.",
+          "priceChangePct": 1.0,
+          "nextPE": 14,
+          "whyItMoved": "Reliable income kept Severn edging gently higher."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q3-high-street-strain",
+        "category": "Retail",
+        "headline": "ONLINE SHIFT SQUEEZES LEGACY HIGH-STREET CHAINS",
+        "summary": "Industry data showed town-centre department store volumes falling for a sixth consecutive quarter as shoppers moved online.",
+        "whyItMoved": "A low P/E ratio is often the market warning you that a company's earnings are shrinking—not offering a free bargain.",
+        "recapLine": "High-street squeeze hit Albion Retail; industrial and tech firms held firm"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Revenue growth clocked in at 33 percent; share price paused after two sharp quarters.",
+          "priceChangePct": 1.5,
+          "nextPE": 67,
+          "whyItMoved": "Even with strong growth, a 67x multiple requires constant acceleration to keep surging."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Signed a three-year diagnostic supply contract with two German hospital groups.",
+          "priceChangePct": 3.8,
+          "nextPE": 30,
+          "whyItMoved": "Real contract expansion supported steady compounding."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Delivered four offshore wind substations on time; board lifts next quarter's dividend to £0.40.",
+          "priceChangePct": 4.8,
+          "nextDividend": 0.4,
+          "nextPE": 14,
+          "whyItMoved": "Raising a well-covered dividend at 14x P/E attracted patient value buyers."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes stayed steady; £0.26 dividend confirmed.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Staples held firm while discretionary retail wobbled."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Like-for-like store sales fell 6.5 percent; cash flow fell below the cost of the £0.46 dividend.",
+          "priceChangePct": -11.5,
+          "nextPE": 9,
+          "whyItMoved": "Notice the P/E actually rose from 8x to 9x even as the share fell—because earnings shrank even faster than the price."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Quiet summer on the grid; £0.34 dividend paid as scheduled.",
+          "priceChangePct": 1.2,
+          "nextPE": 14,
+          "whyItMoved": "Regulated local demand stayed insulated from retail shifts."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q4-year-end-rally",
+        "category": "Market Desk",
+        "headline": "GROWTH SHARES EXTEND YEAR-END ADVANCE",
+        "summary": "Strong institutional fund flows pushed technology and healthcare shares to fresh twelve-month highs.",
+        "whyItMoved": "Expensive shares can stay expensive—and even get pricier—longer than cautious investors expect.",
+        "recapLine": "Year 1 closed with Aurora Cloud at 74x P/E and Albion cutting its payout"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Signed 40 new enterprise accounts in North America; revenue rose 31 percent.",
+          "priceChangePct": 11.2,
+          "nextPE": 74,
+          "whyItMoved": "Momentum carried Aurora to 74x earnings—leaving almost zero margin for any future slowdown."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Annual earnings climbed 15 percent; board raises next quarter's dividend to £0.28.",
+          "priceChangePct": 4.6,
+          "nextDividend": 0.28,
+          "nextPE": 30,
+          "whyItMoved": "Earnings growth matched the share price rise, keeping valuation steady at 30x."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.40 dividend paid; full-year operating profit rose 11 percent.",
+          "priceChangePct": 3.8,
+          "nextPE": 14,
+          "whyItMoved": "Consistent profit growth at 14x P/E delivered clean gains."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Festive supermarket orders met forecasts; margins remained tidy.",
+          "priceChangePct": 2.0,
+          "nextPE": 16,
+          "whyItMoved": "Predictable year-end grocery sales added a modest gain."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Weak December store sales forced the board to cut next quarter's dividend from £0.46 to £0.20.",
+          "priceChangePct": -14.0,
+          "nextDividend": 0.2,
+          "nextPE": 10,
+          "whyItMoved": "A textbook value trap: the 8 percent yield proved unsustainable once store earnings deteriorated."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Winter grid operations stayed on plan; £0.34 dividend paid.",
+          "priceChangePct": 0.6,
+          "nextPE": 14,
+          "whyItMoved": "Utilities drifted quietly during the growth rally."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q5-ai-software-wave",
+        "category": "Tech & Software",
+        "headline": "SOFTWARE SECTOR SURGES ON AUTOMATION FORECASTS",
+        "summary": "Upbeat industry projections for cloud automation drove heavy trading volumes into technology shares.",
+        "whyItMoved": "When a bull run enters its second year, chasing the hottest multiple feels effortless right up until expectations become impossible to beat.",
+        "recapLine": "Cloud optimism pushed Aurora to 80x P/E; steady earners advanced calmly"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Launched an automated analytics module; quarterly revenue grew 29 percent.",
+          "priceChangePct": 8.4,
+          "nextPE": 80,
+          "whyItMoved": "Shares hit 80x annual earnings even as revenue growth quietly ticked down from 38 percent to 29 percent."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Higher £0.28 dividend paid; European clinic shipments rose 13 percent.",
+          "priceChangePct": 3.6,
+          "nextPE": 30,
+          "whyItMoved": "Steady execution kept Meridian compounding without stretching its multiple."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Won a £95m European grid-modernisation tender.",
+          "priceChangePct": 4.4,
+          "nextPE": 15,
+          "whyItMoved": "Strong contract visibility nudged Clyde's valuation up from 14x to 15x."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes rose 2.2 percent; board raises next quarter's dividend to £0.28.",
+          "priceChangePct": 2.4,
+          "nextDividend": 0.28,
+          "nextPE": 16,
+          "whyItMoved": "Consistent cash generation supported a modest dividend increase."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Reduced £0.20 dividend paid; management announced closure of 14 loss-making stores.",
+          "priceChangePct": -5.5,
+          "nextPE": 11,
+          "whyItMoved": "Restructuring costs weighed further on shares as online competitors took market share."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Regulated collections held steady; £0.34 dividend confirmed.",
+          "priceChangePct": 0.8,
+          "nextPE": 14,
+          "whyItMoved": "Calm quarter with predictable income."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.9,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch3-q6-industrial-strength",
+        "category": "Trade & Industry",
+        "headline": "GRID AND HEALTHCARE SPENDING LIFTS MID-CAP EARNERS",
+        "summary": "A modest quarter-point rate rise barely slowed equity markets as industrial and healthcare earnings beat expectations.",
+        "whyItMoved": "Fairly valued companies with growing profits tend to shrug off small rate nudges far better than 80x-multiple shares.",
+        "recapLine": "Industrials and MedTech led; Aurora Cloud stalled at 80x P/E"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Revenue grew 26 percent—healthy on paper, though slightly shy of the 30 percent analysts modelled.",
+          "priceChangePct": -2.8,
+          "nextPE": 76,
+          "whyItMoved": "At 80x earnings, even 26 percent growth can disappoint buyers who expected 30 percent plus."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "New surgical imaging software won regulatory clearance across the EU.",
+          "priceChangePct": 5.4,
+          "nextPE": 31,
+          "whyItMoved": "New recurring revenue streams lifted shares cleanly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Operating profit rose 14 percent on improved factory throughput.",
+          "priceChangePct": 5.2,
+          "nextPE": 15,
+          "whyItMoved": "Real earnings growth continued rewarding holders at a reasonable 15x multiple."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.28 dividend paid; steady supermarket shelf demand.",
+          "priceChangePct": 2.2,
+          "nextPE": 17,
+          "whyItMoved": "Reliable staples edged higher, gradually lifting P/E toward 17x."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Remaining core stores saw 4 percent lower sales despite leaner staffing.",
+          "priceChangePct": -4.8,
+          "nextPE": 11,
+          "whyItMoved": "Shrinking core sales kept recovery buyers on the sidelines."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Small rate nudge to 3.75 percent trimmed utility shares slightly; £0.34 dividend paid.",
+          "priceChangePct": -1.2,
+          "nextPE": 14,
+          "whyItMoved": "Utilities are sensitive to rising interest rates because cash deposits become more competitive."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.2,
+        "inflationTrend": "up",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch3-q7-rate-tick-up",
+        "category": "Central Bank",
+        "headline": "BASE RATE RISES TO 4.0% AS INFLATION EDGES ABOVE 3%",
+        "summary": "A second quarter-point hike pushed borrowing costs to 4.0 percent, prompting fund managers to scrutinise high-multiple valuations.",
+        "whyItMoved": "When interest rates climb, profits expected ten years from now are worth less today—putting pressure directly on high-P/E stocks.",
+        "recapLine": "Rate rise to 4.0% weighed on 76x Tech while steady earners held ground"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Corporate IT clients extended renewal negotiations; quarterly revenue growth cooled to 22 percent.",
+          "priceChangePct": -9.4,
+          "nextPE": 67,
+          "whyItMoved": "Aurora is still growing 22 percent—but when a 76x stock slows down, the valuation multiple shrinks fast."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Hospital orders rose 11 percent; cash reserves grew to £145m.",
+          "priceChangePct": -1.8,
+          "nextPE": 29,
+          "whyItMoved": "Higher rates trimmed Meridian's multiple slightly despite healthy hospital demand."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Multi-year grid contracts shielded revenue from rate jitters; £0.40 dividend confirmed.",
+          "priceChangePct": 1.6,
+          "nextPE": 15,
+          "whyItMoved": "At 15x P/E with real cash flow, Clyde barely flinched at 4.0 percent rates."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Defensive inflows pushed shares higher even as grocery volume growth stayed at 2 percent.",
+          "priceChangePct": 4.8,
+          "nextPE": 19,
+          "whyItMoved": "Safety-seeking buyers began bidding Thames Valley up toward 19x—pricy for a 2 percent grower."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Higher borrowing costs increased debt-service expenses on store leases.",
+          "priceChangePct": -6.2,
+          "nextPE": 11,
+          "whyItMoved": "Tighter credit added fresh pressure to an already shrinking retailer."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher 4.0 percent rates weighed modestly on utility valuations; £0.34 payout maintained.",
+          "priceChangePct": -2.4,
+          "nextPE": 13,
+          "whyItMoved": "Rising bond yields compete directly with regulated utility dividends."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.5,
+        "inflationTrend": "up",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch3-q8-multiple-reset",
+        "category": "Market Desk",
+        "headline": "HALF-POINT RATE HIKE TRIGGERS SHARP VALUATION RESET",
+        "summary": "With rates lifted to 4.5 percent, investors aggressively marked down high-P/E shares across technology and healthcare.",
+        "whyItMoved": "Multiple compression happens when a company keeps earning profits, yet the market decides to pay 45x instead of 67x for those exact same earnings.",
+        "recapLine": "4.5% rates triggered a sharp P/E compression in Aurora Cloud"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Revenue rose 19 percent and profits grew 12 percent, yet full-year guidance was trimmed by 3 points.",
+          "priceChangePct": -24.0,
+          "nextPE": 48,
+          "whyItMoved": "Aurora stayed profitable and grew 19 percent—yet the share dropped 24 percent purely because its P/E shrank from 67x to 48x."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Hospital demand stayed resilient (+10 percent), though sector-wide selling trimmed valuation.",
+          "priceChangePct": -8.2,
+          "nextPE": 25,
+          "whyItMoved": "A healthy business caught in a market-wide multiple reset—dropping to an appealing 25x P/E."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Order backlog reached £430m; shares dipped mildly in broad selling.",
+          "priceChangePct": -5.8,
+          "nextPE": 14,
+          "whyItMoved": "Even fairly valued industrials feel a 4.5 percent rate shock, though 15x P/E buffered Clyde far better than 67x tech."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Flight-to-safety buying pushed shares up again despite flat quarterly margins.",
+          "priceChangePct": 3.6,
+          "nextPE": 21,
+          "whyItMoved": "Notice Thames Valley has crept up to 21x P/E—expensive for a slow-growing grocery staple."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Management suspended next quarter's dividend to conserve cash for lease obligations.",
+          "priceChangePct": -16.5,
+          "nextDividend": 0.0,
+          "nextPE": 10,
+          "whyItMoved": "What began as an 8 percent dividend yield at 8x P/E has now vanished completely."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "4.5 percent base rates pressured utility share prices despite reliable £0.34 payouts.",
+          "priceChangePct": -3.8,
+          "nextPE": 12,
+          "whyItMoved": "Even safe utilities drop when cash and government bonds offer 4.5 percent risk-free."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.3,
+        "inflationTrend": "down",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch3-q9-growth-scrutiny",
+        "category": "Corporate Earnings",
+        "headline": "INVESTORS DEMAND REAL CASH FLOW OVER PROMISES",
+        "summary": "Quarterly results showed wide divergence as traders rewarded cash-generative industrials while continuing to trim stretched multiples.",
+        "whyItMoved": "Valuation discipline applies to every sector—both high-flying tech and crowded 'safe' staples can pull back once their P/E runs too hot.",
+        "recapLine": "Valuation reset continued in Aurora Cloud; crowded staples also paused"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Revenue growth steadied at 17 percent; management froze hiring to protect operating margins.",
+          "priceChangePct": -16.5,
+          "nextPE": 38,
+          "whyItMoved": "Maturing from a 38 percent grower to a 17 percent grower meant Aurora's P/E had to compress further to 38x."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Quarterly profits rose 12 percent on brisk surgical-kit reorders.",
+          "priceChangePct": -1.5,
+          "nextPE": 23,
+          "whyItMoved": "Growing earnings while the share price stayed flat lowered Meridian's P/E to a compelling 23x."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Strong cash flow prompted the board to raise next quarter's dividend to £0.45.",
+          "priceChangePct": 2.4,
+          "nextDividend": 0.45,
+          "nextPE": 14,
+          "whyItMoved": "Real profits and a rising payout at 14x P/E stood out sharply."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes rose 1.5 percent; analysts noted 21x P/E left little room for slow growth.",
+          "priceChangePct": -5.8,
+          "nextPE": 19,
+          "whyItMoved": "Even a dependable food maker drops when buyers overpay for safety at 21x earnings."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Zero dividend paid; store closures reduced revenue 18 percent year on year.",
+          "priceChangePct": -8.0,
+          "nextPE": 10,
+          "whyItMoved": "Shrinking footprint kept shares sliding despite a single-digit-looking valuation."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Inflation ticked down to 3.3 percent, helping utility shares find a floor at 12x P/E.",
+          "priceChangePct": 1.2,
+          "nextPE": 12,
+          "whyItMoved": "Signs that rates had peaked steadied Severn cleanly."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.8,
+        "inflationTrend": "down",
+        "interestRatePct": 4.25
+      },
+      "eventCard": {
+        "id": "ch3-q10-rate-relief",
+        "category": "Central Bank",
+        "headline": "INFLATION COOLS TO 2.8%; CENTRAL BANK TRIMS RATES TO 4.25%",
+        "summary": "A quarter-point rate cut steadied London markets, lifting fairly valued growers and utilities.",
+        "whyItMoved": "After a valuation reset, strong businesses trading at sensible P/E ratios usually lead the recovery.",
+        "recapLine": "Rate trim to 4.25% lifted MedTech, Industrials, and Utilities"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Cost controls lifted operating profit 14 percent on 16 percent revenue growth.",
+          "priceChangePct": -4.2,
+          "nextPE": 34,
+          "whyItMoved": "Growing profits into a shrinking multiple continued resetting Aurora toward a grounded 34x."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Quarterly profits jumped 14 percent; management raised full-year guidance.",
+          "priceChangePct": 7.8,
+          "nextPE": 24,
+          "whyItMoved": "Buying a 14 percent grower at 23x P/E paid off immediately once rate pressure eased."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.45 dividend paid; European utility orders rose 9 percent.",
+          "priceChangePct": 5.4,
+          "nextPE": 15,
+          "whyItMoved": "Cheaper financing boosted customer orders and lifted Clyde cleanly."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady grocery volumes; valuation cooled further toward historical norms.",
+          "priceChangePct": -2.6,
+          "nextPE": 18,
+          "whyItMoved": "Thames Valley continued working off its earlier safety premium."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Online sales grew 8 percent from a tiny base, still outweighed by store declines.",
+          "priceChangePct": -2.5,
+          "nextPE": 10,
+          "whyItMoved": "Without a clear profit turnaround, lower rates barely helped a struggling legacy retailer."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower 4.25 percent rates improved bond-refinancing outlook; £0.34 dividend paid.",
+          "priceChangePct": 3.8,
+          "nextPE": 13,
+          "whyItMoved": "Falling rates restored Severn's appeal after its Year 2 dip."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "down",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch3-q11-selective-market",
+        "category": "Market Desk",
+        "headline": "EARNINGS QUALITY SEPARATES WINNERS IN QUIET QUARTER",
+        "summary": "Another quarter-point cut to 4.0 percent supported steady profit growers while leaving legacy retail behind.",
+        "whyItMoved": "In a calm market, share prices closely track actual earnings growth rather than hype or fear.",
+        "recapLine": "Selective market rewarded real profit growth in MedTech and Industrials"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Free cash flow doubled as sales-team hiring stayed paused; P/E eased to 31x.",
+          "priceChangePct": 2.8,
+          "nextPE": 31,
+          "whyItMoved": "Once its multiple cooled from 80x to 31x, Aurora's real profits finally began lifting the share price again."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Board raises next quarter's dividend to £0.32 on strong hospital renewals.",
+          "priceChangePct": 6.4,
+          "nextDividend": 0.32,
+          "nextPE": 25,
+          "whyItMoved": "Double-digit earnings growth at 24x–25x P/E delivered smooth compounding."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Expanded turbine maintenance division lifted recurring revenue to 45 percent of sales.",
+          "priceChangePct": 3.6,
+          "nextPE": 15,
+          "whyItMoved": "Higher-quality recurring profits steadily attracted re-rating buyers."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Lower wheat and packaging bills widened margins; valuation back near 17x.",
+          "priceChangePct": 1.2,
+          "nextPE": 17,
+          "whyItMoved": "Back near a sensible valuation, Thames Valley resumed gentle gains."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Sold two freehold town-centre stores to pay down bank debt.",
+          "priceChangePct": -3.2,
+          "nextPE": 10,
+          "whyItMoved": "Selling assets to reduce debt kept Albion afloat but shrank future earnings."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Board lifts next quarter's dividend to £0.36 as lower rates cut interest costs.",
+          "priceChangePct": 2.8,
+          "nextDividend": 0.36,
+          "nextPE": 13,
+          "whyItMoved": "A well-covered payout increase rewarded patient holders."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch3-q12-disciplined-advance",
+        "category": "Corporate Earnings",
+        "headline": "LOWER RATES AND STEADY MARGINS LIFT AUTUMN RESULTS",
+        "summary": "With borrowing costs back to 3.75 percent and inflation near target, profitable firms with reasonable valuations led gains.",
+        "whyItMoved": "Combining growing earnings with a fair P/E ratio gives you two engines of return: higher profits and a modestly higher multiple.",
+        "recapLine": "Autumn results lifted Industrials, MedTech, and disciplined Tech"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Quarterly profits rose 18 percent; shares advanced cleanly at 30x P/E.",
+          "priceChangePct": 6.2,
+          "nextPE": 30,
+          "whyItMoved": "At 30x P/E, 18 percent profit growth is now a tailwind rather than a disappointment."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Higher £0.32 dividend paid; North American clinic orders rose 15 percent.",
+          "priceChangePct": 5.8,
+          "nextPE": 25,
+          "whyItMoved": "Consistent global execution powered another clean gain."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Annual profit rose 13 percent; market re-rated Clyde up to 16x P/E.",
+          "priceChangePct": 4.6,
+          "nextPE": 16,
+          "whyItMoved": "Growing earnings plus a small re-rating from 15x to 16x compounded nicely."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady pantry demand and £0.28 dividend delivered a calm quarter.",
+          "priceChangePct": 1.8,
+          "nextPE": 17,
+          "whyItMoved": "Dependable cash flow kept Thames Valley ticking upward."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Remaining 65 stores broke even on lower rents; zero dividend paid.",
+          "priceChangePct": 1.5,
+          "nextPE": 10,
+          "whyItMoved": "Stabilising losses paused the slide, though shares sat far below Year 1."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Higher £0.36 dividend paid; regulated grid operations ran smoothly.",
+          "priceChangePct": 2.2,
+          "nextPE": 14,
+          "whyItMoved": "Lower rates and a rising payout restored Severn smoothly."
+        }
+      ]
+    },
+    {
+      "quarter": 13,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch3-q13-choppy-winter",
+        "category": "Economy",
+        "headline": "MIXED WINTER DATA KEEPS LONDON RANGE-BOUND",
+        "summary": "Slower European manufacturing figures tempered enthusiasm, leaving individual company results to drive prices.",
+        "whyItMoved": "When the wider index goes sideways, owning companies with strong profit margins and sensible valuations makes the difference.",
+        "recapLine": "Range-bound winter rewarded steady earnings and low-drama valuations"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Enterprise renewals held steady at 95 percent; revenue grew 15 percent.",
+          "priceChangePct": 2.4,
+          "nextPE": 29,
+          "whyItMoved": "Steady software profits gradually built value from a grounded multiple."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Hospital demand remained insulated from slower factory data; profits rose 11 percent.",
+          "priceChangePct": 3.2,
+          "nextPE": 25,
+          "whyItMoved": "Essential medical diagnostics compounded steadily through a choppy quarter."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Long-term wind and grid contracts offset softer European factory orders.",
+          "priceChangePct": -3.2,
+          "nextPE": 16,
+          "whyItMoved": "Mild industrial caution trimmed shares slightly after a strong run."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady winter grocery volumes and £0.28 dividend kept shares calm.",
+          "priceChangePct": 1.4,
+          "nextPE": 17,
+          "whyItMoved": "Reasonably priced staples quietly added value."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Quiet January high-street trading pushed quarterly profit back to marginal.",
+          "priceChangePct": -4.0,
+          "nextPE": 10,
+          "whyItMoved": "Weak winter footfall reminded buyers how thin Albion's margins remain."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Winter grid reliability hit 99.6 percent; £0.36 dividend paid.",
+          "priceChangePct": 1.2,
+          "nextPE": 14,
+          "whyItMoved": "Predictable utility cash flow steadied portfolios."
+        }
+      ]
+    },
+    {
+      "quarter": 14,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q14-spring-cut",
+        "category": "Central Bank",
+        "headline": "BASE RATE RETURNS TO 3.5% AS INFLATION SETTLES",
+        "summary": "A tidy quarter-point cut and firm corporate profit updates lifted London equities cleanly.",
+        "whyItMoved": "Healthy businesses that weathered the valuation reset emerged stronger and more reasonably priced than before.",
+        "recapLine": "Cut to 3.5% lifted Industrials, MedTech, and reset Cloud Tech"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Initiated a modest £0.15 quarterly dividend next quarter as free cash flow reached a record.",
+          "priceChangePct": 6.8,
+          "nextDividend": 0.15,
+          "nextPE": 29,
+          "whyItMoved": "Maturing into a profitable, cash-returning software business at 29x P/E attracted long-term buyers—though still below its Year 2 peak."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Expanded into three new European hospital networks; profits climbed 14 percent.",
+          "priceChangePct": 5.2,
+          "nextPE": 25,
+          "whyItMoved": "Consistent execution kept Meridian outperforming smoothly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Board raises next quarter's dividend to £0.50 on record turbine-servicing cash flow.",
+          "priceChangePct": 4.2,
+          "nextDividend": 0.5,
+          "nextPE": 16,
+          "whyItMoved": "Rising dividends and a 16x valuation delivered strong total returns."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Lower fuel and grain bills lifted bakery margins gently.",
+          "priceChangePct": 2.0,
+          "nextPE": 17,
+          "whyItMoved": "Calm execution delivered steady compounding."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Modest spring clearance improved cash balance; dividend remains suspended.",
+          "priceChangePct": 1.0,
+          "nextPE": 10,
+          "whyItMoved": "Survival stabilised, though long-term capital loss remained steep."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Lower 3.5 percent rates lifted utility appeal; £0.36 dividend paid.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Lower borrowing costs supported Severn cleanly."
+        }
+      ]
+    },
+    {
+      "quarter": 15,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q15-autumn-execution",
+        "category": "Corporate Earnings",
+        "headline": "AUTUMN UPDATES HIGHLIGHT GAP BETWEEN VALUE AND VALUE TRAPS",
+        "summary": "Quiet trading saw steady compounders edge higher while legacy high-street operators remained under pressure.",
+        "whyItMoved": "Over multiple years, earnings growth and starting valuation dictate returns far more than short-term market mood.",
+        "recapLine": "Steady earnings lifted MedTech, Clyde, and Aurora; Albion stayed subdued"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Inaugural £0.15 dividend paid alongside 15 percent profit growth.",
+          "priceChangePct": 3.4,
+          "nextPE": 29,
+          "whyItMoved": "Reasonably valued growth continued rebuilding from the Year 2–3 reset."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Recurring surgical consumables reached 68 percent of group revenue.",
+          "priceChangePct": 3.8,
+          "nextPE": 25,
+          "whyItMoved": "Predictable high-margin growth kept Meridian leading."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.50 dividend paid; order backlog stretched 20 months ahead.",
+          "priceChangePct": 3.4,
+          "nextPE": 16,
+          "whyItMoved": "Disciplined industrial growth rewarded patient owners."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket shelf volumes and £0.28 dividend.",
+          "priceChangePct": 1.6,
+          "nextPE": 17,
+          "whyItMoved": "Quiet consistency compounded reliably once valuation normalised."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Online rivals trimmed autumn high-street footfall another 3 percent.",
+          "priceChangePct": -3.5,
+          "nextPE": 10,
+          "whyItMoved": "Structural decline kept Albion firmly in value-trap territory."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Network upgrades stayed on plan; £0.36 dividend confirmed.",
+          "priceChangePct": 1.4,
+          "nextPE": 14,
+          "whyItMoved": "Dependable utility income ticked steadily along."
+        }
+      ]
+    },
+    {
+      "quarter": 16,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch3-q16-year-end-review",
+        "category": "Year-End Review",
+        "headline": "FOUR-YEAR LEDGER CLOSES: PRICE PAID SHAPES EVERY RETURN",
+        "summary": "Across four years of software euphoria, multiple compression, and high-street decline, valuation discipline separated lasting winners from traps.",
+        "whyItMoved": "P/E is a compass, not a magic rule: paying 80x for slowing growth hurts even when profits rise, paying 21x for a slow staple stalls returns, and paying 8x for a shrinking business is a value trap. Fairly priced growers with real cash flow won the four-year race.",
+        "recapLine": "Year 4 closed, highlighting multiple compression, fair-value growth, and value traps"
+      },
+      "companyReports": [
+        {
+          "companyId": "aurora-cloud",
+          "previewReport": "Profitable and dividend-paying at 29x P/E—finishing well below its Year 2 peak despite higher earnings.",
+          "priceChangePct": 3.2,
+          "nextPE": 29,
+          "whyItMoved": "Aurora proved a classic valuation lesson: a business can double its profits and still lose money for buyers who paid 75x–80x."
+        },
+        {
+          "companyId": "meridian-medtech",
+          "previewReport": "Strong hospital orders cap four years of steady earnings-led outperformance.",
+          "priceChangePct": 4.0,
+          "nextPE": 25,
+          "whyItMoved": "Paying a sensible 25x–30x for durable double-digit growth beat both hype and traps."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Growing £0.50 dividend and re-rating from 13x to 16x close a standout four-year run.",
+          "priceChangePct": 3.6,
+          "nextPE": 16,
+          "whyItMoved": "Genuine value—buying growing cash flows at 13x—delivered top-tier compounding."
+        },
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Sixteenth steady dividend wraps up four calm years after shaking off its Year 2 safety premium.",
+          "priceChangePct": 1.8,
+          "nextPE": 17,
+          "whyItMoved": "A solid staple that taught even safe stocks have a fair price."
+        },
+        {
+          "companyId": "albion-retail",
+          "previewReport": "Smaller store estate closes Year 4 far below opening value with dividend still suspended.",
+          "priceChangePct": -1.5,
+          "nextPE": 10,
+          "whyItMoved": "Chasing an 8 percent dividend at 8x P/E without checking whether earnings were shrinking proved costly."
+        },
+        {
+          "companyId": "severn-utilities",
+          "previewReport": "Sixteenth reliable payout closes four steady years of modest, rate-sensitive returns.",
+          "priceChangePct": 1.6,
+          "nextPE": 14,
+          "whyItMoved": "Realistic 5 percent utility yield cushioned dips without beating strong profit growers."
+        }
+      ]
+    }
+  ]
+}

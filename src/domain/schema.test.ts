@@ -1,5 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ch01Basics from '../packs/ch01-basics.json';
+import {
+  createInitialRunState,
+  getMaxBuyQuantity,
+  getPortfolioSummary,
+  resolveQuarter,
+  setQueuedOrder,
+} from './engine';
 import {
   FETCH_PACK_TIMEOUT_MS,
   MAX_PACK_BYTES,
@@ -368,6 +377,55 @@ describe('Chapter Pack Zod schema & security guardrails', () => {
       expect(corsOutcome.error).toMatch(
         /blocked direct loading.*Upload JSON/i,
       );
+    }
+  });
+});
+
+describe('external chapter packs (packs/*.json)', () => {
+  it('validates all packs in packs/ against ChapterPackSchema and verifies clean full-chapter engine resolution', async () => {
+    const packsDir = path.resolve(process.cwd(), 'packs');
+    const files = fs
+      .readdirSync(packsDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+
+    expect(files.length).toBeGreaterThanOrEqual(5);
+
+    for (const file of files) {
+      const raw = fs.readFileSync(path.join(packsDir, file), 'utf8');
+      const outcome = await validatePackString(raw);
+      expect(outcome.ok, `${file} failed validation`).toBe(true);
+      if (!outcome.ok) continue;
+
+      const { pack } = outcome.data;
+      expect(pack.rules.payCashInterest).toBe(true);
+
+      // Simulate every single-company DRIP run and verify no robotic 0.0% max drawdown
+      // on non-cash equities across 16 quarters
+      for (const company of pack.companies) {
+        let state = createInitialRunState(pack, `sim-${pack.packId}-${company.id}`);
+        for (let q = 1; q <= pack.rules.totalQuarters; q += 1) {
+          const maxQty = getMaxBuyQuantity(state, company.id, true);
+          if (maxQty > 0) {
+            const ord = setQueuedOrder(state, {
+              companyId: company.id,
+              side: 'buy',
+              quantity: maxQty,
+            });
+            expect(ord.ok).toBe(true);
+            if (ord.ok) state = ord.value;
+          }
+          const resolved = resolveQuarter(state, pack);
+          expect(resolved.ok).toBe(true);
+          if (!resolved.ok) return;
+          state = resolved.value.state;
+        }
+        const summary = getPortfolioSummary(state);
+        expect(
+          summary.maxDrawdownPct,
+          `${file} -> ${company.id} should have a real drawdown (< 0%)`,
+        ).toBeLessThan(0);
+      }
     }
   });
 });

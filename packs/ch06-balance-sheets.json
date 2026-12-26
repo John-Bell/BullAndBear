@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch06-balance-sheets",
+  "packVersion": "2.1.0",
+  "chapterNumber": 6,
+  "title": "Balance Sheets — Debt & Yield Traps",
+  "subtitle": "When high dividends hide fragile finances",
+  "description": "A generous dividend means very little if it is funded by borrowing—and cheap debt only stays cheap until it has to be refinanced. Compare net cash against heavy leverage, and watch what happens when old low-rate bonds come due.",
+  "conceptsUnlocked": [
+    "Balance Sheet Strength",
+    "Refinancing Risk",
+    "Dividend Yield Traps"
+  ],
+  "uiUnlocks": {
+    "showMarketMood": true,
+    "showPE": true,
+    "showMacroDials": true
+  },
+  "rules": {
+    "totalQuarters": 16,
+    "startingCash": 10000,
+    "currencySymbol": "£",
+    "buyFeeBps": 50,
+    "sellFeeBps": 10,
+    "payCashInterest": true
+  },
+  "companies": [
+    {
+      "id": "mercia-water",
+      "name": "Mercia Water & Grid",
+      "sector": "Utilities",
+      "initialPrice": 26.0,
+      "quarterlyDividend": 0.62,
+      "initialPE": 12,
+      "summary": "Regional water utility offering a headline 9.5 percent yield, carrying £2.4bn in long-term infrastructure bonds."
+    },
+    {
+      "id": "britannia-telecom",
+      "name": "Britannia Telecom Plc",
+      "sector": "Telecoms",
+      "initialPrice": 20.0,
+      "quarterlyDividend": 0.42,
+      "initialPE": 11,
+      "summary": "Legacy landline and broadband operator paying an 8.4 percent dividend alongside heavy network debt."
+    },
+    {
+      "id": "clyde-industrials",
+      "name": "Clyde Engineering Plc",
+      "sector": "Industrials",
+      "initialPrice": 40.0,
+      "quarterlyDividend": 0.36,
+      "initialPE": 15,
+      "summary": "Precision turbine and power-grid supplier holding £180m in net cash with zero bank borrowings."
+    },
+    {
+      "id": "kestrel-pharma",
+      "name": "Kestrel BioPharma",
+      "sector": "Healthcare",
+      "initialPrice": 56.0,
+      "quarterlyDividend": 0.34,
+      "initialPE": 22,
+      "summary": "Self-funded British drugmaker financing research purely from operating cash flow."
+    },
+    {
+      "id": "albion-logistics",
+      "name": "Albion Freight & Rail",
+      "sector": "Transport",
+      "initialPrice": 34.0,
+      "quarterlyDividend": 0.34,
+      "initialPE": 14,
+      "summary": "UK freight and rail group carrying modest, well-laddered fixed-rate debt maturing over ten years."
+    },
+    {
+      "id": "mayfair-retail",
+      "name": "Mayfair Retail Group",
+      "sector": "Retail",
+      "initialPrice": 28.0,
+      "quarterlyDividend": 0.26,
+      "initialPE": 13,
+      "summary": "Clothing and homeware retailer owning its flagship properties freehold with minimal external debt."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch6-q1-cheap-credit-tail",
+        "category": "Market Desk",
+        "headline": "HIGH-YIELD INCOME SHARES DRAW SPRING INFLOWS",
+        "summary": "With base rates still at 3.5 percent, income-seeking investors bid up high-dividend utility and telecom stocks.",
+        "whyItMoved": "While interest rates stay low, heavily indebted high-yielders look deceptively comfortable—masking how thin their dividend cover really is.",
+        "recapLine": "Income buyers lifted high-yield Utilities and Telecoms in a calm start"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Declared £0.62 quarterly dividend; annual report noted £900m of 2.5 percent bonds mature in Year 2–3.",
+          "priceChangePct": 2.8,
+          "nextPE": 12,
+          "whyItMoved": "Buyers focused on the juicy 9.5 percent headline yield while ignoring the looming refinancing schedule."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Broadband renewals held flat; £0.42 dividend paid using operating cash plus £35m drawn from credit lines.",
+          "priceChangePct": 2.2,
+          "nextPE": 11,
+          "whyItMoved": "Borrowing to top up a dividend is a classic red flag—yet short-term yield chasers barely blinked."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Net cash rose to £195m alongside steady 8 percent profit growth.",
+          "priceChangePct": 2.6,
+          "nextPE": 15,
+          "whyItMoved": "Clean balance sheet and steady orders produced a modest gain."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European clinic orders climbed 6 percent; zero external debt.",
+          "priceChangePct": 2.4,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded healthcare compounded smoothly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Freight volumes rose 4 percent; debt interest fixed at 3.2 percent until Year 6.",
+          "priceChangePct": 2.0,
+          "nextPE": 14,
+          "whyItMoved": "Modest, locked-in debt kept Albion steady and predictable."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Spring sales rose 3 percent; zero mortgage debt on flagship freehold stores.",
+          "priceChangePct": 2.2,
+          "nextPE": 13,
+          "whyItMoved": "Owning its stores outright kept Mayfair's fixed costs low."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.5,
+        "inflationTrend": "up",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch6-q2-credit-tightening",
+        "category": "Central Bank",
+        "headline": "SURPRISE 1.0% RATE HIKE RATTLES CORPORATE BOND MARKETS",
+        "summary": "Central bankers jumped rates to 4.5 percent to curb rising inflation, widening corporate borrowing spreads overnight.",
+        "whyItMoved": "When credit tightens abruptly, markets immediately begin separating cash-rich balance sheets from leveraged borrowers.",
+        "recapLine": "Jump to 4.5% rates rattled indebted Utilities and Telecoms; cash-rich firms held up"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Bond yields on Mercia's corporate debt jumped 1.5 points; management reiterated its £0.62 payout.",
+          "priceChangePct": -7.4,
+          "nextPE": 11,
+          "whyItMoved": "Higher market bond yields signalled future refinancing will be far more expensive."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Floating-rate bank credit lines repriced higher immediately; £0.42 dividend maintained.",
+          "priceChangePct": -6.8,
+          "nextPE": 10,
+          "whyItMoved": "Variable-rate debt feels a rate hike on day one."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Net cash reserves began earning 4.5 percent interest, though sudden credit-market jitters pulled industrial shares slightly lower.",
+          "priceChangePct": -2.8,
+          "nextPE": 14,
+          "whyItMoved": "Broad risk-off selling dipped even cash-rich industrials briefly—creating a far shallower pullback than leveraged utilities."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital prescriptions rose 5 percent and cash grew to £230m, though the 1.0-point rate jump trimmed valuation modestly.",
+          "priceChangePct": -2.4,
+          "nextPE": 21,
+          "whyItMoved": "Zero debt protected Kestrel from bond stress, leaving only a mild valuation wobble."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Fixed-rate debt shielded interest bills, though cautious freight sentiment trimmed shares slightly.",
+          "priceChangePct": -2.4,
+          "nextPE": 14,
+          "whyItMoved": "Well-laddered fixed debt protected Albion's profits from the sudden hike."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher mortgage rates cooled weekend high-street footfall 3 percent.",
+          "priceChangePct": -3.8,
+          "nextPE": 13,
+          "whyItMoved": "Even debt-free retailers feel a cyclical dip when shoppers face higher mortgages."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.9,
+        "inflationTrend": "up",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q3-five-percent-credit",
+        "category": "Banking",
+        "headline": "RATES HIT 5.0%; LENDERS TIGHTEN CORPORATE COVENANTS",
+        "summary": "Commercial banks raised refinancing standards and pushed base rates to 5.0 percent, pressuring firms with heavy upcoming debt maturities.",
+        "whyItMoved": "High interest rates expose the difference between a company that earns its dividend and one that relies on cheap refinancing.",
+        "recapLine": "5.0% rates and tighter bank covenants weighed on Mercia and Britannia"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Credit rating agency placed Mercia's bonds on negative watch; £0.62 dividend paid.",
+          "priceChangePct": -8.2,
+          "nextPE": 10,
+          "whyItMoved": "A negative credit watch warns that rolling over maturing debt will be costly or restricted."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Legacy landline revenue fell 5 percent while interest expenses climbed 18 percent.",
+          "priceChangePct": -7.6,
+          "nextPE": 10,
+          "whyItMoved": "Shrinking core revenue plus rising interest bills tightened the vice."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Signed two grid contracts as indebted rivals struggled, though cautious 5.0 percent credit sentiment kept shares soft.",
+          "priceChangePct": -1.4,
+          "nextPE": 14,
+          "whyItMoved": "A fortress balance sheet won contracts even while tighter credit kept industrial prices subdued."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady European hospital sales lifted profits 6 percent.",
+          "priceChangePct": 1.6,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded growth sailed calmly through 5 percent rates."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Freight volumes dipped 2 percent; £0.34 dividend remained 2.4x covered by free cash flow.",
+          "priceChangePct": -2.8,
+          "nextPE": 13,
+          "whyItMoved": "Healthy dividend cover kept Albion's pullback orderly."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Two leveraged rival chains announced store closures; Mayfair held margins steady on owned sites.",
+          "priceChangePct": -2.2,
+          "nextPE": 12,
+          "whyItMoved": "Zero rent on flagship stores let Mayfair weather a soft high street comfortably."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.6,
+        "inflationTrend": "down",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q4-deceptive-calm",
+        "category": "Market Desk",
+        "headline": "RATES HOLD AT 5.0%; HIGH-YIELD SHARES STABILISE",
+        "summary": "With no further rate hikes and legacy cheap bonds still months from maturity, battered income shares staged a quiet relief bounce.",
+        "whyItMoved": "Balance-sheet problems rarely explode overnight—when old fixed-rate debt has not matured yet, indebted firms can look deceptively calm for several quarters.",
+        "recapLine": "Rate pause brought a deceptive calm; high-yielders bounced mildly"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Paid another £0.62 dividend; current 2.5 percent bonds remain in place until next year.",
+          "priceChangePct": 3.6,
+          "nextPE": 11,
+          "whyItMoved": "Because old cheap debt had not rolled over yet, yield chasers stepped back in for the 11 percent headline yield."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Cost-cutting trimmed staffing bills 4 percent; £0.42 payout maintained.",
+          "priceChangePct": 3.0,
+          "nextPE": 10,
+          "whyItMoved": "Short-term cost cuts temporarily calmed nerves despite ongoing debt pressure."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Board raises next quarter's dividend to £0.40 backed by £215m net cash.",
+          "priceChangePct": 3.8,
+          "nextDividend": 0.4,
+          "nextPE": 15,
+          "whyItMoved": "A genuinely cash-funded dividend lift drew long-term buyers."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Board raises next quarter's dividend to £0.38 on growing overseas prescriptions.",
+          "priceChangePct": 3.2,
+          "nextDividend": 0.38,
+          "nextPE": 22,
+          "whyItMoved": "Consistent execution and rising payouts rewarded steady holders."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Freight bookings steadied; fixed-rate debt kept interest costs flat.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Sensible financing let Albion rebound cleanly."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Picked up footfall from closed rival stores; festive sales beat plan.",
+          "priceChangePct": 3.8,
+          "nextPE": 13,
+          "whyItMoved": "Debt-free survivors gain market share when leveraged rivals retreat."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 3.2,
+        "inflationTrend": "down",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q5-spring-drift",
+        "category": "Corporate Earnings",
+        "headline": "STEADY EARNINGS LIFT LONDON DESPITE 5.0% BASE RATES",
+        "summary": "Corporate profits held up well as inflation eased to 3.2 percent, though policymakers kept rates firmly at 5.0 percent.",
+        "whyItMoved": "Higher-for-longer rates slowly drain leveraged companies while cash-rich firms keep compounding.",
+        "recapLine": "Broad earnings lifted cash-rich firms while rates stayed pinned at 5.0%"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Regulator ordered £180m in mandatory pipe upgrades; £0.62 dividend still paid.",
+          "priceChangePct": -1.8,
+          "nextPE": 11,
+          "whyItMoved": "Mandatory capital spending squeezed free cash flow right ahead of bond maturities."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Fibre upgrade spending lifted net debt to 4.2x annual profit; £0.42 payout held.",
+          "priceChangePct": -2.2,
+          "nextPE": 10,
+          "whyItMoved": "Debt kept climbing to fund both network upgrades and an uncovered dividend."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.40 dividend paid; European grid orders climbed 11 percent.",
+          "priceChangePct": 4.4,
+          "nextPE": 15,
+          "whyItMoved": "Strong orders and zero debt kept Clyde advancing smoothly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.38 dividend paid; operating margins hit 28 percent.",
+          "priceChangePct": 3.6,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded healthcare compounded cleanly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "New regional distribution hub opened on budget using operating cash.",
+          "priceChangePct": 3.2,
+          "nextPE": 14,
+          "whyItMoved": "Disciplined growth without adding debt rewarded holders."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Board raises next quarter's dividend to £0.30 as market share expanded.",
+          "priceChangePct": 4.2,
+          "nextDividend": 0.3,
+          "nextPE": 13,
+          "whyItMoved": "Freehold ownership and rising sales turned Mayfair into a quiet winner."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q6-higher-for-longer",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK SIGNALS 5.0% RATES WILL STAY THROUGH YEAR-END",
+        "summary": "Sticky services inflation ruled out quick rate cuts, dashing hopes among heavily borrowed firms awaiting cheaper refinancing.",
+        "whyItMoved": "When companies gamble on rates falling before their bonds mature, a 'higher-for-longer' hold puts them straight on the clock.",
+        "recapLine": "Higher-for-longer 5.0% rates put indebted Utilities and Telecoms on notice"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Began refinancing talks for £450m of bonds due in six months; indicative rates quoted at 6.8 percent.",
+          "priceChangePct": -5.6,
+          "nextPE": 10,
+          "whyItMoved": "Rolling 2.5 percent debt into 6.8 percent debt nearly triples interest costs on that slice."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Net debt rose another £90m; analysts questioned coverage of the £0.42 payout.",
+          "priceChangePct": -5.2,
+          "nextPE": 9,
+          "whyItMoved": "High rates with no relief in sight made Britannia's debt load impossible to ignore."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Deposit interest on £235m net cash added £2.6m to quarterly profit.",
+          "priceChangePct": 2.6,
+          "nextPE": 15,
+          "whyItMoved": "Higher-for-longer rates actively boosted cash-rich Clyde."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital prescriptions rose 6 percent; zero refinancing needs.",
+          "priceChangePct": 2.4,
+          "nextPE": 22,
+          "whyItMoved": "Clean balance sheet kept Kestrel advancing calmly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Fixed-rate debt kept interest expenses completely unchanged; £0.34 dividend paid.",
+          "priceChangePct": 1.2,
+          "nextPE": 14,
+          "whyItMoved": "Laddered fixed maturities insulated Albion from refinancing stress."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher £0.30 dividend paid; steady online and flagship margins.",
+          "priceChangePct": 1.8,
+          "nextPE": 13,
+          "whyItMoved": "Zero debt kept Mayfair moving gently higher."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.0,
+        "inflationTrend": "flat",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q7-distressed-rival",
+        "category": "Trade & Industry",
+        "headline": "LEVERAGED INDUSTRIAL RIVAL ENTERS ADMINISTRATION",
+        "summary": "A mid-sized UK turbine competitor collapsed after failing to refinance maturing 2021 bonds, putting quality factory assets up for sale.",
+        "whyItMoved": "Credit cycles transfer assets from over-leveraged firms to cash-rich survivors—often at bargain prices.",
+        "recapLine": "Rival collapse highlighted refinancing risk and created an opening for Clyde"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Credit rating downgraded one notch ahead of next quarter's bond maturity; £0.62 payout paid.",
+          "priceChangePct": -6.4,
+          "nextPE": 10,
+          "whyItMoved": "A downgrade pushed Mercia's borrowing costs even higher right before its refinancing deadline."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Broadband price competition trimmed quarterly revenue 2 percent; debt stayed elevated.",
+          "priceChangePct": -4.8,
+          "nextPE": 9,
+          "whyItMoved": "Weak revenue plus heavy leverage kept sellers firmly in charge."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Entered talks to acquire the collapsed rival's turbine-servicing division out of administration using existing cash.",
+          "priceChangePct": 4.6,
+          "nextPE": 15,
+          "whyItMoved": "Holding net cash let Clyde buy profitable assets at distressed prices without borrowing a penny."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European clinic sales climbed 7 percent; net cash reached £275m.",
+          "priceChangePct": 2.8,
+          "nextPE": 22,
+          "whyItMoved": "Steady self-funded growth compounded smoothly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Picked up two long-term freight contracts previously held by a struggling haulier.",
+          "priceChangePct": 2.8,
+          "nextPE": 14,
+          "whyItMoved": "Healthy finances let Albion win customers from weaker rivals."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Acquired lease rights to two prime regional locations at 30 percent lower rent.",
+          "priceChangePct": 2.6,
+          "nextPE": 13,
+          "whyItMoved": "Financial strength gave Mayfair bargaining power with landlords."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.2,
+        "inflationTrend": "up",
+        "interestRatePct": 5.0
+      },
+      "eventCard": {
+        "id": "ch6-q8-refinancing-wall",
+        "category": "Bond & Currency",
+        "headline": "REFINANCING WALL HITS UK UTILITIES AND TELECOMS",
+        "summary": "With £1.5bn of low-rate corporate bonds maturing into a 5.0 percent rate world, leveraged boards slashed dividends and tapped shareholders for cash.",
+        "whyItMoved": "The refinancing wall is where yield traps finally spring: a 9.5 percent dividend vanishes overnight alongside steep share-price dilution.",
+        "recapLine": "Refinancing wall forced deep dividend cuts at Mercia Water and Britannia Telecom"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Refinanced £450m of bonds at 7.1 percent, slashed next quarter's dividend from £0.62 to £0.18, and announced a 20 percent dilutive share issue.",
+          "priceChangePct": -24.5,
+          "nextDividend": 0.18,
+          "nextPE": 9,
+          "whyItMoved": "A textbook yield trap: borrowing at 7.1 percent forced a 70 percent dividend cut and heavy shareholder dilution."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Rising debt-service bills forced the board to halve next quarter's dividend from £0.42 to £0.18 to pay down loans.",
+          "priceChangePct": -17.5,
+          "nextDividend": 0.18,
+          "nextPE": 8,
+          "whyItMoved": "The 8.4 percent headline yield proved unsustainable once higher interest costs met shrinking legacy revenue."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Completed cash acquisition of the rival turbine unit at 6x earnings with zero new debt.",
+          "priceChangePct": 5.8,
+          "nextPE": 15,
+          "whyItMoved": "While leveraged firms diluted shareholders, cash-rich Clyde bought earnings cheaply."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital demand rose 6 percent with zero debt, though broad bond-market selling nudged shares mildly lower.",
+          "priceChangePct": -1.8,
+          "nextPE": 21,
+          "whyItMoved": "Systemic credit jitters triggered brief selling across the board, yet debt-free Kestrel barely budged."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "No bond maturities due for four years; £0.34 dividend remained comfortably covered.",
+          "priceChangePct": -1.4,
+          "nextPE": 13,
+          "whyItMoved": "Sensible debt laddering spared Albion from the refinancing crunch."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Debt-free balance sheet kept operations calm; slight autumn footfall dip.",
+          "priceChangePct": -1.2,
+          "nextPE": 13,
+          "whyItMoved": "Zero bank debt limited downside during credit-market nerves."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 2.9,
+        "inflationTrend": "down",
+        "interestRatePct": 4.75
+      },
+      "eventCard": {
+        "id": "ch6-q9-aftermath-and-cut",
+        "category": "Banking",
+        "headline": "SMALL RATE CUT TO 4.75% FAILS TO LIFT DILUTED BORROWERS",
+        "summary": "A quarter-point rate cut offered mild relief to healthy firms, while newly diluted utilities and telecoms stayed under heavy pressure.",
+        "whyItMoved": "Once a company issues new shares at depressed prices and slashes its dividend, a tiny rate cut cannot undo permanent dilution.",
+        "recapLine": "Mercia and Britannia slid further post-dilution; cash-rich firms held firm"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Reduced £0.18 dividend paid; completed share placement left 20 percent more shares splitting lower profits.",
+          "priceChangePct": -11.0,
+          "nextPE": 9,
+          "whyItMoved": "Issuing cheap new shares permanently dilutes existing owners—preventing a quick bounce."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Reduced £0.18 dividend paid; management sold regional exchange buildings to reduce debt.",
+          "priceChangePct": -8.4,
+          "nextPE": 8,
+          "whyItMoved": "Shrinking assets to pay down debt kept long-term growth capped."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Newly acquired turbine unit lifted quarterly operating profit 16 percent immediately.",
+          "priceChangePct": 4.0,
+          "nextPE": 15,
+          "whyItMoved": "Buying distressed assets with cash paid off on the very first earnings report."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Approved a new hospital therapy in the UK; cash balance grew again.",
+          "priceChangePct": 3.0,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded R&D continued compounding cleanly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Lower 4.75 percent rates and steady freight contracts lifted shares gently.",
+          "priceChangePct": 2.2,
+          "nextPE": 14,
+          "whyItMoved": "Clean debt management let Albion advance as soon as rates eased."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Lower rent on new stores lifted operating margins 1.2 points.",
+          "priceChangePct": 2.8,
+          "nextPE": 13,
+          "whyItMoved": "Expanding cheaply during rivals' weakness boosted profits."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "down",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch6-q10-credit-normalises",
+        "category": "Central Bank",
+        "headline": "RATES TRIMMED TO 4.5% AS CORPORATE CREDIT MARKETS CALM",
+        "summary": "A second quarter-point cut steadied bond markets, allowing solvent borrowers to breathe while cash-rich compounders extended their lead.",
+        "whyItMoved": "Credit stress clears out weak balance sheets and leaves well-financed firms with larger market shares.",
+        "recapLine": "Cut to 4.5% lifted Clyde, Kestrel, Albion, and Mayfair; yield traps lagged"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Higher 7.1 percent bond coupons consumed 45 percent of operating profit; £0.18 payout held.",
+          "priceChangePct": -2.6,
+          "nextPE": 9,
+          "whyItMoved": "Expensive refinanced bonds stay on the books for years, dragging down earnings."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Debt paydown progressed slowly; broadband customer count edged down 1 percent.",
+          "priceChangePct": -2.2,
+          "nextPE": 8,
+          "whyItMoved": "Directing cash to banks rather than network growth kept Britannia stuck."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Board raises next quarter's dividend to £0.48 on surging turbine-servicing profits.",
+          "priceChangePct": 4.2,
+          "nextDividend": 0.48,
+          "nextPE": 16,
+          "whyItMoved": "Strong earnings growth and a bigger cash payout lifted Clyde cleanly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Board raises next quarter's dividend to £0.42 on steady European growth.",
+          "priceChangePct": 3.4,
+          "nextDividend": 0.42,
+          "nextPE": 22,
+          "whyItMoved": "Consistent execution and rising payouts rewarded holders."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Board raises next quarter's dividend to £0.38 as freight volumes climbed 6 percent.",
+          "priceChangePct": 4.0,
+          "nextDividend": 0.38,
+          "nextPE": 14,
+          "whyItMoved": "Proving debt discipline unlocked a well-covered dividend increase."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Lower mortgages and flagship store efficiency lifted sales 6 percent.",
+          "priceChangePct": 4.4,
+          "nextPE": 13,
+          "whyItMoved": "Debt-free retail surged cleanly as rates eased."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.3,
+        "inflationTrend": "down",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch6-q11-half-point-cut",
+        "category": "Economy",
+        "headline": "INFLATION REACHES 2.3%; BASE RATE CUT TO 4.0%",
+        "summary": "A half-point rate cut lifted broad UK equities, widening the four-year performance gap between fortress balance sheets and over-leveraged yield traps.",
+        "whyItMoved": "Notice how healthy companies compound rapidly during recoveries while heavily diluted borrowers barely budge.",
+        "recapLine": "Half-point cut to 4.0% powered gains in Clyde, Mayfair, Albion, and Kestrel"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Remaining debt maturities pushed out five years; shares stabilised at a low floor.",
+          "priceChangePct": 1.8,
+          "nextPE": 9,
+          "whyItMoved": "Survival was secured, though dilution left shares far below opening levels."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Lower floating-rate interest saved £8m annually; £0.18 payout maintained.",
+          "priceChangePct": 1.5,
+          "nextPE": 8,
+          "whyItMoved": "Modest interest relief stopped the slide without restoring lost capital."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.48 dividend paid; integrated turbine unit beat margin forecasts.",
+          "priceChangePct": 4.2,
+          "nextPE": 16,
+          "whyItMoved": "Cash-funded acquisition continued delivering strong profit growth."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.42 dividend paid alongside 7 percent clinic revenue growth.",
+          "priceChangePct": 3.6,
+          "nextPE": 22,
+          "whyItMoved": "Debt-free healthcare compounded effortlessly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Higher £0.38 dividend paid; industrial freight demand grew 7 percent.",
+          "priceChangePct": 4.2,
+          "nextPE": 14,
+          "whyItMoved": "Healthy balance sheet let Albion capture the recovery cleanly."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Strong online and freehold store sales lifted quarterly profit 10 percent.",
+          "priceChangePct": 4.8,
+          "nextPE": 14,
+          "whyItMoved": "Higher market share and zero store rent powered strong earnings."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch6-q12-autumn-expansion",
+        "category": "Corporate Earnings",
+        "headline": "RATES TRIMMED TO 3.75% AS QUALITY COMPOUNDERS HIT HIGHS",
+        "summary": "Calm inflation and lower borrowing costs supported another quarter of strong profits from low-debt UK firms.",
+        "whyItMoved": "Balance sheet discipline pays twice: protection during credit crunches and expansion power during recoveries.",
+        "recapLine": "Quality low-debt firms hit fresh highs at 3.75% rates"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Regulated pipe upgrades stayed on schedule; £0.18 dividend covered cleanly.",
+          "priceChangePct": 1.4,
+          "nextPE": 9,
+          "whyItMoved": "Steadier finances lifted shares slightly off their lows."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Net debt fell to 3.4x profit as cash remained earmarked for lenders.",
+          "priceChangePct": 1.2,
+          "nextPE": 8,
+          "whyItMoved": "Deleveraging is slow work—leaving little upside for equity holders."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Order backlog reached £510m; net cash rebuilt back above £170m.",
+          "priceChangePct": 3.4,
+          "nextPE": 16,
+          "whyItMoved": "Rapid cash generation after a cash acquisition confirmed high business quality."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "International hospital prescriptions climbed 6 percent.",
+          "priceChangePct": 3.2,
+          "nextPE": 22,
+          "whyItMoved": "Predictable global growth kept Kestrel advancing."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "New intermodal rail routes lifted operating margin 1.5 points.",
+          "priceChangePct": 3.4,
+          "nextPE": 14,
+          "whyItMoved": "Steady freight growth rewarded patient holders."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Board raises next quarter's dividend to £0.35 on strong cash flow.",
+          "priceChangePct": 4.0,
+          "nextDividend": 0.35,
+          "nextPE": 14,
+          "whyItMoved": "Rising cash payouts confirmed Mayfair's strong post-crunch position."
+        }
+      ]
+    },
+    {
+      "quarter": 13,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch6-q13-winter-pause",
+        "category": "Market Desk",
+        "headline": "QUIET WINTER SEES MODEST CONSOLIDATION ACROSS LONDON",
+        "summary": "Unchanged 3.75 percent rates and mixed European factory data kept trading calm and selective.",
+        "whyItMoved": "In quiet stretches, dividends and steady profit growth continue widening the lead of well-capitalised businesses.",
+        "recapLine": "Calm winter kept trading selective with steady gains in quality firms"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Winter operations ran smoothly; £0.18 dividend paid.",
+          "priceChangePct": 0.6,
+          "nextPE": 9,
+          "whyItMoved": "Calm quarter at a heavily discounted post-dilution valuation."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Steady broadband renewals offset continued legacy landline decline.",
+          "priceChangePct": -0.8,
+          "nextPE": 8,
+          "whyItMoved": "Flat revenue kept shares drifting sideways."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Factory shipments ran right on plan; £0.48 dividend paid.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Reliable execution added another quiet gain."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady hospital orders lifted quarterly earnings 5 percent.",
+          "priceChangePct": 2.4,
+          "nextPE": 22,
+          "whyItMoved": "Defensive global healthcare kept compounding."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Winter freight volumes held firm; £0.38 payout comfortably covered.",
+          "priceChangePct": 1.4,
+          "nextPE": 14,
+          "whyItMoved": "Predictable logistics cash flow ticked upward."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher £0.35 dividend paid; calm January trading.",
+          "priceChangePct": 1.6,
+          "nextPE": 14,
+          "whyItMoved": "Low fixed costs protected winter retail margins."
+        }
+      ]
+    },
+    {
+      "quarter": 14,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch6-q14-rate-return",
+        "category": "Central Bank",
+        "headline": "BASE RATE RETURNS TO 3.5% AS SPRING GROWTH FIRMS",
+        "summary": "A quarter-point cut returned interest rates to their Year 1 opening level—highlighting how permanently the Year 2–3 credit cycle reshaped corporate winners.",
+        "whyItMoved": "Even when rates return to 3.5 percent, companies that diluted shareholders or sold assets to survive never get their lost ground back easily.",
+        "recapLine": "Rates returned to 3.5%, lifting healthy firms while diluted borrowers stayed far behind"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Board nudged next quarter's dividend up slightly from £0.18 to £0.20 as cash flow steadied.",
+          "priceChangePct": 2.4,
+          "nextDividend": 0.2,
+          "nextPE": 10,
+          "whyItMoved": "A tiny payout bump signalled stability—still less than a third of its original £0.62 dividend."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Refinanced remaining bank credit line at lower rates; £0.18 dividend held.",
+          "priceChangePct": 1.8,
+          "nextPE": 8,
+          "whyItMoved": "Lower rates helped survival, though shares remained deep below Year 1."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Board raises next quarter's dividend to £0.54 on record recurring servicing profit.",
+          "priceChangePct": 4.2,
+          "nextDividend": 0.54,
+          "nextPE": 16,
+          "whyItMoved": "A modest 3.6 percent starting yield grew 50 percent over four years because it was backed by real cash."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Expanded European clinic sales 7 percent; net cash crossed £320m.",
+          "priceChangePct": 3.4,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded compounding kept Kestrel near the top of the board."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Refinanced an early debt tranche smoothly at 3.8 percent; freight grew 5 percent.",
+          "priceChangePct": 3.2,
+          "nextPE": 14,
+          "whyItMoved": "Disciplined balance-sheet management earned cheap credit terms."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Spring collections sold at full price across flagship and web channels.",
+          "priceChangePct": 3.4,
+          "nextPE": 14,
+          "whyItMoved": "Debt-free retail continued compounding cleanly."
+        }
+      ]
+    },
+    {
+      "quarter": 15,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch6-q15-autumn-results",
+        "category": "Corporate Earnings",
+        "headline": "AUTUMN EARNINGS CONFIRM LASTING BALANCE-SHEET DIVIDE",
+        "summary": "Healthy low-debt firms posted fresh profit records while formerly high-yielding borrowers focused on gradual debt repair.",
+        "whyItMoved": "A modest, growing dividend backed by cash flow consistently beats a flashy 9 percent yield backed by debt.",
+        "recapLine": "Autumn results widened the lead for cash-rich compounders"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Higher £0.20 dividend paid; debt reduction remained top board priority.",
+          "priceChangePct": 1.2,
+          "nextPE": 10,
+          "whyItMoved": "Slow repair continued far below Year 1 prices."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Steady broadband cash flow trimmed net debt modestly; £0.18 payout paid.",
+          "priceChangePct": 0.8,
+          "nextPE": 8,
+          "whyItMoved": "Modest stability after years of capital erosion."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.54 dividend paid; European grid orders stretched 22 months ahead.",
+          "priceChangePct": 3.4,
+          "nextPE": 16,
+          "whyItMoved": "Strong contracts and fortress finances kept Clyde leading."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Global hospital demand lifted quarterly profit 6 percent.",
+          "priceChangePct": 2.8,
+          "nextPE": 22,
+          "whyItMoved": "Quiet, debt-free execution compounded smoothly."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Busy autumn freight schedules kept margins firm alongside £0.38 dividend.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Well-managed modest leverage delivered solid returns."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Expanded online loyalty base lifted autumn profit 8 percent.",
+          "priceChangePct": 2.8,
+          "nextPE": 14,
+          "whyItMoved": "Freehold ownership and growing share kept Mayfair advancing."
+        }
+      ]
+    },
+    {
+      "quarter": 16,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch6-q16-year-end-review",
+        "category": "Year-End Review",
+        "headline": "FOUR-YEAR LEDGER CLOSES: BALANCE SHEETS DECIDE WHO SURVIVES",
+        "summary": "Across a 5.0 percent credit squeeze and Year 2–3 refinancing wall, sorting by the highest headline dividend lost money while modest, cash-backed earners thrived.",
+        "whyItMoved": "Always check how a dividend is funded and when a company's debt comes due. An 8–9 percent yield funded by borrowing is a warning siren, whereas a 3–4 percent yield backed by net cash lets a business survive downturns and buy rivals' assets on the cheap.",
+        "recapLine": "Year 4 closed, exposing high-yield debt traps and rewarding fortress balance sheets"
+      },
+      "companyReports": [
+        {
+          "companyId": "mercia-water",
+          "previewReport": "Rebuilt to a modest £0.20 dividend—closing Year 4 far below its £26 opening price after Year 2's dilution.",
+          "priceChangePct": 1.2,
+          "nextPE": 10,
+          "whyItMoved": "Chasing Mercia's 9.5 percent opening yield without checking its £900m refinancing wall caused permanent capital loss."
+        },
+        {
+          "companyId": "britannia-telecom",
+          "previewReport": "Lower £0.18 dividend and smaller asset base close four tough years of deleveraging.",
+          "priceChangePct": 0.6,
+          "nextPE": 8,
+          "whyItMoved": "Borrowing to pay an 8.4 percent dividend on shrinking revenue proved a classic yield trap."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Growing £0.54 dividend and cash-funded turbine expansion cap a standout four-year win.",
+          "priceChangePct": 3.4,
+          "nextPE": 16,
+          "whyItMoved": "Net cash turned a credit crunch from a threat into a generational buying opportunity."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Zero debt and sixteen quarters of rising hospital sales close Year 4 at a fresh high.",
+          "priceChangePct": 2.8,
+          "nextPE": 22,
+          "whyItMoved": "Self-funded quality compounded smoothly regardless of bond-market turbulence."
+        },
+        {
+          "companyId": "albion-logistics",
+          "previewReport": "Laddered fixed-rate debt and a rising £0.38 payout cap four disciplined years.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Debt is not automatically bad—moderate, well-laddered fixed debt weathered 5 percent rates cleanly."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Freehold flagship stores and higher £0.35 dividend close a strong four-year gain.",
+          "priceChangePct": 2.6,
+          "nextPE": 14,
+          "whyItMoved": "Owning property outright let Mayfair gain share while leveraged high-street rivals folded."
+        }
+      ]
+    }
+  ]
+}

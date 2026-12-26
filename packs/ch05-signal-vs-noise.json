@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "packId": "ch05-signal-vs-noise",
+  "packVersion": "2.1.0",
+  "chapterNumber": 5,
+  "title": "Signal vs. Noise — Headlines & Discipline",
+  "subtitle": "Filtering hype, panic, and media chatter",
+  "description": "Every quarter brings loud headlines, viral stock tips, and dramatic forecasts—written straight from the wire with no labels telling you what to trust. Use dividends, valuations, macro dials, and hard earnings to separate genuine business shifts from market chatter.",
+  "conceptsUnlocked": [
+    "Signal vs. Noise",
+    "Behavioural Discipline"
+  ],
+  "uiUnlocks": {
+    "showMarketMood": true,
+    "showPE": true,
+    "showMacroDials": true
+  },
+  "rules": {
+    "totalQuarters": 16,
+    "startingCash": 10000,
+    "currencySymbol": "£",
+    "buyFeeBps": 50,
+    "sellFeeBps": 10,
+    "payCashInterest": true
+  },
+  "companies": [
+    {
+      "id": "thames-foods",
+      "name": "Thames Valley Foods",
+      "sector": "Consumer",
+      "initialPrice": 24.0,
+      "quarterlyDividend": 0.25,
+      "initialPE": 16,
+      "summary": "Supermarket staples producer supplying national grocery chains across the UK."
+    },
+    {
+      "id": "albion-rail",
+      "name": "Albion Rail Co.",
+      "sector": "Transport",
+      "initialPrice": 46.0,
+      "quarterlyDividend": 0.52,
+      "initialPE": 15,
+      "summary": "Regional commuter and intercity rail operator carrying daily passenger and freight traffic."
+    },
+    {
+      "id": "clyde-industrials",
+      "name": "Clyde Engineering Plc",
+      "sector": "Industrials",
+      "initialPrice": 38.0,
+      "quarterlyDividend": 0.38,
+      "initialPE": 13,
+      "summary": "Precision turbine and power-grid components manufacturer with long-term utility contracts."
+    },
+    {
+      "id": "kestrel-pharma",
+      "name": "Kestrel BioPharma",
+      "sector": "Healthcare",
+      "initialPrice": 56.0,
+      "quarterlyDividend": 0.3,
+      "initialPE": 24,
+      "summary": "Established British drugmaker supplying patented cardiovascular therapies to European hospitals."
+    },
+    {
+      "id": "vanguard-quantum",
+      "name": "Vanguard Quantum Labs",
+      "sector": "Tech",
+      "initialPrice": 68.0,
+      "quarterlyDividend": 0.0,
+      "initialPE": 64,
+      "summary": "Next-generation quantum computing developer pursuing commercial security and hardware partnerships."
+    },
+    {
+      "id": "mayfair-retail",
+      "name": "Mayfair Retail Group",
+      "sector": "Retail",
+      "initialPrice": 26.0,
+      "quarterlyDividend": 0.28,
+      "initialPE": 14,
+      "summary": "UK high-street and online clothing and homeware retailer."
+    }
+  ],
+  "deck": [
+    {
+      "quarter": 1,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.3,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q1-quantum-rally",
+        "category": "Tech & Media",
+        "headline": "QUANTUM COMPUTING NAMED TOP TECH THEME OF THE DECADE",
+        "summary": "Weekend financial podcasts and technology columns highlighted Vanguard Quantum Labs, driving a surge in retail buying.",
+        "whyItMoved": "Viral media attention can push a 64x P/E share sharply higher in the short term—making fear of missing out hard to resist.",
+        "recapLine": "Tech media surge lifted Vanguard Quantum to 72x P/E; steady firms edged up"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes rose 2.0 percent; operating margins held steady.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "No headlines, no drama—just steady cash flow and a well-covered dividend."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "National press covered a two-hour commuter signal fault; quarterly passenger count rose 3.0 percent.",
+          "priceChangePct": 1.8,
+          "nextPE": 15,
+          "whyItMoved": "A brief service disruption was short-term noise; rising ticket revenue was the real business signal."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Signed two five-year maintenance agreements with UK offshore wind operators.",
+          "priceChangePct": 2.8,
+          "nextPE": 13,
+          "whyItMoved": "Multi-year recurring contracts quietly compounded value at 13x P/E."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European hospital prescriptions increased 6 percent year on year.",
+          "priceChangePct": 2.4,
+          "nextPE": 24,
+          "whyItMoved": "Consistent clinical demand supported steady gains."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Founder featured on three major business magazine covers; quarterly commercial revenue totalled £4.2m.",
+          "priceChangePct": 13.5,
+          "nextPE": 72,
+          "whyItMoved": "Media attention pushed the share up 13.5 percent, stretching valuation to 72x on tiny commercial sales."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Online sales grew 8 percent, offsetting a quieter first week of January on the high street.",
+          "priceChangePct": 1.8,
+          "nextPE": 14,
+          "whyItMoved": "Healthy digital margins mattered far more than one sluggish winter week."
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q2-pharma-safety-report",
+        "category": "Healthcare",
+        "headline": "SAFETY QUESTIONS HIT KESTREL BIOPHARMA SHARES",
+        "summary": "An online clinical commentary questioned side-effect reporting on Kestrel's flagship cardiac drug, sparking heavy morning selling before regulators commented.",
+        "whyItMoved": "Markets often sell first and verify later when scary healthcare claims circulate—creating painful traps for panic sellers and openings for calm readers.",
+        "recapLine": "Safety claims knocked Kestrel down 11.4%; Vanguard extended its rally"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Expanded pantry shelf space across regional supermarkets; £0.25 dividend confirmed.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Steady grocery execution kept shares advancing calmly."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Season-ticket renewals hit a three-year high alongside press complaints over station coffee prices.",
+          "priceChangePct": 2.4,
+          "nextPE": 15,
+          "whyItMoved": "Actual commuter renewals drove profits regardless of minor newspaper grumbling."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Contracted order backlog reached a record £420m at 13x P/E.",
+          "priceChangePct": 3.8,
+          "nextPE": 13,
+          "whyItMoved": "Hard contract numbers steadily drew disciplined buyers."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Shares dropped sharply after an online post questioned cardiac trial data; management stated internal safety logs show no new flags and requested a formal regulatory review.",
+          "priceChangePct": -11.4,
+          "nextPE": 21,
+          "whyItMoved": "Short-term panic pulled a profitable drugmaker down to 21x P/E before regulators had weighed in."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Released a widely shared quantum-encryption demonstration video; quarterly revenue rose 4 percent while operating expenses doubled.",
+          "priceChangePct": 9.2,
+          "nextPE": 78,
+          "whyItMoved": "Traders chased the viral demo video while ignoring that expenses doubled on 4 percent revenue growth."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Spring clothing collections sold at full price, lifting operating margins 1.4 points.",
+          "priceChangePct": 3.2,
+          "nextPE": 14,
+          "whyItMoved": "Full-price sell-through is one of the clearest positive fundamental signals in retail."
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.6,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q3-regulator-and-audit",
+        "category": "Corporate Earnings",
+        "headline": "REGULATOR CLEARS KESTREL; AUDITORS FLAG VANGUARD RECEIVABLES",
+        "summary": "UK health authorities dismissed last quarter's cardiac safety claims after reviewing clinical files, while annual accounts at Vanguard Quantum showed most partnerships remain unpaid trials.",
+        "whyItMoved": "Audited accounts and official regulatory rulings cut straight through media chatter—rewarding investors who checked the numbers.",
+        "recapLine": "Official clearance lifted Kestrel 13.8%; audit disclosures sank Vanguard 24%"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Predictable bakery and pantry volumes kept quarterly margins right on plan.",
+          "priceChangePct": 1.4,
+          "nextPE": 16,
+          "whyItMoved": "Quiet compounding carried on undisturbed."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Summer passenger numbers rose 2.5 percent; £0.52 dividend paid.",
+          "priceChangePct": 1.8,
+          "nextPE": 15,
+          "whyItMoved": "Steady ticket revenue supported another calm gain."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Strong cash generation prompts the board to raise next quarter's dividend to £0.42.",
+          "priceChangePct": 4.6,
+          "nextDividend": 0.42,
+          "nextPE": 14,
+          "whyItMoved": "A cash dividend increase is a concrete signal that profits are real."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "UK health regulators formally cleared Kestrel's cardiac safety record; hospital orders remained uninterrupted.",
+          "priceChangePct": 13.8,
+          "nextPE": 24,
+          "whyItMoved": "Once official facts dismissed the online scare, Kestrel snapped straight back—rewarding anyone who held steady or bought at 21x."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Audited filings revealed headline enterprise partnerships are unpaid pilot trials; cash burn reached £22m.",
+          "priceChangePct": -24.0,
+          "nextPE": 58,
+          "whyItMoved": "At 78x P/E, discovering that viral partnerships were free trials punctured the valuation immediately."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "A rainy fortnight prompted gloomy high-street commentary, while quarterly store and web profits beat forecast by 3 percent.",
+          "priceChangePct": 1.0,
+          "nextPE": 14,
+          "whyItMoved": "Short-term weather chatter muted the move, yet real profit growth still kept Mayfair positive."
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.5,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q4-carmaker-memo",
+        "category": "Tech & Media",
+        "headline": "VANGUARD SIGNS QUANTUM EXPLORATION MEMO WITH EUROPEAN CARMAKER",
+        "summary": "Technology shares rallied after Vanguard announced a joint research memorandum with a major automotive manufacturer.",
+        "whyItMoved": "Non-binding memorandums make splashy press releases, yet commit zero contracted revenue—a classic trap when a stock still trades above 50x P/E.",
+        "recapLine": "Carmaker research memo lifted Vanguard 11.5%; steady earners advanced"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Festive supermarket orders rose 2.4 percent; board lifts next quarter's dividend to £0.27.",
+          "priceChangePct": 2.0,
+          "nextDividend": 0.27,
+          "nextPE": 16,
+          "whyItMoved": "Steady volumes and a dividend lift quietly built value."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Winter commuter renewals held at 89 percent; £0.52 payout confirmed.",
+          "priceChangePct": 2.2,
+          "nextPE": 15,
+          "whyItMoved": "Dependable cash generation lifted Albion cleanly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.42 dividend paid; delivered three regional grid transformers on schedule.",
+          "priceChangePct": 3.4,
+          "nextPE": 14,
+          "whyItMoved": "Consistent execution kept Clyde advancing."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European clinic prescriptions grew 7 percent; board raises next quarter's dividend to £0.34.",
+          "priceChangePct": 3.8,
+          "nextDividend": 0.34,
+          "nextPE": 24,
+          "whyItMoved": "Growing prescriptions and a higher payout confirmed real momentum."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Announced a joint exploratory memorandum with a major European automaker to study battery-simulation algorithms; financial terms were not disclosed.",
+          "priceChangePct": 11.5,
+          "nextPE": 64,
+          "whyItMoved": "Notice 'exploratory memorandum' and 'financial terms not disclosed'—traders chased a headline with no signed revenue."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Management announced closure of six loss-making high-street branches to focus on profitable flagship and web hubs.",
+          "priceChangePct": -4.8,
+          "nextPE": 13,
+          "whyItMoved": "Headlines framed store closures as retreat, pulling shares down even though cutting loss-makers improves future profit."
+        }
+      ]
+    },
+    {
+      "quarter": 5,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.8,
+        "inflationTrend": "up",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q5-trial-ends",
+        "category": "Corporate Earnings",
+        "headline": "AUTOMAKER ENDS QUANTUM PILOT; MAYFAIR MARGINS JUMP",
+        "summary": "Vanguard disclosed its automotive research pilot concluded without a commercial order, while Mayfair's leaner store estate lifted operating profits.",
+        "whyItMoved": "Press releases move prices for a week; audited profit margins and signed contracts move prices for years.",
+        "recapLine": "Vanguard sank 21% as pilot ended; leaner Mayfair rallied 8.6%"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.27 dividend paid alongside calm pantry sales.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Reliable income and zero drama kept Thames Valley edging up."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Audited half-year profits rose 5 percent on steady weekday commuter fares.",
+          "priceChangePct": 2.8,
+          "nextPE": 15,
+          "whyItMoved": "Hard earnings numbers kept Albion moving steadily forward."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Won a five-year Scottish rail signalling maintenance contract.",
+          "priceChangePct": 3.6,
+          "nextPE": 14,
+          "whyItMoved": "Another contracted revenue win added value cleanly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.34 dividend paid; approved a second hospital indication in Germany.",
+          "priceChangePct": 4.2,
+          "nextPE": 24,
+          "whyItMoved": "Quiet regulatory approvals expand sales without needing hype."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Automaker concluded its exploratory pilot without a commercial contract; Vanguard announced a new share issue to raise £45m in working capital.",
+          "priceChangePct": -21.0,
+          "nextPE": 48,
+          "whyItMoved": "Chasing an uncommitted press release backfired once cash burn forced dilutive share issuance."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Closing six loss-making stores lifted group operating margins by 3.1 percentage points.",
+          "priceChangePct": 8.6,
+          "nextPE": 14,
+          "whyItMoved": "Looking past alarming 'store closure' headlines to the real margin improvement paid off sharply."
+        }
+      ]
+    },
+    {
+      "quarter": 6,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.9,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch5-q6-algo-glitch",
+        "category": "Market Desk",
+        "headline": "OVERSEAS TRADING GLITCH SPARKS 48-HOUR MARKET DROP",
+        "summary": "An automated order-routing error on an overseas exchange triggered sharp intraday drops across global indices before exchanges confirmed normal settlement.",
+        "whyItMoved": "Technical market glitches look alarming on live tickers yet leave actual company earnings completely untouched.",
+        "recapLine": "Brief overseas trading glitch faded quickly against steady company earnings"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket checkout volumes rose 2.1 percent; zero operational impact from exchange volatility.",
+          "priceChangePct": 1.4,
+          "nextPE": 16,
+          "whyItMoved": "Real grocery receipts mattered; 48 hours of ticker panic did not."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Passenger revenue rose 3 percent; board raises next quarter's dividend to £0.56.",
+          "priceChangePct": 3.0,
+          "nextDividend": 0.56,
+          "nextPE": 15,
+          "whyItMoved": "Growing dividends anchored Albion cleanly through the noise."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Factory shipments ran on schedule with tidy 15 percent margins.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Steady industrial execution quietly compounded."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Hospital prescriptions rose 6 percent across Europe.",
+          "priceChangePct": 2.8,
+          "nextPE": 24,
+          "whyItMoved": "Essential healthcare demand ignored technical market noise."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "New chief executive cut marketing budgets by 40 percent to focus on one commercial telecoms bid.",
+          "priceChangePct": -6.2,
+          "nextPE": 44,
+          "whyItMoved": "Cutting hype to fix the business is unglamorous—traders stayed skeptical while losses continued."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Online orders rose 12 percent; board raises next quarter's dividend to £0.32.",
+          "priceChangePct": 4.4,
+          "nextDividend": 0.32,
+          "nextPE": 14,
+          "whyItMoved": "A rising cash dividend confirmed Mayfair's turnaround was backed by real profit."
+        }
+      ]
+    },
+    {
+      "quarter": 7,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 3.1,
+        "inflationTrend": "up",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch5-q7-short-seller-report",
+        "category": "Market Desk",
+        "headline": "ACTIVIST SHORT-SELLER TARGETS CLYDE ENGINEERING ON TELEVISION",
+        "summary": "A prominent overseas hedge fund manager argued UK power-grid spending is overhyped and disclosed a short position against Clyde Engineering.",
+        "whyItMoved": "Famous commentators get airtime, not guarantees. Always compare a loud thesis against audited order books and cash dividends.",
+        "recapLine": "TV short-seller attack knocked Clyde down 9.2% despite full order books"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady summer grocery sales; £0.27 dividend paid.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Predictable earnings ticked calmly forward."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Higher £0.56 dividend paid; summer leisure bookings hit a four-year high.",
+          "priceChangePct": 2.6,
+          "nextPE": 15,
+          "whyItMoved": "Strong seasonal ticket sales drove a clean gain."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Shares dropped following a televised short-seller report questioning future grid funding; Clyde confirmed its £450m backlog is legally contracted and cash balances are up.",
+          "priceChangePct": -9.2,
+          "nextPE": 12,
+          "whyItMoved": "A loud TV attack pulled a solid 14x P/E business down to 12x even though its contracts were untouched."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady clinic orders lifted quarterly earnings 6 percent.",
+          "priceChangePct": 2.8,
+          "nextPE": 24,
+          "whyItMoved": "Consistent prescription growth kept Kestrel advancing."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Signed its first paid £14m telecoms encryption contract; quarterly cash burn narrowed by half.",
+          "priceChangePct": 6.4,
+          "nextPE": 40,
+          "whyItMoved": "Notice the difference: a genuinely paid contract at 40x P/E is a real business step, unlike unpaid trials at 78x."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher £0.32 dividend paid; disciplined stock control avoided summer markdowns.",
+          "priceChangePct": 3.0,
+          "nextPE": 14,
+          "whyItMoved": "Protecting full-price margins delivered steady profit growth."
+        }
+      ]
+    },
+    {
+      "quarter": 8,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 3.8,
+        "inflationTrend": "up",
+        "interestRatePct": 4.5
+      },
+      "eventCard": {
+        "id": "ch5-q8-real-rate-hike",
+        "category": "Central Bank",
+        "headline": "INFLATION JUMPS TO 3.8%; CENTRAL BANK HIKES RATES TO 4.5%",
+        "summary": "Sticky energy and services costs prompted a sharp 0.75-point interest rate hike, lifting borrowing costs across the UK economy.",
+        "whyItMoved": "Separating signal from noise works both ways: ignore empty gossip, but respect genuine macro shifts that directly change borrowing costs.",
+        "recapLine": "Real hike to 4.5% hit Tech and Retail; Clyde rebounded on audited profits"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Everyday supermarket volumes held firm, though the surprise 0.75-point rate hike tugged shares mildly lower.",
+          "priceChangePct": -2.2,
+          "nextPE": 15,
+          "whyItMoved": "Even defensive staples can dip slightly during a sharp rate hike—far milder than high-beta tech or retail."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Weekday commuter fares held steady while discretionary leisure trips softened slightly.",
+          "priceChangePct": -1.8,
+          "nextPE": 15,
+          "whyItMoved": "Reasonable 15x valuation and commuter demand kept the pullback mild."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Audited annual profits jumped 15 percent and the board raised next quarter's dividend to £0.48.",
+          "priceChangePct": 11.4,
+          "nextDividend": 0.48,
+          "nextPE": 14,
+          "whyItMoved": "Audited profits and a dividend increase crushed last quarter's TV short-seller narrative—even in a bear quarter."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Essential hospital prescriptions grew 5 percent regardless of higher UK rates.",
+          "priceChangePct": 1.2,
+          "nextPE": 23,
+          "whyItMoved": "Patients do not postpone heart medicine when interest rates rise."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Higher 4.5 percent rates compressed 40x-P/E tech valuations across London despite steady telecoms pilot work.",
+          "priceChangePct": -14.5,
+          "nextPE": 33,
+          "whyItMoved": "When real rates jump, unprofitable or thin-margin tech shares still lose support fastest."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher mortgage costs genuinely trimmed weekend high-street spending.",
+          "priceChangePct": -7.4,
+          "nextPE": 13,
+          "whyItMoved": "Unlike earlier weather chatter, higher mortgage rates directly pinch discretionary shoppers."
+        }
+      ]
+    },
+    {
+      "quarter": 9,
+      "marketMood": "bear",
+      "macro": {
+        "inflationPct": 4.1,
+        "inflationTrend": "up",
+        "interestRatePct": 4.75
+      },
+      "eventCard": {
+        "id": "ch5-q9-recession-tv-gloom",
+        "category": "Economy",
+        "headline": "RATES HIT 4.75% AS TELEVISION PUNDITS PREDICT FIVE-YEAR FREEZE",
+        "summary": "A further quarter-point hike to 4.75 percent sparked gloomy financial television broadcasts warning of a prolonged domestic slump.",
+        "whyItMoved": "During genuine downturns, media pessimism often overshoots reality—dragging down healthy, low-P/E businesses alongside weak ones.",
+        "recapLine": "4.75% rates and gloomy forecasts weighed on Rail, Retail, and Tech"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket volumes climbed 2.3 percent and the board lifted next quarter's dividend to £0.29 despite gloomy broad selling.",
+          "priceChangePct": -1.2,
+          "nextDividend": 0.29,
+          "nextPE": 15,
+          "whyItMoved": "Broad market gloom nudged shares down slightly, while raising the dividend signalled underlying strength."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Broad domestic gloom pulled shares down 3.6 percent even though trains ran 87 percent full.",
+          "priceChangePct": -3.6,
+          "nextPE": 14,
+          "whyItMoved": "Market mood briefly discounted a healthy business down to 14x P/E."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Higher £0.48 dividend paid; grid contract deliveries ran right on schedule.",
+          "priceChangePct": -1.6,
+          "nextPE": 13,
+          "whyItMoved": "General market caution nudged Clyde slightly lower despite an untouched backlog."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "European clinic orders stayed firm; £0.34 dividend confirmed.",
+          "priceChangePct": 0.8,
+          "nextPE": 23,
+          "whyItMoved": "Real medical demand ignored television pessimism."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Signed a second paid telecoms client; shares still slipped under 4.75 percent rate pressure.",
+          "priceChangePct": -5.2,
+          "nextPE": 30,
+          "whyItMoved": "Valuation cooled to 30x even as real commercial revenue slowly built."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Cautious household spending trimmed high-street sales 3 percent, though online remained profitable.",
+          "priceChangePct": -4.6,
+          "nextPE": 12,
+          "whyItMoved": "Higher rates continued pinching discretionary retail, pulling P/E down to 12x."
+        }
+      ]
+    },
+    {
+      "quarter": 10,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 3.4,
+        "inflationTrend": "down",
+        "interestRatePct": 4.75
+      },
+      "eventCard": {
+        "id": "ch5-q10-quiet-disinflation",
+        "category": "Economy",
+        "headline": "INFLATION COOLS TO 3.4% IN QUIET TRADING QUARTER",
+        "summary": "With few dramatic front-page stories, annual inflation eased 0.7 points while central bankers held rates steady at 4.75 percent.",
+        "whyItMoved": "Some of the most useful macro signals arrive quietly on the inflation dial without loud headlines.",
+        "recapLine": "Quiet inflation drop steadied markets across Rail, Industrials, and Retail"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Higher £0.29 dividend paid; lower fuel costs gently widened bakery margins.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Easing inflation gave steady staples a calm lift."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Quarterly ridership beat forecasts by 3 percent; shares rebounded cleanly.",
+          "priceChangePct": 4.2,
+          "nextPE": 15,
+          "whyItMoved": "Hard ridership numbers erased last quarter's gloom-driven dip."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Operating profit rose 9 percent on full factory schedules.",
+          "priceChangePct": 3.8,
+          "nextPE": 14,
+          "whyItMoved": "Real execution drew buyers back quickly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Board raises next quarter's dividend to £0.38 on growing European sales.",
+          "priceChangePct": 3.4,
+          "nextDividend": 0.38,
+          "nextPE": 23,
+          "whyItMoved": "Rising cash payouts confirmed durable earnings strength."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Reported its first break-even quarter on recurring encryption software.",
+          "priceChangePct": 4.8,
+          "nextPE": 29,
+          "whyItMoved": "Stopping cash burn at 29x P/E was a far healthier milestone than earlier viral spikes."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Leaner store estate protected margins despite flat footfall.",
+          "priceChangePct": 3.2,
+          "nextPE": 12,
+          "whyItMoved": "Disciplined costs and easing inflation began lifting oversold retail shares."
+        }
+      ]
+    },
+    {
+      "quarter": 11,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.7,
+        "inflationTrend": "down",
+        "interestRatePct": 4.25
+      },
+      "eventCard": {
+        "id": "ch5-q11-rate-cut",
+        "category": "Central Bank",
+        "headline": "CENTRAL BANK CUTS RATES TO 4.25% AS INFLATION FALLS TO 2.7%",
+        "summary": "Cooling price data allowed policymakers to trim borrowing costs half a point, lifting fairly valued UK shares.",
+        "whyItMoved": "Staying invested through dull and gloomy quarters ensures you hold quality businesses when genuine macro tailwinds arrive.",
+        "recapLine": "Cut to 4.25% lifted Industrials, Retail, Rail, and Healthcare"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady supermarket demand and lower packaging bills lifted profits 4 percent.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Reliable compounding continued without fanfare."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Cheaper financing lowered rolling-stock lease costs; ridership stayed strong.",
+          "priceChangePct": 3.4,
+          "nextPE": 15,
+          "whyItMoved": "Lower rates plus steady commuter demand lifted Albion cleanly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Cheaper credit encouraged European utilities to accelerate turbine orders.",
+          "priceChangePct": 4.8,
+          "nextPE": 14,
+          "whyItMoved": "Lower rates directly boosted customer capital spending—a real demand signal."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Higher £0.38 dividend paid alongside 6 percent clinic growth.",
+          "priceChangePct": 3.2,
+          "nextPE": 23,
+          "whyItMoved": "Consistent healthcare earnings compounded smoothly."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Third commercial telecoms client signed; modest quarterly profit reported.",
+          "priceChangePct": 5.4,
+          "nextPE": 28,
+          "whyItMoved": "Real paying customers at 28x P/E drove grounded gains."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Lower mortgage rates lifted autumn store and web sales 7 percent.",
+          "priceChangePct": 5.8,
+          "nextPE": 13,
+          "whyItMoved": "Real rate relief brought shoppers back to a leaner retailer."
+        }
+      ]
+    },
+    {
+      "quarter": 12,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.4,
+        "inflationTrend": "down",
+        "interestRatePct": 4.0
+      },
+      "eventCard": {
+        "id": "ch5-q12-quiet-quarter",
+        "category": "Market Desk",
+        "headline": "CALM QUARTER SEES LOW TRADING VOLUMES AND STEADY EARNINGS",
+        "summary": "A tidy quarter-point cut to 4.0 percent and few dramatic stories left impatient traders bored while dividends landed on schedule.",
+        "whyItMoved": "Boredom is an underrated behavioural trap—over-trading during quiet quarters rarely beats letting solid businesses compound.",
+        "recapLine": "Quiet quarter rewarded patience as steady profits and dividends landed"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Calm supermarket volumes and £0.29 dividend delivered another steady quarter.",
+          "priceChangePct": 1.5,
+          "nextPE": 16,
+          "whyItMoved": "Consistency added value without needing a single headline."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Routine commuter quarter with £0.56 dividend paid on schedule.",
+          "priceChangePct": 2.0,
+          "nextPE": 15,
+          "whyItMoved": "Dividends and steady fares did the quiet work."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Factory shipments ran on plan; operating margin held at 16 percent.",
+          "priceChangePct": 2.4,
+          "nextPE": 14,
+          "whyItMoved": "Quiet industrial execution compounded cleanly."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady European hospital orders kept profits advancing 6 percent.",
+          "priceChangePct": 2.6,
+          "nextPE": 23,
+          "whyItMoved": "Predictable healthcare growth needed no drama."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Recurring encryption software revenue grew 12 percent with minimal media coverage.",
+          "priceChangePct": 3.8,
+          "nextPE": 27,
+          "whyItMoved": "Quiet, profitable growth proved far sturdier than Year 1's viral buzz."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Online loyalty members hit a record high; margins held firm.",
+          "priceChangePct": 2.6,
+          "nextPE": 13,
+          "whyItMoved": "Repeat customer growth is a durable retail signal."
+        }
+      ]
+    },
+    {
+      "quarter": 13,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch5-q13-spring-advance",
+        "category": "Corporate Earnings",
+        "headline": "RATES TRIMMED TO 3.75% AS CORPORATE GUIDANCE IMPROVES",
+        "summary": "Cooling inflation and a further rate cut lifted broad UK equities on healthy spring profit updates.",
+        "whyItMoved": "Combining low inflation, sensible valuations, and rising dividends drives smooth multi-year compounding.",
+        "recapLine": "Cut to 3.75% and strong guidance lifted all six companies"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady grocery growth and calm costs delivered another tidy quarter.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Dependable staples compounded right alongside the wider market."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Strong commuter numbers prompt a dividend lift to £0.60 next quarter.",
+          "priceChangePct": 3.2,
+          "nextDividend": 0.6,
+          "nextPE": 15,
+          "whyItMoved": "Growing dividends plus lower rates lifted Albion smoothly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "European clean-grid contracts lifted annual profit guidance by 10 percent.",
+          "priceChangePct": 4.4,
+          "nextPE": 14,
+          "whyItMoved": "Raising guidance on contracted work is a rock-solid fundamental signal."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Expanded hospital distribution into three additional European countries.",
+          "priceChangePct": 4.0,
+          "nextPE": 23,
+          "whyItMoved": "Geographic expansion boosted earnings without stretching P/E."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Operating profit rose 14 percent on four paying enterprise clients.",
+          "priceChangePct": 4.6,
+          "nextPE": 26,
+          "whyItMoved": "Real earnings continued rebuilding value slowly from the Year 1–2 crash."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Board raises next quarter's dividend to £0.36 on strong digital profitability.",
+          "priceChangePct": 4.0,
+          "nextDividend": 0.36,
+          "nextPE": 14,
+          "whyItMoved": "Growing cash payouts confirmed Mayfair's durable comeback."
+        }
+      ]
+    },
+    {
+      "quarter": 14,
+      "marketMood": "neutral",
+      "macro": {
+        "inflationPct": 2.3,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.75
+      },
+      "eventCard": {
+        "id": "ch5-q14-weekend-crash-columns",
+        "category": "Market Desk",
+        "headline": "SUNDAY COMMENTATORS WARN OF IMPENDING MARKET CRASH",
+        "summary": "High-profile weekend newspaper columns predicted a severe autumn market drop, sparking brief Monday morning nerves.",
+        "whyItMoved": "Fear sells newspapers in every cycle—checking the macro dials (2.3 percent inflation) and company profits quickly showed nothing fundamental had broken.",
+        "recapLine": "Gloomy weekend columns caused only a minor ripple against healthy profits"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Supermarket checkout volumes rose 2.0 percent regardless of weekend commentary.",
+          "priceChangePct": 1.4,
+          "nextPE": 16,
+          "whyItMoved": "Real customer habits beat dramatic newspaper covers."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Higher £0.60 dividend paid on schedule; commuter trains remained busy.",
+          "priceChangePct": 1.2,
+          "nextPE": 15,
+          "whyItMoved": "Hard cash dividends kept investors calm."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Full order book and £0.48 payout kept shares steady.",
+          "priceChangePct": 1.6,
+          "nextPE": 14,
+          "whyItMoved": "Contracted revenue ignored speculative crash talk."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Steady hospital demand and £0.38 dividend delivered a calm gain.",
+          "priceChangePct": 1.8,
+          "nextPE": 23,
+          "whyItMoved": "Essential healthcare demand paid no attention to weekend chatter."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Brief Monday selling trimmed shares 2.4 percent before volumes normalised.",
+          "priceChangePct": -2.4,
+          "nextPE": 25,
+          "whyItMoved": "Even a mild wobble showed how much calmer Vanguard is at 25x than at 78x."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Higher £0.36 dividend paid as early festive online orders started briskly.",
+          "priceChangePct": 1.2,
+          "nextPE": 14,
+          "whyItMoved": "Healthy actual orders outweighed gloomy media chatter."
+        }
+      ]
+    },
+    {
+      "quarter": 15,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.2,
+        "inflationTrend": "down",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q15-autumn-calm",
+        "category": "Central Bank",
+        "headline": "BASE RATE RETURNS TO 3.5% ON STEADY AUTUMN DATA",
+        "summary": "A quarter-point rate cut and crisp autumn results pushed London shares cleanly higher after last quarter's false alarm.",
+        "whyItMoved": "Ignoring unsupported crash predictions kept portfolios positioned for real earnings-driven gains.",
+        "recapLine": "Cut to 3.5% lifted broad shares after Year 4 Q2's false alarm faded"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Steady bakery and pantry margins delivered another quiet gain.",
+          "priceChangePct": 1.6,
+          "nextPE": 16,
+          "whyItMoved": "Predictable staples kept compounding smoothly."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Autumn regional ridership climbed 3 percent; £0.60 dividend well covered.",
+          "priceChangePct": 2.6,
+          "nextPE": 15,
+          "whyItMoved": "Consistent commuter cash flow lifted shares cleanly."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Strong grid-transformer deliveries lifted quarterly earnings 11 percent.",
+          "priceChangePct": 3.6,
+          "nextPE": 14,
+          "whyItMoved": "Real profit growth rewarded patient holders."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "International clinic demand lifted quarterly profit 7 percent.",
+          "priceChangePct": 3.0,
+          "nextPE": 23,
+          "whyItMoved": "Steady healthcare compounding carried right on."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Signed a fifth enterprise security client; operating profit rose 12 percent.",
+          "priceChangePct": 4.2,
+          "nextPE": 25,
+          "whyItMoved": "Grounded profits kept slowly repairing earlier bubble losses."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Strong full-price autumn fashion sales lifted margins cleanly.",
+          "priceChangePct": 3.0,
+          "nextPE": 14,
+          "whyItMoved": "Leaner stores and brisk web sales continued paying off."
+        }
+      ]
+    },
+    {
+      "quarter": 16,
+      "marketMood": "bull",
+      "macro": {
+        "inflationPct": 2.1,
+        "inflationTrend": "flat",
+        "interestRatePct": 3.5
+      },
+      "eventCard": {
+        "id": "ch5-q16-year-end-review",
+        "category": "Year-End Review",
+        "headline": "FOUR-YEAR LEDGER CLOSES: HARD NUMBERS OUTLAST LOUD HEADLINES",
+        "summary": "Across viral tech buzz, unverified drug scares, TV short-sellers, weekend doom columns, and a real 4.75 percent rate cycle, checking the fundamentals carried the day.",
+        "whyItMoved": "In real markets, nobody labels a headline 'Noise' or 'Signal' for you. Checking P/E multiples, audited contracts, cash dividends, and macro dials lets you stay calm when crowds cheer or panic.",
+        "recapLine": "Year 4 closed, rewarding fundamental checks over media hype and panic"
+      },
+      "companyReports": [
+        {
+          "companyId": "thames-foods",
+          "previewReport": "Sixteenth uninterrupted dividend wraps up four calm years of steady compounding.",
+          "priceChangePct": 1.8,
+          "nextPE": 16,
+          "whyItMoved": "Boring, reliable cash flow quietly beat dramatic headlines."
+        },
+        {
+          "companyId": "albion-rail",
+          "previewReport": "Record festive ridership and £0.60 payout cap four resilient years.",
+          "priceChangePct": 2.4,
+          "nextPE": 15,
+          "whyItMoved": "Focusing on ticket revenue instead of minor press grumbles paid off."
+        },
+        {
+          "companyId": "clyde-industrials",
+          "previewReport": "Strong year-end deliveries and £0.48 dividend cap Clyde's triumph over TV critics.",
+          "priceChangePct": 3.4,
+          "nextPE": 14,
+          "whyItMoved": "Audited profits and rising dividends proved far louder than television commentators."
+        },
+        {
+          "companyId": "kestrel-pharma",
+          "previewReport": "Strong global prescriptions close four years far above the Year 1 Q2 rumour dip.",
+          "priceChangePct": 3.0,
+          "nextPE": 23,
+          "whyItMoved": "Holding calm through an unverified safety scare turned panic into lasting profit."
+        },
+        {
+          "companyId": "vanguard-quantum",
+          "previewReport": "Now modestly profitable at 25x P/E—yet still finishes well below its £68 opening price after Year 1's 78x hype.",
+          "priceChangePct": 3.2,
+          "nextPE": 25,
+          "whyItMoved": "Vanguard proved why chasing viral buzz and uncommitted press releases at 70x+ P/E leaves lasting scars."
+        },
+        {
+          "companyId": "mayfair-retail",
+          "previewReport": "Festive digital and flagship sales close a disciplined retail turnaround.",
+          "priceChangePct": 2.8,
+          "nextPE": 14,
+          "whyItMoved": "Reading past scary 'store closure' headlines to real margin improvement rewarded patient investors."
+        }
+      ]
+    }
+  ]
+}
