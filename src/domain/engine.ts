@@ -42,6 +42,8 @@ export interface CompanyMoverRecap {
   priceChangePct: number;
   dividendPaid: number;
   sharesHeld: number;
+  pricePnl?: number;
+  totalPnl?: number;
   whyItMoved: string;
 }
 
@@ -81,7 +83,9 @@ export interface GameRunState {
   payCashInterest: boolean;
   cash: number;
   holdings: Record<string, number>;
+  avgCostBasis: Record<string, number>;
   prices: Record<string, number>;
+  priceHistory: Record<string, number[]>;
   lastChangePct: Record<string, number | null>;
   dividends: Record<string, number>;
   peRatios: Record<string, number | undefined>;
@@ -107,6 +111,8 @@ export interface PortfolioSummary {
   reservedCash: number;
   availableCash: number;
   holdingsValue: number;
+  projectedHoldingsValue: number;
+  pendingFees: number;
   totalValue: number;
   indexBenchmarkValue: number;
   portfolioTotalReturnPct: number;
@@ -116,16 +122,30 @@ export interface PortfolioSummary {
   indexMaxDrawdownPct: number;
 }
 
+export interface SectorAllocation {
+  label: string;
+  isCash: boolean;
+  value: number;
+  weightPct: number;
+}
+
 export interface CompanyBoardView {
   id: string;
   name: string;
   sector: string;
   price: number;
+  priceHistory: number[];
   lastChangePct: number | null;
   quarterlyDividend: number;
+  annualDividendYieldPct: number;
   peRatio?: number;
   reportText: string;
   sharesOwned: number;
+  positionValue: number;
+  portfolioWeightPct: number;
+  avgCostBasis: number | null;
+  unrealizedPnl: number | null;
+  unrealizedPnlPct: number | null;
   queuedOrder?: QueuedOrder;
 }
 
@@ -153,7 +173,9 @@ export function createInitialRunState(
   nowIso: string = new Date().toISOString(),
 ): GameRunState {
   const holdings: Record<string, number> = {};
+  const avgCostBasis: Record<string, number> = {};
   const prices: Record<string, number> = {};
+  const priceHistory: Record<string, number[]> = {};
   const lastChangePct: Record<string, number | null> = {};
   const dividends: Record<string, number> = {};
   const peRatios: Record<string, number | undefined> = {};
@@ -163,8 +185,11 @@ export function createInitialRunState(
   const allocationPerCompany = startingCash / pack.companies.length;
 
   for (const company of pack.companies) {
+    const initialPrice = roundMoney(company.initialPrice);
     holdings[company.id] = 0;
-    prices[company.id] = roundMoney(company.initialPrice);
+    avgCostBasis[company.id] = 0;
+    prices[company.id] = initialPrice;
+    priceHistory[company.id] = [initialPrice];
     lastChangePct[company.id] = null;
     dividends[company.id] = roundMoney(company.quarterlyDividend);
     peRatios[company.id] = company.initialPE;
@@ -185,7 +210,9 @@ export function createInitialRunState(
     payCashInterest: pack.rules.payCashInterest ?? false,
     cash: startingCash,
     holdings,
+    avgCostBasis,
     prices,
+    priceHistory,
     lastChangePct,
     dividends,
     peRatios,
@@ -426,10 +453,51 @@ export function computeIndexValue(state: GameRunState): number {
   return roundMoney(state.indexBenchmark.cash + equityValue);
 }
 
+export function computeProjectedHoldings(
+  state: GameRunState,
+): Record<string, number> {
+  const projected: Record<string, number> = { ...state.holdings };
+  for (const order of state.queuedOrders) {
+    const current = projected[order.companyId] ?? 0;
+    if (order.side === 'buy') {
+      projected[order.companyId] = current + order.quantity;
+    } else {
+      projected[order.companyId] = Math.max(0, current - order.quantity);
+    }
+  }
+  return projected;
+}
+
+export function computeProjectedHoldingsValue(state: GameRunState): number {
+  const projected = computeProjectedHoldings(state);
+  let total = 0;
+  for (const [companyId, shares] of Object.entries(projected)) {
+    const price = state.prices[companyId] ?? 0;
+    total += shares * price;
+  }
+  return roundMoney(total);
+}
+
+export function getPendingOrderFees(state: GameRunState): number {
+  let totalFees = 0;
+  for (const order of state.queuedOrders) {
+    const { fee } = calculateOrderBreakdown(
+      state,
+      order.companyId,
+      order.side,
+      order.quantity,
+    );
+    totalFees = roundMoney(totalFees + fee);
+  }
+  return totalFees;
+}
+
 export function getPortfolioSummary(state: GameRunState): PortfolioSummary {
   const reservedCash = getReservedCash(state);
   const availableCash = getAvailableCash(state);
   const holdingsValue = computeHoldingsValue(state);
+  const projectedHoldingsValue = computeProjectedHoldingsValue(state);
+  const pendingFees = getPendingOrderFees(state);
   const totalValue = roundMoney(state.cash + holdingsValue);
   const indexBenchmarkValue = computeIndexValue(state);
 
@@ -451,6 +519,8 @@ export function getPortfolioSummary(state: GameRunState): PortfolioSummary {
     reservedCash,
     availableCash,
     holdingsValue,
+    projectedHoldingsValue,
+    pendingFees,
     totalValue,
     indexBenchmarkValue,
     portfolioTotalReturnPct,
@@ -459,6 +529,58 @@ export function getPortfolioSummary(state: GameRunState): PortfolioSummary {
     maxDrawdownPct: state.maxDrawdownPct ?? 0,
     indexMaxDrawdownPct: state.indexMaxDrawdownPct ?? 0,
   };
+}
+
+export function getSectorAllocations(
+  state: GameRunState,
+  pack: ChapterPack,
+  includeQueued = true,
+): SectorAllocation[] {
+  const holdings = includeQueued
+    ? computeProjectedHoldings(state)
+    : state.holdings;
+  const cashValue = includeQueued
+    ? getAvailableCash(state)
+    : roundMoney(state.cash);
+
+  const valueBySector = new Map<string, number>();
+  let totalEquity = 0;
+
+  for (const company of pack.companies) {
+    const shares = holdings[company.id] ?? 0;
+    if (shares <= 0) continue;
+    const price = state.prices[company.id] ?? company.initialPrice;
+    const val = roundMoney(shares * price);
+    if (val <= 0) continue;
+    totalEquity = roundMoney(totalEquity + val);
+    valueBySector.set(
+      company.sector,
+      roundMoney((valueBySector.get(company.sector) ?? 0) + val),
+    );
+  }
+
+  const denominator = roundMoney(totalEquity + cashValue);
+  if (denominator <= 0) return [];
+
+  const sectors: SectorAllocation[] = Array.from(valueBySector.entries())
+    .map(([sector, value]) => ({
+      label: sector,
+      isCash: false,
+      value,
+      weightPct: roundPct((value / denominator) * 100),
+    }))
+    .sort((a, b) => b.value - a.value);
+
+  if (cashValue > 0.005) {
+    sectors.push({
+      label: 'Cash',
+      isCash: true,
+      value: cashValue,
+      weightPct: roundPct((cashValue / denominator) * 100),
+    });
+  }
+
+  return sectors;
 }
 
 export function getBoardCompanies(
@@ -475,21 +597,60 @@ export function getBoardCompanies(
   const orderByCompany = new Map(
     state.queuedOrders.map((o) => [o.companyId, o]),
   );
+  const totalPortfolioValue = roundMoney(state.cash + computeHoldingsValue(state));
 
-  return pack.companies.map((company) => ({
-    id: company.id,
-    name: company.name,
-    sector: company.sector,
-    price: state.prices[company.id] ?? company.initialPrice,
-    lastChangePct: state.lastChangePct[company.id] ?? null,
-    quarterlyDividend:
-      state.dividends[company.id] ?? company.quarterlyDividend,
-    peRatio: state.peRatios[company.id],
-    reportText:
-      reportByCompany.get(company.id)?.previewReport ?? company.summary,
-    sharesOwned: state.holdings[company.id] ?? 0,
-    queuedOrder: orderByCompany.get(company.id),
-  }));
+  return pack.companies.map((company) => {
+    const price = state.prices[company.id] ?? company.initialPrice;
+    const quarterlyDividend =
+      state.dividends[company.id] ?? company.quarterlyDividend;
+    const sharesOwned = state.holdings[company.id] ?? 0;
+    const positionValue = roundMoney(sharesOwned * price);
+    const portfolioWeightPct =
+      totalPortfolioValue > 0 && positionValue > 0
+        ? roundPct((positionValue / totalPortfolioValue) * 100)
+        : 0;
+    const annualDividendYieldPct =
+      price > 0 && quarterlyDividend > 0
+        ? roundPct(((quarterlyDividend * 4) / price) * 100)
+        : 0;
+
+    const rawAvgCost = state.avgCostBasis?.[company.id] ?? 0;
+    const hasCostBasis = sharesOwned > 0 && rawAvgCost > 0;
+    const avgCostBasis = hasCostBasis ? roundMoney(rawAvgCost) : null;
+    const unrealizedPnl = hasCostBasis
+      ? roundMoney((price - rawAvgCost) * sharesOwned)
+      : null;
+    const unrealizedPnlPct = hasCostBasis
+      ? roundPct(((price - rawAvgCost) / rawAvgCost) * 100)
+      : null;
+
+    const storedHistory = state.priceHistory?.[company.id];
+    const priceHistory =
+      Array.isArray(storedHistory) && storedHistory.length > 0
+        ? storedHistory
+        : [roundMoney(price)];
+
+    return {
+      id: company.id,
+      name: company.name,
+      sector: company.sector,
+      price,
+      priceHistory,
+      lastChangePct: state.lastChangePct[company.id] ?? null,
+      quarterlyDividend,
+      annualDividendYieldPct,
+      peRatio: state.peRatios[company.id],
+      reportText:
+        reportByCompany.get(company.id)?.previewReport ?? company.summary,
+      sharesOwned,
+      positionValue,
+      portfolioWeightPct,
+      avgCostBasis,
+      unrealizedPnl,
+      unrealizedPnlPct,
+      queuedOrder: orderByCompany.get(company.id),
+    };
+  });
 }
 
 export function setQueuedOrder(
@@ -619,6 +780,9 @@ export function resolveQuarter(
   // 1. Execute queued orders (sells first, then buys)
   let nextCash = state.cash;
   const nextHoldings: Record<string, number> = { ...state.holdings };
+  const nextAvgCostBasis: Record<string, number> = {
+    ...(state.avgCostBasis ?? {}),
+  };
   const executedOrders: ExecutedOrder[] = [];
   let totalFeesPaid = 0;
 
@@ -643,7 +807,11 @@ export function resolveQuarter(
       const grossProceeds = roundMoney(execQty * price);
       const fee = computeOrderFee(grossProceeds, sellFeeBps);
       const netProceeds = roundMoney(Math.max(0, grossProceeds - fee));
-      nextHoldings[order.companyId] = owned - execQty;
+      const remainingShares = owned - execQty;
+      nextHoldings[order.companyId] = remainingShares;
+      if (remainingShares <= 0) {
+        nextAvgCostBasis[order.companyId] = 0;
+      }
       nextCash = roundMoney(nextCash + netProceeds);
       totalFeesPaid = roundMoney(totalFeesPaid + fee);
       executedOrders.push({
@@ -660,8 +828,14 @@ export function resolveQuarter(
       const fee = computeOrderFee(grossCost, buyFeeBps);
       const netCost = roundMoney(grossCost + fee);
       if (netCost > nextCash + 1e-9) continue;
-      nextHoldings[order.companyId] =
-        (nextHoldings[order.companyId] ?? 0) + order.quantity;
+      const prevShares = nextHoldings[order.companyId] ?? 0;
+      const prevAvg = nextAvgCostBasis[order.companyId] ?? 0;
+      const newShares = prevShares + order.quantity;
+      nextHoldings[order.companyId] = newShares;
+      nextAvgCostBasis[order.companyId] =
+        newShares > 0
+          ? roundMoney((prevShares * prevAvg + netCost) / newShares)
+          : 0;
       nextCash = roundMoney(nextCash - netCost);
       totalFeesPaid = roundMoney(totalFeesPaid + fee);
       executedOrders.push({
@@ -706,6 +880,14 @@ export function resolveQuarter(
 
   // 4. Apply share price movements & next quarter metrics (with dynamic P/E scaling)
   const nextPrices: Record<string, number> = { ...state.prices };
+  const nextPriceHistory: Record<string, number[]> = {};
+  for (const company of pack.companies) {
+    const existing = state.priceHistory?.[company.id];
+    nextPriceHistory[company.id] =
+      Array.isArray(existing) && existing.length > 0
+        ? [...existing]
+        : [roundMoney(state.prices[company.id] ?? company.initialPrice)];
+  }
   const nextLastChangePct: Record<string, number | null> = {
     ...state.lastChangePct,
   };
@@ -733,6 +915,7 @@ export function resolveQuarter(
         : report.priceChangePct;
 
     nextPrices[report.companyId] = newPrice;
+    nextPriceHistory[report.companyId]!.push(newPrice);
     nextLastChangePct[report.companyId] = effectiveChangePct;
     if (report.nextDividend !== undefined) {
       nextDividends[report.companyId] = roundMoney(report.nextDividend);
@@ -749,6 +932,11 @@ export function resolveQuarter(
       nextPeRatios[report.companyId] = Math.min(500, Math.max(1, scaledPE));
     }
 
+    const sharesHeld = nextHoldings[company.id] ?? 0;
+    const dividendPaid = dividendPaidByCompany[company.id] ?? 0;
+    const pricePnl = roundMoney((newPrice - previousPrice) * sharesHeld);
+    const totalPnl = roundMoney(pricePnl + dividendPaid);
+
     companyMovers.push({
       companyId: company.id,
       companyName: company.name,
@@ -756,8 +944,10 @@ export function resolveQuarter(
       previousPrice,
       newPrice,
       priceChangePct: effectiveChangePct,
-      dividendPaid: dividendPaidByCompany[company.id] ?? 0,
-      sharesHeld: nextHoldings[company.id] ?? 0,
+      dividendPaid,
+      sharesHeld,
+      pricePnl,
+      totalPnl,
       whyItMoved: report.whyItMoved,
     });
   }
@@ -766,6 +956,9 @@ export function resolveQuarter(
   for (const company of pack.companies) {
     if (!reportedCompanyIds.has(company.id)) {
       nextLastChangePct[company.id] = 0;
+      nextPriceHistory[company.id]!.push(
+        nextPrices[company.id] ?? company.initialPrice,
+      );
     }
   }
 
@@ -879,7 +1072,9 @@ export function resolveQuarter(
     currentQuarter: targetQuarter,
     cash: nextCash,
     holdings: nextHoldings,
+    avgCostBasis: nextAvgCostBasis,
     prices: nextPrices,
+    priceHistory: nextPriceHistory,
     lastChangePct: nextLastChangePct,
     dividends: nextDividends,
     peRatios: nextPeRatios,

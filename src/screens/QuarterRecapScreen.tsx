@@ -8,11 +8,13 @@ import {
 } from 'lucide-react';
 import {
   getPortfolioSummary,
+  roundMoney,
   type QuarterRecap,
 } from '../domain/engine';
 import {
   formatMoney,
   formatQuarterLabel,
+  formatShares,
   formatSignedMoney,
   formatSignedPct,
   formatWholeMoney,
@@ -203,6 +205,71 @@ export function QuarterRecapScreen({
           </article>
         </section>
 
+        {/* Executed Trade Confirmations */}
+        {recap.executedOrders.length > 0 && (
+          <section
+            aria-labelledby="executed-trades-heading"
+            className="flex flex-col gap-gutter-sm"
+          >
+            <div className="flex items-baseline justify-between gap-gutter-sm">
+              <h2
+                id="executed-trades-heading"
+                className="font-headline text-headline-sm text-on-surface"
+              >
+                Executed Trades
+              </h2>
+              <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                {recap.executedOrders.length}{' '}
+                {recap.executedOrders.length === 1 ? 'fill' : 'fills'}
+              </span>
+            </div>
+
+            <article className="bg-surface-card border border-outline rounded-md divide-y divide-outline">
+              {recap.executedOrders.map((order, idx) => {
+                const isBuy = order.side === 'buy';
+                const signedCash = isBuy ? -order.totalAmount : order.totalAmount;
+                return (
+                  <div
+                    key={`${order.companyId}-${order.side}-${idx}`}
+                    className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div className="flex flex-col gap-gutter-xs min-w-0">
+                      <div className="flex items-center gap-gutter-sm min-w-0">
+                        <span
+                          className={`shrink-0 px-gutter-sm py-0.5 rounded-full font-label text-label-sm uppercase ${
+                            isBuy
+                              ? 'bg-primary-container text-on-primary-container'
+                              : 'bg-error-container text-on-error-container'
+                          }`}
+                        >
+                          {isBuy ? 'Buy' : 'Sell'}
+                        </span>
+                        <span className="font-headline text-headline-sm text-on-surface truncate">
+                          {order.companyName}
+                        </span>
+                      </div>
+                      <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                        {formatShares(order.quantity)} @{' '}
+                        {formatMoney(order.executionPrice, currency)}
+                        {order.fee > 0 &&
+                          ` · Fee ${formatMoney(order.fee, currency)}`}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`font-mono text-mono-md tabular-nums shrink-0 ${
+                        isBuy ? 'text-on-surface' : 'text-primary'
+                      }`}
+                    >
+                      {formatSignedMoney(signedCash, currency, 2)}
+                    </span>
+                  </div>
+                );
+              })}
+            </article>
+          </section>
+        )}
+
         {/* Chapter Completed Banner (Final Quarter Only) */}
         {isCompleted && (
           <section aria-labelledby="chapter-complete-heading">
@@ -312,11 +379,26 @@ export function QuarterRecapScreen({
               const isExpanded = Boolean(expandedIds[mover.companyId]);
               const isGain = mover.priceChangePct >= 0;
               const panelId = `lesson-${mover.companyId}`;
+              const isHeld = mover.sharesHeld > 0;
+              const pricePnl =
+                mover.pricePnl ??
+                roundMoney(
+                  (mover.newPrice - mover.previousPrice) * mover.sharesHeld,
+                );
+              const totalPnl =
+                mover.totalPnl ?? roundMoney(pricePnl + mover.dividendPaid);
+              const totalPnlDecimals = Math.abs(totalPnl % 1) < 0.005 ? 0 : 2;
 
               return (
                 <article
                   key={mover.companyId}
-                  className="bg-surface-card border border-outline rounded-md overflow-hidden"
+                  className={`bg-surface-card border border-outline rounded-md overflow-hidden ${
+                    isHeld
+                      ? totalPnl >= 0
+                        ? 'border-l-4 border-l-primary'
+                        : 'border-l-4 border-l-error'
+                      : ''
+                  }`}
                 >
                   <button
                     type="button"
@@ -325,17 +407,42 @@ export function QuarterRecapScreen({
                     onClick={() => toggleLesson(mover.companyId)}
                     className="w-full min-h-11 p-gutter-lg flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle transition-colors duration-120 ease-state-change"
                   >
-                    <div className="flex flex-wrap items-center gap-gutter-sm">
-                      <h3 className="font-headline text-headline-sm text-on-surface">
-                        {mover.companyName}
-                      </h3>
-                      <span
-                        className={`font-mono text-mono-md tabular-nums ${
-                          isGain ? 'text-primary' : 'text-error'
-                        }`}
-                      >
-                        {formatSignedPct(mover.priceChangePct)}
-                      </span>
+                    <div className="flex flex-col gap-gutter-xs min-w-0">
+                      <div className="flex flex-wrap items-center gap-gutter-sm">
+                        <h3 className="font-headline text-headline-sm text-on-surface">
+                          {mover.companyName}
+                        </h3>
+                        <span
+                          className={`font-mono text-mono-md tabular-nums ${
+                            isGain ? 'text-primary' : 'text-error'
+                          }`}
+                        >
+                          {formatSignedPct(mover.priceChangePct)}
+                        </span>
+                      </div>
+                      {isHeld && (
+                        <div className="flex flex-wrap items-center gap-gutter-sm">
+                          <span className="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted tabular-nums">
+                            Held · {formatShares(mover.sharesHeld)}
+                          </span>
+                          <span
+                            className={`font-mono text-mono-sm tabular-nums ${
+                              totalPnl > 0
+                                ? 'text-primary'
+                                : totalPnl < 0
+                                  ? 'text-error'
+                                  : 'text-on-surface-muted'
+                            }`}
+                          >
+                            Your P&amp;L:{' '}
+                            {formatSignedMoney(
+                              totalPnl,
+                              currency,
+                              totalPnlDecimals,
+                            )}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     {isExpanded ? (
                       <ChevronUp
@@ -358,11 +465,21 @@ export function QuarterRecapScreen({
                       <p className="font-body text-body-md text-on-surface text-pretty">
                         {mover.whyItMoved}
                       </p>
-                      <div className="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs font-mono text-mono-sm text-on-surface-muted tabular-nums">
                         <span>
                           {formatMoney(mover.previousPrice, currency)} →{' '}
                           {formatMoney(mover.newPrice, currency)}
                         </span>
+                        {isHeld && (
+                          <span
+                            className={
+                              pricePnl >= 0 ? 'text-primary' : 'text-error'
+                            }
+                          >
+                            Price P&amp;L:{' '}
+                            {formatSignedMoney(pricePnl, currency, 2)}
+                          </span>
+                        )}
                         {mover.dividendPaid > 0 && (
                           <span className="text-secondary">
                             Dividend: +

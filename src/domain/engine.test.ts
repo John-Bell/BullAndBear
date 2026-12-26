@@ -6,8 +6,10 @@ import {
   computeIndexValue,
   createInitialRunState,
   getAvailableCash,
+  getBoardCompanies,
   getMaxBuyQuantity,
   getPortfolioSummary,
+  getSectorAllocations,
   removeQueuedOrder,
   resolveQuarter,
   roundMoney,
@@ -1223,5 +1225,106 @@ describe('market realism & balance mechanics', () => {
     const summary = getPortfolioSummary(state);
     expect(summary.maxDrawdownPct).toBeLessThan(0);
     expect(summary.totalValue).toBeLessThan(summary.indexBenchmarkValue);
+  });
+
+  it('tracks weighted-average cost basis, unrealized P&L, price history, dividend yield, projected holdings, and sector allocations', () => {
+    const pack = makeMiniPack();
+    // Alpha: £100, £5/qtr div (20% annual yield), +10% every quarter
+    // Beta: £50, £0 div, -20% every quarter
+    let state = createInitialRunState(pack, 'run-analytics');
+
+    // Opening Bell: priceHistory has initial prices only
+    expect(state.priceHistory['alpha-co']).toEqual([100]);
+    expect(state.priceHistory['beta-co']).toEqual([50]);
+
+    // Queue buy of 4 shares of Alpha (£400) -> summary reconciles Cash After Queue (£600) + Projected Holdings (£400) = £1,000
+    const buyQ0 = setQueuedOrder(state, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 4,
+    });
+    expect(buyQ0.ok).toBe(true);
+    if (!buyQ0.ok) return;
+    const summaryQueued = getPortfolioSummary(buyQ0.value);
+    expect(summaryQueued.availableCash).toBe(600);
+    expect(summaryQueued.projectedHoldingsValue).toBe(400);
+    expect(
+      roundMoney(
+        summaryQueued.availableCash + summaryQueued.projectedHoldingsValue,
+      ),
+    ).toBe(summaryQueued.totalValue);
+
+    const projectedSectors = getSectorAllocations(buyQ0.value, pack, true);
+    expect(projectedSectors).toEqual([
+      { label: 'Utilities', isCash: false, value: 400, weightPct: 40 },
+      { label: 'Cash', isCash: true, value: 600, weightPct: 60 },
+    ]);
+
+    // Resolve Q1: Alpha moves £100 -> £110, pays £20 dividend on 4 shares
+    const q1 = resolveQuarter(buyQ0.value, pack);
+    expect(q1.ok).toBe(true);
+    if (!q1.ok) return;
+    state = q1.value.state;
+
+    expect(state.priceHistory['alpha-co']).toEqual([100, 110]);
+    expect(state.avgCostBasis['alpha-co']).toBe(100);
+
+    // Mover P&L attribution: 4 shares * (£110 - £100) = +£40 pricePnl; +£20 dividend = +£60 totalPnl
+    const alphaMover = q1.value.recap.companyMovers.find(
+      (m) => m.companyId === 'alpha-co',
+    );
+    expect(alphaMover?.pricePnl).toBe(40);
+    expect(alphaMover?.totalPnl).toBe(60);
+
+    // Board view analytics
+    const boardQ1 = getBoardCompanies(state, pack);
+    const alphaView = boardQ1.find((c) => c.id === 'alpha-co')!;
+    expect(alphaView.avgCostBasis).toBe(100);
+    expect(alphaView.positionValue).toBe(440);
+    expect(alphaView.unrealizedPnl).toBe(40);
+    expect(alphaView.unrealizedPnlPct).toBe(10);
+    expect(alphaView.annualDividendYieldPct).toBe(18.2); // (£5 * 4) / £110 = 18.18% -> 18.2%
+
+    // Buy 4 more shares of Alpha at £110 -> weighted avg cost = (4*100 + 4*110) / 8 = £105
+    const buyMore = setQueuedOrder(state, {
+      companyId: 'alpha-co',
+      side: 'buy',
+      quantity: 4,
+    });
+    expect(buyMore.ok).toBe(true);
+    if (!buyMore.ok) return;
+    const q2 = resolveQuarter(buyMore.value, pack);
+    expect(q2.ok).toBe(true);
+    if (!q2.ok) return;
+    expect(q2.value.state.holdings['alpha-co']).toBe(8);
+    expect(q2.value.state.avgCostBasis['alpha-co']).toBe(105);
+    expect(q2.value.state.priceHistory['alpha-co']).toEqual([100, 110, 121]);
+
+    // Partial sell of 3 shares keeps avgCostBasis at £105; selling all resets to 0
+    const sellPartial = setQueuedOrder(q2.value.state, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 3,
+    });
+    expect(sellPartial.ok).toBe(true);
+    if (!sellPartial.ok) return;
+    const q3 = resolveQuarter(sellPartial.value, pack);
+    expect(q3.ok).toBe(true);
+    if (!q3.ok) return;
+    expect(q3.value.state.holdings['alpha-co']).toBe(5);
+    expect(q3.value.state.avgCostBasis['alpha-co']).toBe(105);
+
+    const sellAll = setQueuedOrder(q3.value.state, {
+      companyId: 'alpha-co',
+      side: 'sell',
+      quantity: 5,
+    });
+    expect(sellAll.ok).toBe(true);
+    if (!sellAll.ok) return;
+    const q4 = resolveQuarter(sellAll.value, pack);
+    expect(q4.ok).toBe(true);
+    if (!q4.ok) return;
+    expect(q4.value.state.holdings['alpha-co']).toBe(0);
+    expect(q4.value.state.avgCostBasis['alpha-co']).toBe(0);
   });
 });

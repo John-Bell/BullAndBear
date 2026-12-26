@@ -1,7 +1,14 @@
 import { Clock } from 'lucide-react';
 import type { CompanyBoardView } from '../domain/engine';
 import type { UiUnlocks } from '../domain/schema';
-import { formatMoney, formatShares, formatSignedPct } from '../domain/format';
+import {
+  formatMoney,
+  formatShares,
+  formatSignedMoney,
+  formatSignedPct,
+  formatWholeMoney,
+} from '../domain/format';
+import { PriceSparkline } from './PriceSparkline';
 
 interface CompanyCardProps {
   company: CompanyBoardView;
@@ -37,7 +44,8 @@ export function CompanyCard({
 
             {company.quarterlyDividend > 0 ? (
               <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline font-label text-label-sm tabular-nums">
-                {formatMoney(company.quarterlyDividend, currencySymbol)}/qtr
+                {formatMoney(company.quarterlyDividend, currencySymbol)}/qtr ·{' '}
+                {company.annualDividendYieldPct.toFixed(1)}%
               </span>
             ) : (
               <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-muted border border-outline font-label text-label-sm">
@@ -80,22 +88,27 @@ export function CompanyCard({
           </div>
         </div>
 
-        <div className="flex flex-col items-end shrink-0">
-          <span className="font-mono text-mono-lg text-on-surface tabular-nums">
-            {formatMoney(company.price, currencySymbol)}
-          </span>
-          {company.lastChangePct !== null ? (
-            <span
-              className={`font-mono text-mono-sm tabular-nums ${
-                isPositiveChange ? 'text-primary' : 'text-error'
-              }`}
-            >
-              {formatSignedPct(company.lastChangePct)}
+        <div className="flex flex-col items-end gap-gutter-xs shrink-0">
+          <div className="flex flex-col items-end">
+            <span className="font-mono text-mono-lg text-on-surface tabular-nums">
+              {formatMoney(company.price, currencySymbol)}
             </span>
-          ) : (
-            <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
-              Opening
-            </span>
+            {company.lastChangePct !== null ? (
+              <span
+                className={`font-mono text-mono-sm tabular-nums ${
+                  isPositiveChange ? 'text-primary' : 'text-error'
+                }`}
+              >
+                {formatSignedPct(company.lastChangePct)}
+              </span>
+            ) : (
+              <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                Opening
+              </span>
+            )}
+          </div>
+          {company.priceHistory.length >= 2 && (
+            <PriceSparkline prices={company.priceHistory} />
           )}
         </div>
       </header>
@@ -107,12 +120,53 @@ export function CompanyCard({
       </div>
 
       <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
-        <span className="font-body text-body-sm text-on-surface-muted">
-          You own:{' '}
-          <strong className="font-mono text-on-surface tabular-nums">
-            {formatShares(company.sharesOwned)}
-          </strong>
-        </span>
+        <div className="flex flex-col gap-gutter-xs min-w-0">
+          <span className="font-body text-body-sm text-on-surface-muted">
+            You own:{' '}
+            <strong className="font-mono text-on-surface tabular-nums">
+              {formatShares(company.sharesOwned)}
+            </strong>
+            {company.sharesOwned > 0 && (
+              <>
+                {' · '}
+                <span className="font-mono text-on-surface tabular-nums">
+                  {formatWholeMoney(company.positionValue, currencySymbol)}
+                </span>{' '}
+                <span className="font-mono tabular-nums">
+                  ({company.portfolioWeightPct.toFixed(1)}%)
+                </span>
+              </>
+            )}
+          </span>
+          {company.sharesOwned > 0 &&
+            company.avgCostBasis !== null &&
+            company.unrealizedPnl !== null &&
+            company.unrealizedPnlPct !== null && (
+              <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                Avg{' '}
+                <span className="font-mono text-on-surface">
+                  {formatMoney(company.avgCostBasis, currencySymbol)}
+                </span>
+                {' · '}
+                <span
+                  className={`font-mono ${
+                    company.unrealizedPnl > 0
+                      ? 'text-primary'
+                      : company.unrealizedPnl < 0
+                        ? 'text-error'
+                        : 'text-on-surface-muted'
+                  }`}
+                >
+                  {formatSignedMoney(
+                    Math.round(company.unrealizedPnl),
+                    currencySymbol,
+                    0,
+                  )}{' '}
+                  ({formatSignedPct(company.unrealizedPnlPct)})
+                </span>
+              </span>
+            )}
+        </div>
 
         <div className="flex items-center gap-gutter-sm">
           <button

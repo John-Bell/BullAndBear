@@ -42,6 +42,7 @@ export function App() {
     installValidatedPack,
     removeCustomPack,
     resetAllData,
+    showToast,
     dismissToast,
   } = useAppStore();
 
@@ -121,6 +122,11 @@ export function App() {
           isResolving={isResolvingQuarter}
           onBackToHub={goToHub}
           onOpenTrade={openTradeSheet}
+          onClearOrder={async (companyId) => {
+            const res = await clearCompanyOrder(companyId);
+            if (!res.ok) showToast(res.error);
+            return res;
+          }}
           onEndQuarter={endCurrentQuarter}
         />
       )}

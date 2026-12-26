@@ -5,8 +5,10 @@ import {
   getAvailableCash,
   getMaxBuyQuantity,
   getMaxSellQuantity,
+  getPortfolioSummary,
   getProjectedCash,
   roundMoney,
+  roundPct,
   type CompanyBoardView,
   type GameRunState,
   type TradeSide,
@@ -22,7 +24,47 @@ interface TradeSheetProps {
   onRemoveExisting: () => Promise<{ ok: true } | { ok: false; error: string }>;
 }
 
-const DIRECT_PRESETS = [1, 5, 10] as const;
+const BUY_PCT_PRESETS = [
+  { label: '10%', pct: 0.1 },
+  { label: '25%', pct: 0.25 },
+  { label: '50%', pct: 0.5 },
+] as const;
+
+const SELL_PCT_PRESETS = [
+  { label: '25%', pct: 0.25 },
+  { label: '50%', pct: 0.5 },
+  { label: '75%', pct: 0.75 },
+] as const;
+
+function computeBuyQtyForBudget(
+  runState: GameRunState,
+  companyId: string,
+  price: number,
+  budget: number,
+  maxQty: number,
+): number {
+  if (maxQty <= 0 || price <= 0 || budget <= 0) return 0;
+  const buyFeeBps = Math.max(0, runState.buyFeeBps ?? 0);
+  let qty = Math.floor(
+    (budget + 1e-9) / (price * (1 + buyFeeBps / 10_000)),
+  );
+  qty = Math.min(qty, maxQty);
+  while (
+    qty > 0 &&
+    calculateOrderBreakdown(runState, companyId, 'buy', qty).netTotal >
+      budget + 1e-9
+  ) {
+    qty -= 1;
+  }
+  while (
+    qty < maxQty &&
+    calculateOrderBreakdown(runState, companyId, 'buy', qty + 1).netTotal <=
+      budget + 1e-9
+  ) {
+    qty += 1;
+  }
+  return Math.max(0, Math.min(qty, maxQty));
+}
 
 export function TradeSheet({
   company,
@@ -40,18 +82,38 @@ export function TradeSheet({
   const maxQty = isBuy
     ? getMaxBuyQuantity(runState, company.id, true)
     : getMaxSellQuantity(runState, company.id, true);
+  const portfolioSummary = getPortfolioSummary(runState);
 
   const existingSameSide =
     company.queuedOrder?.side === side ? company.queuedOrder.quantity : null;
+
+  const defaultBuyQty =
+    maxQty <= 0
+      ? 0
+      : Math.max(
+          1,
+          computeBuyQtyForBudget(
+            runState,
+            company.id,
+            company.price,
+            availableCash * 0.1,
+            maxQty,
+          ),
+        );
+  const defaultSellQty =
+    maxQty <= 0 ? 0 : Math.max(1, Math.round(maxQty * 0.5));
 
   const initialQty =
     maxQty <= 0
       ? 0
       : existingSameSide !== null
         ? Math.min(existingSameSide, maxQty)
-        : Math.min(10, maxQty);
+        : isBuy
+          ? defaultBuyQty
+          : defaultSellQty;
 
   const [quantity, setQuantity] = useState<number>(initialQty);
+  const [inputValue, setInputValue] = useState<string>(String(initialQty));
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -63,21 +125,70 @@ export function TradeSheet({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const applyQuantity = (nextQty: number) => {
+    const clamped = Math.max(0, Math.min(maxQty, Math.floor(nextQty)));
+    setQuantity(clamped);
+    setInputValue(String(clamped));
+    setErrorMessage(null);
+  };
+
+  const handleInputChange = (raw: string) => {
+    const digitsOnly = raw.replace(/[^0-9]/g, '');
+    setErrorMessage(null);
+    if (digitsOnly === '') {
+      setInputValue('');
+      setQuantity(0);
+      return;
+    }
+    const parsed = Number.parseInt(digitsOnly, 10);
+    if (!Number.isFinite(parsed)) return;
+    const clamped = Math.min(maxQty, parsed);
+    setQuantity(clamped);
+    setInputValue(String(clamped));
+  };
+
+  const handleInputBlur = () => {
+    setInputValue(String(quantity));
+  };
+
   const breakdown = calculateOrderBreakdown(runState, company.id, side, quantity);
   const orderTotal = breakdown.netTotal;
   const cashAfterTrade = roundMoney(
     baseProjectedCash + breakdown.netCashImpact,
   );
+  const resultingShares = isBuy
+    ? company.sharesOwned + quantity
+    : Math.max(0, company.sharesOwned - quantity);
+  const resultingPositionValue = roundMoney(resultingShares * company.price);
+  const resultingWeightPct =
+    portfolioSummary.totalValue > 0 && resultingPositionValue > 0
+      ? roundPct((resultingPositionValue / portfolioSummary.totalValue) * 100)
+      : 0;
 
-  const handleDirectPreset = (preset: number | 'max') => {
-    setErrorMessage(null);
-    if (maxQty <= 0) return;
-    if (preset === 'max') {
-      setQuantity(maxQty);
-    } else {
-      setQuantity(Math.min(preset, maxQty));
-    }
-  };
+  const presetItems = isBuy
+    ? [
+        ...BUY_PCT_PRESETS.map((p) => ({
+          label: p.label,
+          qty: computeBuyQtyForBudget(
+            runState,
+            company.id,
+            company.price,
+            availableCash * p.pct,
+            maxQty,
+          ),
+        })),
+        { label: 'Max', qty: maxQty },
+      ]
+    : [
+        ...SELL_PCT_PRESETS.map((p) => ({
+          label: p.label,
+          qty:
+            maxQty > 0
+              ? Math.min(maxQty, Math.max(1, Math.round(maxQty * p.pct)))
+              : 0,
+        })),
+        { label: 'All', qty: maxQty },
+      ];
 
   const handleSubmit = async () => {
     if (quantity <= 0 || quantity > maxQty || isSubmitting) return;
@@ -176,30 +287,42 @@ export function TradeSheet({
           </div>
         </div>
 
-        {/* Quantity Stepper + Direct Preset Pills */}
+        {/* Quantity Stepper + Direct Input + Percentage Preset Pills */}
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between gap-gutter-md">
-            <span className="font-label text-label-md text-on-surface">
+            <label
+              htmlFor="trade-quantity-input"
+              className="font-label text-label-md text-on-surface"
+            >
               Quantity
-            </span>
+            </label>
             <div className="flex items-center gap-gutter-sm">
               <button
                 type="button"
                 aria-label="Decrease share quantity"
                 disabled={quantity <= 1}
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                onClick={() => applyQuantity(Math.max(1, quantity - 1))}
                 className="inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Minus className="w-4 h-4" aria-hidden="true" />
               </button>
-              <span className="font-mono text-mono-lg text-on-surface tabular-nums min-w-28 text-center">
-                {formatShares(quantity)}
-              </span>
+              <input
+                id="trade-quantity-input"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                aria-label="Share quantity"
+                disabled={maxQty <= 0}
+                value={inputValue}
+                onChange={(e) => handleInputChange(e.target.value)}
+                onBlur={handleInputBlur}
+                className="w-24 min-h-11 px-gutter-sm rounded-[8px] bg-surface-card border border-outline-strong text-center font-mono text-mono-lg text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-45"
+              />
               <button
                 type="button"
                 aria-label="Increase share quantity"
                 disabled={quantity >= maxQty}
-                onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
+                onClick={() => applyQuantity(Math.min(maxQty, quantity + 1))}
                 className="inline-flex items-center justify-center min-w-11 min-h-11 rounded-[8px] bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-120 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
@@ -207,36 +330,29 @@ export function TradeSheet({
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-gutter-sm">
-            {DIRECT_PRESETS.map((preset) => {
-              const disabled = maxQty < preset;
-              const isSelected = !disabled && quantity === preset;
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => handleDirectPreset(preset)}
-                  className={`min-h-11 px-gutter-sm rounded-full border font-mono text-mono-sm transition-colors duration-120 ease-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
-                    isSelected ? activePillClass : inactivePillClass
-                  }`}
-                >
-                  {preset}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              disabled={maxQty <= 0}
-              onClick={() => handleDirectPreset('max')}
-              className={`min-h-11 px-gutter-sm rounded-full border font-label text-label-md transition-colors duration-120 ease-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
-                maxQty > 0 && quantity === maxQty
-                  ? activePillClass
-                  : inactivePillClass
-              }`}
-            >
-              Max
-            </button>
+          <div className="flex flex-col gap-gutter-xs">
+            <span className="font-body text-body-sm text-on-surface-muted">
+              {isBuy ? 'Quick size (% of available cash)' : 'Quick size (% of holding)'}
+            </span>
+            <div className="grid grid-cols-4 gap-gutter-sm">
+              {presetItems.map((preset) => {
+                const disabled = maxQty <= 0 || preset.qty <= 0;
+                const isSelected = !disabled && quantity === preset.qty;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => applyQuantity(preset.qty)}
+                    className={`min-h-11 px-gutter-sm rounded-full border font-label text-label-md transition-colors duration-120 ease-state-change disabled:opacity-40 disabled:cursor-not-allowed ${
+                      isSelected ? activePillClass : inactivePillClass
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -273,6 +389,14 @@ export function TradeSheet({
             </span>
             <span className="font-mono text-mono-md text-on-surface tabular-nums">
               {formatMoney(orderTotal, runState.currencySymbol)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <span className="font-body text-body-md text-on-surface-muted">
+              Position After Trade
+            </span>
+            <span className="font-mono text-mono-sm text-on-surface tabular-nums">
+              {formatShares(resultingShares)} · {resultingWeightPct.toFixed(1)}%
             </span>
           </div>
           <div className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
